@@ -1,1672 +1,0 @@
-=== 1/4 ter-insight ===
-Creating temporary archive of 524 file(s) totalling 10.6 MiB before compression.
-Some files were not included in the source upload.
-
-Check the gcloud log [/home/masato/.config/gcloud/logs/2026.07.03/05.53.41.080026.log] to see which files and the contents of the
-default gcloudignore file used (see `$ gcloud topic gcloudignore` to learn
-more).
-
-Uploading tarball of [.] to [gs://tech-event-royale-dev_cloudbuild/source/1783025621.180919-a02ac1e8ecf74fff9e6d3fd69293fc3c.tgz]
-Created [https://cloudbuild.googleapis.com/v1/projects/tech-event-royale-dev/locations/asia-northeast1/builds/2f81855d-2347-4e73-85e9-6132e9582310].
-Logs are available at [ https://console.cloud.google.com/cloud-build/builds;region=asia-northeast1/2f81855d-2347-4e73-85e9-6132e9582310?project=47206154852 ].
-Waiting for build to complete. Polling interval: 1 second(s).
------------------------------ REMOTE BUILD OUTPUT ------------------------------
-starting build "2f81855d-2347-4e73-85e9-6132e9582310"
-
-FETCHSOURCE
-Fetching storage object: gs://tech-event-royale-dev_cloudbuild/source/1783025621.180919-a02ac1e8ecf74fff9e6d3fd69293fc3c.tgz#1783025623074072
-Copying gs://tech-event-royale-dev_cloudbuild/source/1783025621.180919-a02ac1e8ecf74fff9e6d3fd69293fc3c.tgz#1783025623074072...
-/ [0 files][    0.0 B/  3.3 MiB]                                                -- [1 files][  3.3 MiB/  3.3 MiB]                                                
-Operation completed over 1 objects/3.3 MiB.
-BUILD
-Starting Step #0 - "build-image"
-Step #0 - "build-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #0 - "build-image": Sending build context to Docker daemon  11.49MB
-Step #0 - "build-image": Step 1/22 : FROM node:22-bookworm-slim AS deps
-Step #0 - "build-image": 22-bookworm-slim: Pulling from library/node
-Step #0 - "build-image": 68629629b516: Pulling fs layer
-Step #0 - "build-image": 8a8f99d8b62d: Pulling fs layer
-Step #0 - "build-image": 3de69d675a4d: Pulling fs layer
-Step #0 - "build-image": 6c81c36100ac: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Verifying Checksum
-Step #0 - "build-image": c08735c7f0f9: Download complete
-Step #0 - "build-image": 6c81c36100ac: Download complete
-Step #0 - "build-image": 8a8f99d8b62d: Verifying Checksum
-Step #0 - "build-image": 8a8f99d8b62d: Download complete
-Step #0 - "build-image": 68629629b516: Verifying Checksum
-Step #0 - "build-image": 68629629b516: Download complete
-Step #0 - "build-image": 3de69d675a4d: Verifying Checksum
-Step #0 - "build-image": 3de69d675a4d: Download complete
-Step #0 - "build-image": 68629629b516: Pull complete
-Step #0 - "build-image": 8a8f99d8b62d: Pull complete
-Step #0 - "build-image": 3de69d675a4d: Pull complete
-Step #0 - "build-image": 6c81c36100ac: Pull complete
-Step #0 - "build-image": c08735c7f0f9: Pull complete
-Step #0 - "build-image": Digest: sha256:813a7480f28fdadac1f7f5c824bcdad435b5bc1322a5968bbbdef8d058f9dff4
-Step #0 - "build-image": Status: Downloaded newer image for node:22-bookworm-slim
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 2/22 : WORKDIR /app/apps/insight
-Step #0 - "build-image":  ---> Running in f82a3c93eaf0
-Step #0 - "build-image": Removing intermediate container f82a3c93eaf0
-Step #0 - "build-image":  ---> 96f4638b3d20
-Step #0 - "build-image": Step 3/22 : COPY apps/insight/package.json apps/insight/package-lock.json ./
-Step #0 - "build-image":  ---> 0b63b5e11099
-Step #0 - "build-image": Step 4/22 : RUN npm ci
-Step #0 - "build-image":  ---> Running in e95ea4ba2706
-Step #0 - "build-image": [91mnpm warn ERESOLVE overriding peer dependency
-Step #0 - "build-image": [0m[91mnpm warn While resolving: @ai-sdk/ui-utils@1.2.11
-Step #0 - "build-image": npm warn Found: zod@4.4.3
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   zod@"^4.4.3" from the root project
-Step #0 - "build-image": npm warn   15 more (@ai-sdk/google, @ai-sdk/provider-utils, ...)
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Could not resolve dependency:
-Step #0 - "build-image": npm warn peer zod@"^3.23.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn   @ai-sdk/ui-utils-v5@"npm:@ai-sdk/ui-utils@1.2.11" from @mastra/core@1.47.0
-Step #0 - "build-image": npm warn   node_modules/@mastra/core
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Conflicting peer dependency: zod@3.25.76
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   peer zod@"^3.23.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn     @ai-sdk/ui-utils-v5@"npm:@ai-sdk/ui-utils@1.2.11" from @mastra/core@1.47.0
-Step #0 - "build-image": npm warn     node_modules/@mastra/core
-Step #0 - "build-image": [0m[91mnpm warn ERESOLVE overriding peer dependency
-Step #0 - "build-image": [0m[91mnpm warn While resolving: @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn Found: zod@4.4.3
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   zod@"^4.4.3" from the root project
-Step #0 - "build-image": npm warn   15 more (@ai-sdk/google, @ai-sdk/provider-utils, ...)
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Could not resolve dependency:
-Step #0 - "build-image": npm warn peer zod@"^3.23.8" from @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5/node_modules/@ai-sdk/provider-utils
-Step #0 - "build-image": npm warn   @ai-sdk/provider-utils@"2.2.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Conflicting peer dependency: zod@3.25.76
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   peer zod@"^3.23.8" from @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5/node_modules/@ai-sdk/provider-utils
-Step #0 - "build-image": npm warn     @ai-sdk/provider-utils@"2.2.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn     node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": [0m
-Step #0 - "build-image": added 656 packages, and audited 657 packages in 13s
-Step #0 - "build-image": 
-Step #0 - "build-image": 174 packages are looking for funding
-Step #0 - "build-image":   run `npm fund` for details
-Step #0 - "build-image": 
-Step #0 - "build-image": 19 vulnerabilities (2 low, 17 moderate)
-Step #0 - "build-image": 
-Step #0 - "build-image": To address issues that do not require attention, run:
-Step #0 - "build-image":   npm audit fix
-Step #0 - "build-image": 
-Step #0 - "build-image": To address all issues (including breaking changes), run:
-Step #0 - "build-image":   npm audit fix --force
-Step #0 - "build-image": 
-Step #0 - "build-image": Run `npm audit` for details.
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container e95ea4ba2706
-Step #0 - "build-image":  ---> 632aceb287f4
-Step #0 - "build-image": Step 5/22 : FROM node:22-bookworm-slim AS build
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 6/22 : WORKDIR /app/apps/insight
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> 96f4638b3d20
-Step #0 - "build-image": Step 7/22 : COPY --from=deps /app/apps/insight/node_modules ./node_modules
-Step #0 - "build-image":  ---> b1ad6fc97c5b
-Step #0 - "build-image": Step 8/22 : COPY apps/insight ./
-Step #0 - "build-image":  ---> e2060adbb70e
-Step #0 - "build-image": Step 9/22 : RUN npm run build
-Step #0 - "build-image":  ---> Running in bd0ff44e2b44
-Step #0 - "build-image": 
-Step #0 - "build-image": > poc-app@1.0.0 build
-Step #0 - "build-image": > mastra build
-Step #0 - "build-image":
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:54:56.803 +0000] (Mastra CLI): [36mAnalyzing dependencies...[39m
-Step #0 - "build-image": [91m[BABEL] Note: The code generator has deoptimised the styling of /app/apps/insight/pino-detection.js as it exceeds the max of 500KB.
-Step #0 - "build-image": [0m[32mINFO[39m [2026-07-02 20:55:08.399 +0000] (Mastra CLI): [36mOptimizing dependencies...[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:08.431 +0000] (Mastra CLI): [36mBundling Mastra application[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:14.448 +0000] (Mastra CLI): [36mBundling Mastra done[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:14.448 +0000] (Mastra CLI): [36mCopying public files[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:14.454 +0000] (Mastra CLI): [36mDone copying public files[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:14.455 +0000] (Mastra CLI): [36mCopying .npmrc file[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:14.455 +0000] (Mastra CLI): [36mDone copying .npmrc file[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:14.456 +0000] (Mastra CLI): [36mInstalling dependencies[39m
-Step #0 - "build-image": added 342 packages in 37s
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:51.153 +0000] (Mastra CLI): [36madded 342 packages in 37s[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:51.221 +0000] (Mastra CLI): [36mDone installing dependencies[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:51.221 +0000] (Mastra CLI): [36mGenerating package-lock.json for deploy[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:53.381 +0000] (Mastra CLI): [36mDone generating package-lock.json[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:53.421 +0000] (Mastra CLI): [36mBuild successful, you can now deploy the .mastra/output directory to your target platform.[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:55:53.421 +0000] (Mastra CLI): [36mTo start the server, run: node .mastra/output/index.mjs[39m
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container bd0ff44e2b44
-Step #0 - "build-image":  ---> f10c9a197880
-Step #0 - "build-image": Step 10/22 : FROM node:22-bookworm-slim AS runtime
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 11/22 : WORKDIR /app/apps/insight
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> 96f4638b3d20
-Step #0 - "build-image": Step 12/22 : ENV NODE_ENV=production
-Step #0 - "build-image":  ---> Running in 0f745595d44a
-Step #0 - "build-image": Removing intermediate container 0f745595d44a
-Step #0 - "build-image":  ---> 62f2e872455f
-Step #0 - "build-image": Step 13/22 : ENV PORT=8080
-Step #0 - "build-image":  ---> Running in cd0998f4966d
-Step #0 - "build-image": Removing intermediate container cd0998f4966d
-Step #0 - "build-image":  ---> 1bea66dfa65e
-Step #0 - "build-image": Step 14/22 : ENV HOSTNAME=0.0.0.0
-Step #0 - "build-image":  ---> Running in 59f536f5e949
-Step #0 - "build-image": Removing intermediate container 59f536f5e949
-Step #0 - "build-image":  ---> 21e6b46bda84
-Step #0 - "build-image": Step 15/22 : ENV SKILLS_ROOT=/app/skills-repo
-Step #0 - "build-image":  ---> Running in cdda84c44b80
-Step #0 - "build-image": Removing intermediate container cdda84c44b80
-Step #0 - "build-image":  ---> ff46a59e285a
-Step #0 - "build-image": Step 16/22 : RUN apt-get update   && apt-get install -y --no-install-recommends python3 ca-certificates   && rm -rf /var/lib/apt/lists/*
-Step #0 - "build-image":  ---> Running in 18cd8503d9dc
-Step #0 - "build-image": Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-Step #0 - "build-image": Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
-Step #0 - "build-image": Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
-Step #0 - "build-image": Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-Step #0 - "build-image": Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-Step #0 - "build-image": Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [314 kB]
-Step #0 - "build-image": Fetched 9365 kB in 1s (9300 kB/s)
-Step #0 - "build-image": Reading package lists...
-Step #0 - "build-image": Reading package lists...
-Step #0 - "build-image": Building dependency tree...
-Step #0 - "build-image": Reading state information...
-Step #0 - "build-image": The following additional packages will be installed:
-Step #0 - "build-image":   libexpat1 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
-Step #0 - "build-image":   libkrb5support0 libncursesw6 libnsl2 libpython3-stdlib libpython3.11-minimal
-Step #0 - "build-image":   libpython3.11-stdlib libreadline8 libsqlite3-0 libssl3 libtirpc-common
-Step #0 - "build-image":   libtirpc3 media-types openssl python3-minimal python3.11 python3.11-minimal
-Step #0 - "build-image":   readline-common
-Step #0 - "build-image": Suggested packages:
-Step #0 - "build-image":   krb5-doc krb5-user python3-doc python3-tk python3-venv python3.11-venv
-Step #0 - "build-image":   python3.11-doc binutils binfmt-support readline-doc
-Step #0 - "build-image": Recommended packages:
-Step #0 - "build-image":   krb5-locales libgpm2
-Step #0 - "build-image": The following NEW packages will be installed:
-Step #0 - "build-image":   ca-certificates libexpat1 libgssapi-krb5-2 libk5crypto3 libkeyutils1
-Step #0 - "build-image":   libkrb5-3 libkrb5support0 libncursesw6 libnsl2 libpython3-stdlib
-Step #0 - "build-image":   libpython3.11-minimal libpython3.11-stdlib libreadline8 libsqlite3-0 libssl3
-Step #0 - "build-image":   libtirpc-common libtirpc3 media-types openssl python3 python3-minimal
-Step #0 - "build-image":   python3.11 python3.11-minimal readline-common
-Step #0 - "build-image": 0 upgraded, 24 newly installed, 0 to remove and 0 not upgraded.
-Step #0 - "build-image": Need to get 11.0 MB of archives.
-Step #0 - "build-image": After this operation, 36.2 MB of additional disk space will be used.
-Step #0 - "build-image": Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.20-1~deb12u2 [2036 kB]
-Step #0 - "build-image": Get:2 http://deb.debian.org/debian bookworm/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u7 [818 kB]
-Step #0 - "build-image": Get:3 http://deb.debian.org/debian bookworm/main amd64 libexpat1 amd64 2.5.0-1+deb12u2 [99.9 kB]
-Step #0 - "build-image": Get:4 http://deb.debian.org/debian bookworm/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u7 [2066 kB]
-Step #0 - "build-image": Get:5 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
-Step #0 - "build-image": Get:6 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
-Step #0 - "build-image": Get:7 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
-Step #0 - "build-image": Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
-Step #0 - "build-image": Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
-Step #0 - "build-image": Get:10 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
-Step #0 - "build-image": Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
-Step #0 - "build-image": Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
-Step #0 - "build-image": Get:13 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
-Step #0 - "build-image": Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
-Step #0 - "build-image": Get:15 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
-Step #0 - "build-image": Get:16 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
-Step #0 - "build-image": Get:17 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
-Step #0 - "build-image": Get:18 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
-Step #0 - "build-image": Get:19 http://deb.debian.org/debian bookworm/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u7 [1797 kB]
-Step #0 - "build-image": Get:20 http://deb.debian.org/debian bookworm/main amd64 python3.11 amd64 3.11.2-6+deb12u7 [574 kB]
-Step #0 - "build-image": Get:21 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
-Step #0 - "build-image": Get:22 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
-Step #0 - "build-image": Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.20-1~deb12u2 [1439 kB]
-Step #0 - "build-image": Get:24 http://deb.debian.org/debian bookworm/main amd64 ca-certificates all 20230311+deb12u1 [155 kB]
-Step #0 - "build-image": [91mdebconf: delaying package configuration, since apt-utils is not installed
-Step #0 - "build-image": [0mFetched 11.0 MB in 0s (139 MB/s)
-Step #0 - "build-image": Selecting previously unselected package libssl3:amd64.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../libssl3_3.0.20-1~deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libssl3:amd64 (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3.11-minimal:amd64.
-Step #0 - "build-image": Preparing to unpack .../libpython3.11-minimal_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package libexpat1:amd64.
-Step #0 - "build-image": Preparing to unpack .../libexpat1_2.5.0-1+deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libexpat1:amd64 (2.5.0-1+deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package python3.11-minimal.
-Step #0 - "build-image": Preparing to unpack .../python3.11-minimal_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking python3.11-minimal (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libssl3:amd64 (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libexpat1:amd64 (2.5.0-1+deb12u2) ...
-Step #0 - "build-image": Setting up python3.11-minimal (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package python3-minimal.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6424 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../00-python3-minimal_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking python3-minimal (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package media-types.
-Step #0 - "build-image": Preparing to unpack .../01-media-types_10.0.0_all.deb ...
-Step #0 - "build-image": Unpacking media-types (10.0.0) ...
-Step #0 - "build-image": Selecting previously unselected package libncursesw6:amd64.
-Step #0 - "build-image": Preparing to unpack .../02-libncursesw6_6.4-4_amd64.deb ...
-Step #0 - "build-image": Unpacking libncursesw6:amd64 (6.4-4) ...
-Step #0 - "build-image": Selecting previously unselected package libkrb5support0:amd64.
-Step #0 - "build-image": Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libk5crypto3:amd64.
-Step #0 - "build-image": Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libkeyutils1:amd64.
-Step #0 - "build-image": Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
-Step #0 - "build-image": Unpacking libkeyutils1:amd64 (1.6.3-2) ...
-Step #0 - "build-image": Selecting previously unselected package libkrb5-3:amd64.
-Step #0 - "build-image": Preparing to unpack .../06-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libgssapi-krb5-2:amd64.
-Step #0 - "build-image": Preparing to unpack .../07-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libtirpc-common.
-Step #0 - "build-image": Preparing to unpack .../08-libtirpc-common_1.3.3+ds-1_all.deb ...
-Step #0 - "build-image": Unpacking libtirpc-common (1.3.3+ds-1) ...
-Step #0 - "build-image": Selecting previously unselected package libtirpc3:amd64.
-Step #0 - "build-image": Preparing to unpack .../09-libtirpc3_1.3.3+ds-1_amd64.deb ...
-Step #0 - "build-image": Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
-Step #0 - "build-image": Selecting previously unselected package libnsl2:amd64.
-Step #0 - "build-image": Preparing to unpack .../10-libnsl2_1.3.0-2_amd64.deb ...
-Step #0 - "build-image": Unpacking libnsl2:amd64 (1.3.0-2) ...
-Step #0 - "build-image": Selecting previously unselected package readline-common.
-Step #0 - "build-image": Preparing to unpack .../11-readline-common_8.2-1.3_all.deb ...
-Step #0 - "build-image": Unpacking readline-common (8.2-1.3) ...
-Step #0 - "build-image": Selecting previously unselected package libreadline8:amd64.
-Step #0 - "build-image": Preparing to unpack .../12-libreadline8_8.2-1.3_amd64.deb ...
-Step #0 - "build-image": Unpacking libreadline8:amd64 (8.2-1.3) ...
-Step #0 - "build-image": Selecting previously unselected package libsqlite3-0:amd64.
-Step #0 - "build-image": Preparing to unpack .../13-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3.11-stdlib:amd64.
-Step #0 - "build-image": Preparing to unpack .../14-libpython3.11-stdlib_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package python3.11.
-Step #0 - "build-image": Preparing to unpack .../15-python3.11_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking python3.11 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3-stdlib:amd64.
-Step #0 - "build-image": Preparing to unpack .../16-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
-Step #0 - "build-image": Setting up python3-minimal (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package python3.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6932 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../python3_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking python3 (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package openssl.
-Step #0 - "build-image": Preparing to unpack .../openssl_3.0.20-1~deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking openssl (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package ca-certificates.
-Step #0 - "build-image": Preparing to unpack .../ca-certificates_20230311+deb12u1_all.deb ...
-Step #0 - "build-image": Unpacking ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": Setting up media-types (10.0.0) ...
-Step #0 - "build-image": Setting up libkeyutils1:amd64 (1.6.3-2) ...
-Step #0 - "build-image": Setting up libtirpc-common (1.3.3+ds-1) ...
-Step #0 - "build-image": Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
-Step #0 - "build-image": Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libncursesw6:amd64 (6.4-4) ...
-Step #0 - "build-image": Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up openssl (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Setting up readline-common (8.2-1.3) ...
-Step #0 - "build-image": Setting up libreadline8:amd64 (8.2-1.3) ...
-Step #0 - "build-image": Setting up ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": debconf: unable to initialize frontend: Dialog
-Step #0 - "build-image": debconf: (TERM is not set, so the dialog frontend is not usable.)
-Step #0 - "build-image": debconf: falling back to frontend: Readline
-Step #0 - "build-image": debconf: unable to initialize frontend: Readline
-Step #0 - "build-image": debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-Step #0 - "build-image": debconf: falling back to frontend: Teletype
-Step #0 - "build-image": Updating certificates in /etc/ssl/certs...
-Step #0 - "build-image": 142 added, 0 removed; done.
-Step #0 - "build-image": Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
-Step #0 - "build-image": Setting up libnsl2:amd64 (1.3.0-2) ...
-Step #0 - "build-image": Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
-Step #0 - "build-image": Setting up python3.11 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up python3 (3.11.2-1+b1) ...
-Step #0 - "build-image": running python rtupdate hooks for python3.11...
-Step #0 - "build-image": running python post-rtupdate hooks for python3.11...
-Step #0 - "build-image": Processing triggers for libc-bin (2.36-9+deb12u14) ...
-Step #0 - "build-image": Processing triggers for ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": Updating certificates in /etc/ssl/certs...
-Step #0 - "build-image": 0 added, 0 removed; done.
-Step #0 - "build-image": Running hooks in /etc/ca-certificates/update.d...
-Step #0 - "build-image": done.
-Step #0 - "build-image": Removing intermediate container 18cd8503d9dc
-Step #0 - "build-image":  ---> 11ca3aa0d25e
-Step #0 - "build-image": Step 17/22 : COPY --from=deps /app/apps/insight/node_modules ./node_modules
-Step #0 - "build-image":  ---> ead1abfad764
-Step #0 - "build-image": Step 18/22 : COPY --from=build /app/apps/insight/.mastra/output ./.mastra/output
-Step #0 - "build-image":  ---> 1f7712de9ac6
-Step #0 - "build-image": Step 19/22 : COPY apps/planner/skills-repo /app/skills-repo
-Step #0 - "build-image":  ---> 883ba494bd4e
-Step #0 - "build-image": Step 20/22 : EXPOSE 8080
-Step #0 - "build-image":  ---> Running in c9dbc7264f0e
-Step #0 - "build-image": Removing intermediate container c9dbc7264f0e
-Step #0 - "build-image":  ---> be22b0d877aa
-Step #0 - "build-image": Step 21/22 : WORKDIR /app/apps/insight/.mastra/output
-Step #0 - "build-image":  ---> Running in b50579678129
-Step #0 - "build-image": Removing intermediate container b50579678129
-Step #0 - "build-image":  ---> fa53f6d5e1a6
-Step #0 - "build-image": Step 22/22 : CMD ["node", "index.mjs"]
-Step #0 - "build-image":  ---> Running in 61417c4f44d0
-Step #0 - "build-image": Removing intermediate container 61417c4f44d0
-Step #0 - "build-image":  ---> 548fa9585ec2
-Step #0 - "build-image": Successfully built 548fa9585ec2
-Step #0 - "build-image": Successfully tagged asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-insight:manual-20260703-055340
-Finished Step #0 - "build-image"
-Starting Step #1 - "push-image"
-Step #1 - "push-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #1 - "push-image": The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-insight]
-Step #1 - "push-image": cce6f24e011f: Preparing
-Step #1 - "push-image": 6633ee188331: Preparing
-Step #1 - "push-image": 2fb9ddb971d2: Preparing
-Step #1 - "push-image": ec931db3e152: Preparing
-Step #1 - "push-image": 3ffbebce63df: Preparing
-Step #1 - "push-image": 1454f276ffde: Preparing
-Step #1 - "push-image": e269173647da: Preparing
-Step #1 - "push-image": 320b9cd843ea: Preparing
-Step #1 - "push-image": 6504d7cb1ef6: Preparing
-Step #1 - "push-image": b05a96227958: Preparing
-Step #1 - "push-image": 6504d7cb1ef6: Layer already exists
-Step #1 - "push-image": 320b9cd843ea: Layer already exists
-Step #1 - "push-image": e269173647da: Layer already exists
-Step #1 - "push-image": 1454f276ffde: Layer already exists
-Step #1 - "push-image": cce6f24e011f: Pushed
-Step #1 - "push-image": 3ffbebce63df: Pushed
-Step #1 - "push-image": ec931db3e152: Pushed
-Step #1 - "push-image": b05a96227958: Pushed
-Step #1 - "push-image": 6633ee188331: Pushed
-Step #1 - "push-image": 2fb9ddb971d2: Pushed
-Step #1 - "push-image": manual-20260703-055340: digest: sha256:c23c9d95023d879f230797f13822cecc13fd3bbfb787481f80852bdbb24f62f5 size: 2420
-Finished Step #1 - "push-image"
-Starting Step #2 - "deploy-service"
-Step #2 - "deploy-service": Pulling image: gcr.io/google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": Using default tag: latest
-Step #2 - "deploy-service": latest: Pulling from google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": e95a6c7ea7d4: Pulling fs layer
-Step #2 - "deploy-service": f1cd6f10fdb5: Pulling fs layer
-Step #2 - "deploy-service": ef3bea01a52f: Pulling fs layer
-Step #2 - "deploy-service": 7308af14aee4: Pulling fs layer
-Step #2 - "deploy-service": 87729684b1ec: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Verifying Checksum
-Step #2 - "deploy-service": ebb5885dfd47: Download complete
-Step #2 - "deploy-service": 87729684b1ec: Verifying Checksum
-Step #2 - "deploy-service": 87729684b1ec: Download complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Verifying Checksum
-Step #2 - "deploy-service": e95a6c7ea7d4: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Pull complete
-Step #2 - "deploy-service": 7308af14aee4: Verifying Checksum
-Step #2 - "deploy-service": 7308af14aee4: Download complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Pull complete
-Step #2 - "deploy-service": ef3bea01a52f: Verifying Checksum
-Step #2 - "deploy-service": ef3bea01a52f: Download complete
-Step #2 - "deploy-service": ef3bea01a52f: Pull complete
-Step #2 - "deploy-service": 7308af14aee4: Pull complete
-Step #2 - "deploy-service": 87729684b1ec: Pull complete
-Step #2 - "deploy-service": ebb5885dfd47: Pull complete
-Step #2 - "deploy-service": Digest: sha256:481bd8da19a980f0dba09596fed9e27755b6b16827382a8a146363c00af6a17f
-Step #2 - "deploy-service": Status: Downloaded newer image for gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": Deploying container to Cloud Run service [ter-insight] in project [tech-event-royale-dev] region [asia-northeast1]
-Step #2 - "deploy-service": Deploying...
-Step #2 - "deploy-service": Setting IAM Policy..........warning
-Step #2 - "deploy-service": Creating Revision........................................................................................................................................................done
-Step #2 - "deploy-service": Routing traffic.....done
-Step #2 - "deploy-service": Completed with warnings:
-Step #2 - "deploy-service":   Setting IAM policy failed, try "gcloud beta run services remove-iam-policy-binding --region=asia-northeast1 --member=allUsers --role=roles/run.invoker ter-insight"
-Step #2 - "deploy-service": Service [ter-insight] revision [ter-insight-00012-2ff] has been deployed and is serving 100 percent of traffic.
-Step #2 - "deploy-service": Service URL: https://ter-insight-47206154852.asia-northeast1.run.app
-Step #2 - "deploy-service": Proxy locally with: gcloud run services proxy ter-insight --region asia-northeast1 --project tech-event-royale-dev
-Finished Step #2 - "deploy-service"
-Starting Step #3 - "post-deploy-guards"
-Step #3 - "post-deploy-guards": Already have image (with digest): gcr.io/google.com/cloudsdktool/cloud-sdk
-Finished Step #3 - "post-deploy-guards"
-PUSH
-Pushing asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-insight:manual-20260703-055340
-The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-insight]
-cce6f24e011f: Preparing
-6633ee188331: Preparing
-2fb9ddb971d2: Preparing
-ec931db3e152: Preparing
-3ffbebce63df: Preparing
-1454f276ffde: Preparing
-e269173647da: Preparing
-320b9cd843ea: Preparing
-6504d7cb1ef6: Preparing
-b05a96227958: Preparing
-b05a96227958: Layer already exists
-6633ee188331: Layer already exists
-6504d7cb1ef6: Layer already exists
-ec931db3e152: Layer already exists
-cce6f24e011f: Layer already exists
-2fb9ddb971d2: Layer already exists
-320b9cd843ea: Layer already exists
-e269173647da: Layer already exists
-3ffbebce63df: Layer already exists
-1454f276ffde: Layer already exists
-manual-20260703-055340: digest: sha256:c23c9d95023d879f230797f13822cecc13fd3bbfb787481f80852bdbb24f62f5 size: 2420
-DONE
---------------------------------------------------------------------------------
-ID                                    CREATE_TIME                DURATION  SOURCE                                                                                               IMAGES                                                                                                     STATUS
-2f81855d-2347-4e73-85e9-6132e9582310  2026-07-02T20:53:43+00:00  5M4S      gs://tech-event-royale-dev_cloudbuild/source/1783025621.180919-a02ac1e8ecf74fff9e6d3fd69293fc3c.tgz  asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-insight:manual-20260703-055340  SUCCESS
-=== 2/4 ter-connect ===
-Creating temporary archive of 524 file(s) totalling 10.6 MiB before compression.
-Some files were not included in the source upload.
-
-Check the gcloud log [/home/masato/.config/gcloud/logs/2026.07.03/05.58.53.446341.log] to see which files and the contents of the
-default gcloudignore file used (see `$ gcloud topic gcloudignore` to learn
-more).
-
-Uploading tarball of [.] to [gs://tech-event-royale-dev_cloudbuild/source/1783025933.548186-9b667a126faa422f921990e32ced55be.tgz]
-Created [https://cloudbuild.googleapis.com/v1/projects/tech-event-royale-dev/locations/asia-northeast1/builds/26ed3bd8-cd51-4195-bbf8-63e34f20e83b].
-Logs are available at [ https://console.cloud.google.com/cloud-build/builds;region=asia-northeast1/26ed3bd8-cd51-4195-bbf8-63e34f20e83b?project=47206154852 ].
-Waiting for build to complete. Polling interval: 1 second(s).
------------------------------ REMOTE BUILD OUTPUT ------------------------------
-starting build "26ed3bd8-cd51-4195-bbf8-63e34f20e83b"
-
-FETCHSOURCE
-Fetching storage object: gs://tech-event-royale-dev_cloudbuild/source/1783025933.548186-9b667a126faa422f921990e32ced55be.tgz#1783025935668858
-Copying gs://tech-event-royale-dev_cloudbuild/source/1783025933.548186-9b667a126faa422f921990e32ced55be.tgz#1783025935668858...
-/ [0 files][    0.0 B/  3.3 MiB]                                                -- [1 files][  3.3 MiB/  3.3 MiB]
-Operation completed over 1 objects/3.3 MiB.                                      
-BUILD
-Starting Step #0 - "build-image"
-Step #0 - "build-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #0 - "build-image": Sending build context to Docker daemon  11.49MB
-Step #0 - "build-image": Step 1/22 : FROM node:22-bookworm-slim AS deps
-Step #0 - "build-image": 22-bookworm-slim: Pulling from library/node
-Step #0 - "build-image": 68629629b516: Pulling fs layer
-Step #0 - "build-image": 8a8f99d8b62d: Pulling fs layer
-Step #0 - "build-image": 3de69d675a4d: Pulling fs layer
-Step #0 - "build-image": 6c81c36100ac: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Download complete
-Step #0 - "build-image": 6c81c36100ac: Verifying Checksum
-Step #0 - "build-image": 6c81c36100ac: Download complete
-Step #0 - "build-image": 8a8f99d8b62d: Verifying Checksum
-Step #0 - "build-image": 8a8f99d8b62d: Download complete
-Step #0 - "build-image": 68629629b516: Verifying Checksum
-Step #0 - "build-image": 68629629b516: Download complete
-Step #0 - "build-image": 3de69d675a4d: Verifying Checksum
-Step #0 - "build-image": 3de69d675a4d: Download complete
-Step #0 - "build-image": 68629629b516: Pull complete
-Step #0 - "build-image": 8a8f99d8b62d: Pull complete
-Step #0 - "build-image": 3de69d675a4d: Pull complete
-Step #0 - "build-image": 6c81c36100ac: Pull complete
-Step #0 - "build-image": c08735c7f0f9: Pull complete
-Step #0 - "build-image": Digest: sha256:813a7480f28fdadac1f7f5c824bcdad435b5bc1322a5968bbbdef8d058f9dff4
-Step #0 - "build-image": Status: Downloaded newer image for node:22-bookworm-slim
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 2/22 : WORKDIR /app/apps/connect
-Step #0 - "build-image":  ---> Running in 688ad9937eac
-Step #0 - "build-image": Removing intermediate container 688ad9937eac
-Step #0 - "build-image":  ---> bc9982372e49
-Step #0 - "build-image": Step 3/22 : COPY apps/connect/package.json apps/connect/package-lock.json ./
-Step #0 - "build-image":  ---> f22e890c4786
-Step #0 - "build-image": Step 4/22 : RUN npm ci
-Step #0 - "build-image":  ---> Running in 76e8c5428405
-Step #0 - "build-image": [91mnpm warn ERESOLVE overriding peer dependency
-Step #0 - "build-image": [0m[91mnpm warn While resolving: @ai-sdk/ui-utils@1.2.11
-Step #0 - "build-image": npm warn Found: zod@4.4.3
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   zod@"^4.4.3" from the root project
-Step #0 - "build-image": npm warn   15 more (@ai-sdk/google, @ai-sdk/provider-utils, ...)
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Could not resolve dependency:
-Step #0 - "build-image": npm warn peer zod@"^3.23.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn   @ai-sdk/ui-utils-v5@"npm:@ai-sdk/ui-utils@1.2.11" from @mastra/core@1.47.0
-Step #0 - "build-image": npm warn   node_modules/@mastra/core
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Conflicting peer dependency: zod@3.25.76
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   peer zod@"^3.23.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn     @ai-sdk/ui-utils-v5@"npm:@ai-sdk/ui-utils@1.2.11" from @mastra/core@1.47.0
-Step #0 - "build-image": npm warn     node_modules/@mastra/core
-Step #0 - "build-image": [0m[91mnpm warn ERESOLVE overriding peer dependency
-Step #0 - "build-image": [0m[91mnpm warn While resolving: @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn Found: zod@4.4.3
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   zod@"^4.4.3" from the root project
-Step #0 - "build-image": npm warn   15 more (@ai-sdk/google, @ai-sdk/provider-utils, ...)
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Could not resolve dependency:
-Step #0 - "build-image": npm warn peer zod@"^3.23.8" from @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5/node_modules/@ai-sdk/provider-utils
-Step #0 - "build-image": npm warn   @ai-sdk/provider-utils@"2.2.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Conflicting peer dependency: zod@3.25.76
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   peer zod@"^3.23.8" from @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5/node_modules/@ai-sdk/provider-utils
-Step #0 - "build-image": npm warn     @ai-sdk/provider-utils@"2.2.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn     node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": [0m
-Step #0 - "build-image": added 572 packages, and audited 573 packages in 13s
-Step #0 - "build-image": 
-Step #0 - "build-image": 172 packages are looking for funding
-Step #0 - "build-image":   run `npm fund` for details
-Step #0 - "build-image": 
-Step #0 - "build-image": 2 low severity vulnerabilities
-Step #0 - "build-image": 
-Step #0 - "build-image": To address all issues, run:
-Step #0 - "build-image":   npm audit fix
-Step #0 - "build-image": 
-Step #0 - "build-image": Run `npm audit` for details.
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container 76e8c5428405
-Step #0 - "build-image":  ---> cbc9b15205a1
-Step #0 - "build-image": Step 5/22 : FROM node:22-bookworm-slim AS build
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 6/22 : WORKDIR /app/apps/connect
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> bc9982372e49
-Step #0 - "build-image": Step 7/22 : COPY --from=deps /app/apps/connect/node_modules ./node_modules
-Step #0 - "build-image":  ---> 25f8f3c0e28b
-Step #0 - "build-image": Step 8/22 : COPY apps/connect ./
-Step #0 - "build-image":  ---> 358e5abaac39
-Step #0 - "build-image": Step 9/22 : RUN npm run build
-Step #0 - "build-image":  ---> Running in 6fac137469a7
-Step #0 - "build-image": 
-Step #0 - "build-image": > poc-connect@1.0.0 build
-Step #0 - "build-image": > mastra build
-Step #0 - "build-image":
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 20:59:57.564 +0000] (Mastra CLI): [36mAnalyzing dependencies...[39m
-Step #0 - "build-image": [91m[BABEL] Note: The code generator has deoptimised the styling of /app/apps/connect/pino-detection.js as it exceeds the max of 500KB.
-Step #0 - "build-image": [0m[32mINFO[39m [2026-07-02 21:00:11.530 +0000] (Mastra CLI): [36mOptimizing dependencies...[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:11.568 +0000] (Mastra CLI): [36mBundling Mastra application[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:18.745 +0000] (Mastra CLI): [36mBundling Mastra done[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:18.746 +0000] (Mastra CLI): [36mCopying public files[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:18.754 +0000] (Mastra CLI): [36mDone copying public files[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:18.754 +0000] (Mastra CLI): [36mCopying .npmrc file[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:18.755 +0000] (Mastra CLI): [36mDone copying .npmrc file[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:18.756 +0000] (Mastra CLI): [36mInstalling dependencies[39m
-Step #0 - "build-image": added 259 packages in 33s
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:51.541 +0000] (Mastra CLI): [36madded 259 packages in 33s[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:51.587 +0000] (Mastra CLI): [36mDone installing dependencies[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:51.588 +0000] (Mastra CLI): [36mGenerating package-lock.json for deploy[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:53.052 +0000] (Mastra CLI): [36mDone generating package-lock.json[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:53.078 +0000] (Mastra CLI): [36mBuild successful, you can now deploy the .mastra/output directory to your target platform.[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:00:53.078 +0000] (Mastra CLI): [36mTo start the server, run: node .mastra/output/index.mjs[39m
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container 6fac137469a7
-Step #0 - "build-image":  ---> 30e487544783
-Step #0 - "build-image": Step 10/22 : FROM node:22-bookworm-slim AS runtime
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 11/22 : WORKDIR /app/apps/connect
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> bc9982372e49
-Step #0 - "build-image": Step 12/22 : ENV NODE_ENV=production
-Step #0 - "build-image":  ---> Running in 3ca9e40571e6
-Step #0 - "build-image": Removing intermediate container 3ca9e40571e6
-Step #0 - "build-image":  ---> 1a45942f0b1f
-Step #0 - "build-image": Step 13/22 : ENV PORT=8080
-Step #0 - "build-image":  ---> Running in 2d17bbc84267
-Step #0 - "build-image": Removing intermediate container 2d17bbc84267
-Step #0 - "build-image":  ---> 0d30a44cd05c
-Step #0 - "build-image": Step 14/22 : ENV HOSTNAME=0.0.0.0
-Step #0 - "build-image":  ---> Running in 87cb8d145dfd
-Step #0 - "build-image": Removing intermediate container 87cb8d145dfd
-Step #0 - "build-image":  ---> df4d68c9a476
-Step #0 - "build-image": Step 15/22 : ENV SKILLS_ROOT=/app/skills-repo
-Step #0 - "build-image":  ---> Running in cdfc841cfaef
-Step #0 - "build-image": Removing intermediate container cdfc841cfaef
-Step #0 - "build-image":  ---> 828005b3cc78
-Step #0 - "build-image": Step 16/22 : RUN apt-get update   && apt-get install -y --no-install-recommends python3 ca-certificates   && rm -rf /var/lib/apt/lists/*
-Step #0 - "build-image":  ---> Running in 591553ebe777
-Step #0 - "build-image": Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-Step #0 - "build-image": Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
-Step #0 - "build-image": Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
-Step #0 - "build-image": Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-Step #0 - "build-image": Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-Step #0 - "build-image": Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [314 kB]
-Step #0 - "build-image": Fetched 9365 kB in 2s (4810 kB/s)
-Step #0 - "build-image": Reading package lists...
-Step #0 - "build-image": Reading package lists...
-Step #0 - "build-image": Building dependency tree...
-Step #0 - "build-image": Reading state information...
-Step #0 - "build-image": The following additional packages will be installed:
-Step #0 - "build-image":   libexpat1 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
-Step #0 - "build-image":   libkrb5support0 libncursesw6 libnsl2 libpython3-stdlib libpython3.11-minimal
-Step #0 - "build-image":   libpython3.11-stdlib libreadline8 libsqlite3-0 libssl3 libtirpc-common
-Step #0 - "build-image":   libtirpc3 media-types openssl python3-minimal python3.11 python3.11-minimal
-Step #0 - "build-image":   readline-common
-Step #0 - "build-image": Suggested packages:
-Step #0 - "build-image":   krb5-doc krb5-user python3-doc python3-tk python3-venv python3.11-venv
-Step #0 - "build-image":   python3.11-doc binutils binfmt-support readline-doc
-Step #0 - "build-image": Recommended packages:
-Step #0 - "build-image":   krb5-locales libgpm2
-Step #0 - "build-image": The following NEW packages will be installed:
-Step #0 - "build-image":   ca-certificates libexpat1 libgssapi-krb5-2 libk5crypto3 libkeyutils1
-Step #0 - "build-image":   libkrb5-3 libkrb5support0 libncursesw6 libnsl2 libpython3-stdlib
-Step #0 - "build-image":   libpython3.11-minimal libpython3.11-stdlib libreadline8 libsqlite3-0 libssl3
-Step #0 - "build-image":   libtirpc-common libtirpc3 media-types openssl python3 python3-minimal
-Step #0 - "build-image":   python3.11 python3.11-minimal readline-common
-Step #0 - "build-image": 0 upgraded, 24 newly installed, 0 to remove and 0 not upgraded.
-Step #0 - "build-image": Need to get 11.0 MB of archives.
-Step #0 - "build-image": After this operation, 36.2 MB of additional disk space will be used.
-Step #0 - "build-image": Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.20-1~deb12u2 [2036 kB]
-Step #0 - "build-image": Get:2 http://deb.debian.org/debian bookworm/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u7 [818 kB]
-Step #0 - "build-image": Get:3 http://deb.debian.org/debian bookworm/main amd64 libexpat1 amd64 2.5.0-1+deb12u2 [99.9 kB]
-Step #0 - "build-image": Get:4 http://deb.debian.org/debian bookworm/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u7 [2066 kB]
-Step #0 - "build-image": Get:5 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
-Step #0 - "build-image": Get:6 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
-Step #0 - "build-image": Get:7 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
-Step #0 - "build-image": Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
-Step #0 - "build-image": Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
-Step #0 - "build-image": Get:10 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
-Step #0 - "build-image": Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
-Step #0 - "build-image": Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
-Step #0 - "build-image": Get:13 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
-Step #0 - "build-image": Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
-Step #0 - "build-image": Get:15 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
-Step #0 - "build-image": Get:16 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
-Step #0 - "build-image": Get:17 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
-Step #0 - "build-image": Get:18 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
-Step #0 - "build-image": Get:19 http://deb.debian.org/debian bookworm/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u7 [1797 kB]
-Step #0 - "build-image": Get:20 http://deb.debian.org/debian bookworm/main amd64 python3.11 amd64 3.11.2-6+deb12u7 [574 kB]
-Step #0 - "build-image": Get:21 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
-Step #0 - "build-image": Get:22 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
-Step #0 - "build-image": Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.20-1~deb12u2 [1439 kB]
-Step #0 - "build-image": Get:24 http://deb.debian.org/debian bookworm/main amd64 ca-certificates all 20230311+deb12u1 [155 kB]
-Step #0 - "build-image": [91mdebconf: delaying package configuration, since apt-utils is not installed
-Step #0 - "build-image": [0mFetched 11.0 MB in 0s (48.3 MB/s)
-Step #0 - "build-image": Selecting previously unselected package libssl3:amd64.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../libssl3_3.0.20-1~deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libssl3:amd64 (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3.11-minimal:amd64.
-Step #0 - "build-image": Preparing to unpack .../libpython3.11-minimal_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package libexpat1:amd64.
-Step #0 - "build-image": Preparing to unpack .../libexpat1_2.5.0-1+deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libexpat1:amd64 (2.5.0-1+deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package python3.11-minimal.
-Step #0 - "build-image": Preparing to unpack .../python3.11-minimal_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking python3.11-minimal (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libssl3:amd64 (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libexpat1:amd64 (2.5.0-1+deb12u2) ...
-Step #0 - "build-image": Setting up python3.11-minimal (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package python3-minimal.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6424 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../00-python3-minimal_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking python3-minimal (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package media-types.
-Step #0 - "build-image": Preparing to unpack .../01-media-types_10.0.0_all.deb ...
-Step #0 - "build-image": Unpacking media-types (10.0.0) ...
-Step #0 - "build-image": Selecting previously unselected package libncursesw6:amd64.
-Step #0 - "build-image": Preparing to unpack .../02-libncursesw6_6.4-4_amd64.deb ...
-Step #0 - "build-image": Unpacking libncursesw6:amd64 (6.4-4) ...
-Step #0 - "build-image": Selecting previously unselected package libkrb5support0:amd64.
-Step #0 - "build-image": Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libk5crypto3:amd64.
-Step #0 - "build-image": Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libkeyutils1:amd64.
-Step #0 - "build-image": Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
-Step #0 - "build-image": Unpacking libkeyutils1:amd64 (1.6.3-2) ...
-Step #0 - "build-image": Selecting previously unselected package libkrb5-3:amd64.
-Step #0 - "build-image": Preparing to unpack .../06-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libgssapi-krb5-2:amd64.
-Step #0 - "build-image": Preparing to unpack .../07-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libtirpc-common.
-Step #0 - "build-image": Preparing to unpack .../08-libtirpc-common_1.3.3+ds-1_all.deb ...
-Step #0 - "build-image": Unpacking libtirpc-common (1.3.3+ds-1) ...
-Step #0 - "build-image": Selecting previously unselected package libtirpc3:amd64.
-Step #0 - "build-image": Preparing to unpack .../09-libtirpc3_1.3.3+ds-1_amd64.deb ...
-Step #0 - "build-image": Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
-Step #0 - "build-image": Selecting previously unselected package libnsl2:amd64.
-Step #0 - "build-image": Preparing to unpack .../10-libnsl2_1.3.0-2_amd64.deb ...
-Step #0 - "build-image": Unpacking libnsl2:amd64 (1.3.0-2) ...
-Step #0 - "build-image": Selecting previously unselected package readline-common.
-Step #0 - "build-image": Preparing to unpack .../11-readline-common_8.2-1.3_all.deb ...
-Step #0 - "build-image": Unpacking readline-common (8.2-1.3) ...
-Step #0 - "build-image": Selecting previously unselected package libreadline8:amd64.
-Step #0 - "build-image": Preparing to unpack .../12-libreadline8_8.2-1.3_amd64.deb ...
-Step #0 - "build-image": Unpacking libreadline8:amd64 (8.2-1.3) ...
-Step #0 - "build-image": Selecting previously unselected package libsqlite3-0:amd64.
-Step #0 - "build-image": Preparing to unpack .../13-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3.11-stdlib:amd64.
-Step #0 - "build-image": Preparing to unpack .../14-libpython3.11-stdlib_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package python3.11.
-Step #0 - "build-image": Preparing to unpack .../15-python3.11_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking python3.11 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3-stdlib:amd64.
-Step #0 - "build-image": Preparing to unpack .../16-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
-Step #0 - "build-image": Setting up python3-minimal (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package python3.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6932 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../python3_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking python3 (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package openssl.
-Step #0 - "build-image": Preparing to unpack .../openssl_3.0.20-1~deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking openssl (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package ca-certificates.
-Step #0 - "build-image": Preparing to unpack .../ca-certificates_20230311+deb12u1_all.deb ...
-Step #0 - "build-image": Unpacking ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": Setting up media-types (10.0.0) ...
-Step #0 - "build-image": Setting up libkeyutils1:amd64 (1.6.3-2) ...
-Step #0 - "build-image": Setting up libtirpc-common (1.3.3+ds-1) ...
-Step #0 - "build-image": Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
-Step #0 - "build-image": Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libncursesw6:amd64 (6.4-4) ...
-Step #0 - "build-image": Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up openssl (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Setting up readline-common (8.2-1.3) ...
-Step #0 - "build-image": Setting up libreadline8:amd64 (8.2-1.3) ...
-Step #0 - "build-image": Setting up ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": debconf: unable to initialize frontend: Dialog
-Step #0 - "build-image": debconf: (TERM is not set, so the dialog frontend is not usable.)
-Step #0 - "build-image": debconf: falling back to frontend: Readline
-Step #0 - "build-image": debconf: unable to initialize frontend: Readline
-Step #0 - "build-image": debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-Step #0 - "build-image": debconf: falling back to frontend: Teletype
-Step #0 - "build-image": Updating certificates in /etc/ssl/certs...
-Step #0 - "build-image": 142 added, 0 removed; done.
-Step #0 - "build-image": Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
-Step #0 - "build-image": Setting up libnsl2:amd64 (1.3.0-2) ...
-Step #0 - "build-image": Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
-Step #0 - "build-image": Setting up python3.11 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up python3 (3.11.2-1+b1) ...
-Step #0 - "build-image": running python rtupdate hooks for python3.11...
-Step #0 - "build-image": running python post-rtupdate hooks for python3.11...
-Step #0 - "build-image": Processing triggers for libc-bin (2.36-9+deb12u14) ...
-Step #0 - "build-image": Processing triggers for ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": Updating certificates in /etc/ssl/certs...
-Step #0 - "build-image": 0 added, 0 removed; done.
-Step #0 - "build-image": Running hooks in /etc/ca-certificates/update.d...
-Step #0 - "build-image": done.
-Step #0 - "build-image": Removing intermediate container 591553ebe777
-Step #0 - "build-image":  ---> 44882e3e1d95
-Step #0 - "build-image": Step 17/22 : COPY --from=deps /app/apps/connect/node_modules ./node_modules
-Step #0 - "build-image":  ---> de3968ddc7b2
-Step #0 - "build-image": Step 18/22 : COPY --from=build /app/apps/connect/.mastra/output ./.mastra/output
-Step #0 - "build-image":  ---> 6ac9672e8240
-Step #0 - "build-image": Step 19/22 : COPY apps/planner/skills-repo /app/skills-repo
-Step #0 - "build-image":  ---> c74376c07096
-Step #0 - "build-image": Step 20/22 : EXPOSE 8080
-Step #0 - "build-image":  ---> Running in 787649532f39
-Step #0 - "build-image": Removing intermediate container 787649532f39
-Step #0 - "build-image":  ---> 301df597746e
-Step #0 - "build-image": Step 21/22 : WORKDIR /app/apps/connect/.mastra/output
-Step #0 - "build-image":  ---> Running in 9f2fd1ffc8b1
-Step #0 - "build-image": Removing intermediate container 9f2fd1ffc8b1
-Step #0 - "build-image":  ---> 4f35b57d5e21
-Step #0 - "build-image": Step 22/22 : CMD ["node", "index.mjs"]
-Step #0 - "build-image":  ---> Running in 2707a87ac794
-Step #0 - "build-image": Removing intermediate container 2707a87ac794
-Step #0 - "build-image":  ---> 2431891abf66
-Step #0 - "build-image": Successfully built 2431891abf66
-Step #0 - "build-image": Successfully tagged asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-connect:manual-20260703-055340
-Finished Step #0 - "build-image"
-Starting Step #1 - "push-image"
-Step #1 - "push-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #1 - "push-image": The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-connect]
-Step #1 - "push-image": 6f13a830a971: Preparing
-Step #1 - "push-image": 1f328931cd3d: Preparing
-Step #1 - "push-image": a2f256cf7d0f: Preparing
-Step #1 - "push-image": eec605a1a91c: Preparing
-Step #1 - "push-image": f04e3554b3ee: Preparing
-Step #1 - "push-image": 1454f276ffde: Preparing
-Step #1 - "push-image": e269173647da: Preparing
-Step #1 - "push-image": 320b9cd843ea: Preparing
-Step #1 - "push-image": 6504d7cb1ef6: Preparing
-Step #1 - "push-image": b05a96227958: Preparing
-Step #1 - "push-image": 320b9cd843ea: Layer already exists
-Step #1 - "push-image": 1454f276ffde: Layer already exists
-Step #1 - "push-image": e269173647da: Layer already exists
-Step #1 - "push-image": 6504d7cb1ef6: Layer already exists
-Step #1 - "push-image": 6f13a830a971: Pushed
-Step #1 - "push-image": f04e3554b3ee: Pushed
-Step #1 - "push-image": eec605a1a91c: Pushed
-Step #1 - "push-image": b05a96227958: Pushed
-Step #1 - "push-image": 1f328931cd3d: Pushed
-Step #1 - "push-image": a2f256cf7d0f: Pushed
-Step #1 - "push-image": manual-20260703-055340: digest: sha256:ce84bf1434737dd967606af5897500197300606580a1dca5613b8cf4cf35b137 size: 2420
-Finished Step #1 - "push-image"
-Starting Step #2 - "deploy-service"
-Step #2 - "deploy-service": Pulling image: gcr.io/google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": Using default tag: latest
-Step #2 - "deploy-service": latest: Pulling from google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": e95a6c7ea7d4: Pulling fs layer
-Step #2 - "deploy-service": f1cd6f10fdb5: Pulling fs layer
-Step #2 - "deploy-service": ef3bea01a52f: Pulling fs layer
-Step #2 - "deploy-service": 7308af14aee4: Pulling fs layer
-Step #2 - "deploy-service": 87729684b1ec: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Verifying Checksum
-Step #2 - "deploy-service": ebb5885dfd47: Download complete
-Step #2 - "deploy-service": 87729684b1ec: Download complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Verifying Checksum
-Step #2 - "deploy-service": f1cd6f10fdb5: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Verifying Checksum
-Step #2 - "deploy-service": e95a6c7ea7d4: Download complete
-Step #2 - "deploy-service": 7308af14aee4: Verifying Checksum
-Step #2 - "deploy-service": 7308af14aee4: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Pull complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Pull complete
-Step #2 - "deploy-service": ef3bea01a52f: Download complete
-Step #2 - "deploy-service": ef3bea01a52f: Pull complete
-Step #2 - "deploy-service": 7308af14aee4: Pull complete
-Step #2 - "deploy-service": 87729684b1ec: Pull complete
-Step #2 - "deploy-service": ebb5885dfd47: Pull complete
-Step #2 - "deploy-service": Digest: sha256:481bd8da19a980f0dba09596fed9e27755b6b16827382a8a146363c00af6a17f
-Step #2 - "deploy-service": Status: Downloaded newer image for gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": Deploying container to Cloud Run service [ter-connect] in project [tech-event-royale-dev] region [asia-northeast1]
-Step #2 - "deploy-service": Deploying...
-Step #2 - "deploy-service": Setting IAM Policy...........warning
-Step #2 - "deploy-service": Creating Revision.....................................................................................................................................................................................done
-Step #2 - "deploy-service": Routing traffic.....done
-Step #2 - "deploy-service": Completed with warnings:
-Step #2 - "deploy-service":   Setting IAM policy failed, try "gcloud beta run services remove-iam-policy-binding --region=asia-northeast1 --member=allUsers --role=roles/run.invoker ter-connect"
-Step #2 - "deploy-service": Service [ter-connect] revision [ter-connect-00015-h6t] has been deployed and is serving 100 percent of traffic.
-Step #2 - "deploy-service": Service URL: https://ter-connect-47206154852.asia-northeast1.run.app
-Step #2 - "deploy-service": Proxy locally with: gcloud run services proxy ter-connect --region asia-northeast1 --project tech-event-royale-dev
-Finished Step #2 - "deploy-service"
-Starting Step #3 - "post-deploy-guards"
-Step #3 - "post-deploy-guards": Already have image (with digest): gcr.io/google.com/cloudsdktool/cloud-sdk
-Finished Step #3 - "post-deploy-guards"
-PUSH
-Pushing asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-connect:manual-20260703-055340
-The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-connect]
-6f13a830a971: Preparing
-1f328931cd3d: Preparing
-a2f256cf7d0f: Preparing
-eec605a1a91c: Preparing
-f04e3554b3ee: Preparing
-1454f276ffde: Preparing
-e269173647da: Preparing
-320b9cd843ea: Preparing
-6504d7cb1ef6: Preparing
-b05a96227958: Preparing
-1f328931cd3d: Layer already exists
-6f13a830a971: Layer already exists
-1454f276ffde: Layer already exists
-6504d7cb1ef6: Layer already exists
-eec605a1a91c: Layer already exists
-b05a96227958: Layer already exists
-e269173647da: Layer already exists
-f04e3554b3ee: Layer already exists
-a2f256cf7d0f: Layer already exists
-320b9cd843ea: Layer already exists
-manual-20260703-055340: digest: sha256:ce84bf1434737dd967606af5897500197300606580a1dca5613b8cf4cf35b137 size: 2420
-DONE
---------------------------------------------------------------------------------
-ID                                    CREATE_TIME                DURATION  SOURCE                                                                                               IMAGES                                                                                                     STATUS
-26ed3bd8-cd51-4195-bbf8-63e34f20e83b  2026-07-02T20:58:55+00:00  5M16S     gs://tech-event-royale-dev_cloudbuild/source/1783025933.548186-9b667a126faa422f921990e32ced55be.tgz  asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-connect:manual-20260703-055340  SUCCESS
-=== 3/4 ter-planner ===
-Creating temporary archive of 524 file(s) totalling 10.6 MiB before compression.
-Some files were not included in the source upload.
-
-Check the gcloud log [/home/masato/.config/gcloud/logs/2026.07.03/06.04.16.235793.log] to see which files and the contents of the
-default gcloudignore file used (see `$ gcloud topic gcloudignore` to learn
-more).
-
-Uploading tarball of [.] to [gs://tech-event-royale-dev_cloudbuild/source/1783026256.347069-a81b116e76b94bba83b35c295c6ec9af.tgz]
-Created [https://cloudbuild.googleapis.com/v1/projects/tech-event-royale-dev/locations/asia-northeast1/builds/2a7dd4ce-dbfe-4291-bfee-6290a758119f].
-Logs are available at [ https://console.cloud.google.com/cloud-build/builds;region=asia-northeast1/2a7dd4ce-dbfe-4291-bfee-6290a758119f?project=47206154852 ].
-Waiting for build to complete. Polling interval: 1 second(s).
------------------------------ REMOTE BUILD OUTPUT ------------------------------
-starting build "2a7dd4ce-dbfe-4291-bfee-6290a758119f"
-
-FETCHSOURCE
-Fetching storage object: gs://tech-event-royale-dev_cloudbuild/source/1783026256.347069-a81b116e76b94bba83b35c295c6ec9af.tgz#1783026258283813
-Copying gs://tech-event-royale-dev_cloudbuild/source/1783026256.347069-a81b116e76b94bba83b35c295c6ec9af.tgz#1783026258283813...
-/ [0 files][    0.0 B/  3.3 MiB]                                                / [0 files][264.0 KiB/  3.3 MiB]                                                -- [1 files][  3.3 MiB/  3.3 MiB]                                                
-Operation completed over 1 objects/3.3 MiB.
-BUILD
-Starting Step #0 - "build-image"
-Step #0 - "build-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #0 - "build-image": Sending build context to Docker daemon  11.49MB
-Step #0 - "build-image": Step 1/21 : FROM node:22-bookworm-slim AS deps
-Step #0 - "build-image": 22-bookworm-slim: Pulling from library/node
-Step #0 - "build-image": 68629629b516: Pulling fs layer
-Step #0 - "build-image": 8a8f99d8b62d: Pulling fs layer
-Step #0 - "build-image": 3de69d675a4d: Pulling fs layer
-Step #0 - "build-image": 6c81c36100ac: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Verifying Checksum
-Step #0 - "build-image": c08735c7f0f9: Download complete
-Step #0 - "build-image": 8a8f99d8b62d: Verifying Checksum
-Step #0 - "build-image": 8a8f99d8b62d: Download complete
-Step #0 - "build-image": 6c81c36100ac: Download complete
-Step #0 - "build-image": 68629629b516: Verifying Checksum
-Step #0 - "build-image": 68629629b516: Download complete
-Step #0 - "build-image": 3de69d675a4d: Verifying Checksum
-Step #0 - "build-image": 3de69d675a4d: Download complete
-Step #0 - "build-image": 68629629b516: Pull complete
-Step #0 - "build-image": 8a8f99d8b62d: Pull complete
-Step #0 - "build-image": 3de69d675a4d: Pull complete
-Step #0 - "build-image": 6c81c36100ac: Pull complete
-Step #0 - "build-image": c08735c7f0f9: Pull complete
-Step #0 - "build-image": Digest: sha256:813a7480f28fdadac1f7f5c824bcdad435b5bc1322a5968bbbdef8d058f9dff4
-Step #0 - "build-image": Status: Downloaded newer image for node:22-bookworm-slim
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 2/21 : WORKDIR /app/apps/planner
-Step #0 - "build-image":  ---> Running in 1771dee52124
-Step #0 - "build-image": Removing intermediate container 1771dee52124
-Step #0 - "build-image":  ---> 1c403f756545
-Step #0 - "build-image": Step 3/21 : COPY apps/planner/package.json apps/planner/package-lock.json ./
-Step #0 - "build-image":  ---> 2f432c4c8917
-Step #0 - "build-image": Step 4/21 : RUN npm ci
-Step #0 - "build-image":  ---> Running in 568c6bc31998
-Step #0 - "build-image": [91mnpm warn ERESOLVE overriding peer dependency
-Step #0 - "build-image": [0m[91mnpm warn While resolving: @ai-sdk/ui-utils@1.2.11
-Step #0 - "build-image": npm warn Found: zod@4.4.3
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   zod@"4.4.3" from the root project
-Step #0 - "build-image": npm warn   13 more (@ai-sdk/google, @ai-sdk/provider-utils, ...)
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Could not resolve dependency:
-Step #0 - "build-image": npm warn peer zod@"^3.23.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn   @ai-sdk/ui-utils-v5@"npm:@ai-sdk/ui-utils@1.2.11" from @mastra/core@1.47.0
-Step #0 - "build-image": npm warn   node_modules/@mastra/core
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Conflicting peer dependency: zod@3.25.76
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   peer zod@"^3.23.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn     @ai-sdk/ui-utils-v5@"npm:@ai-sdk/ui-utils@1.2.11" from @mastra/core@1.47.0
-Step #0 - "build-image": npm warn     node_modules/@mastra/core
-Step #0 - "build-image": [0m[91mnpm warn ERESOLVE overriding peer dependency
-Step #0 - "build-image": [0m[91mnpm warn While resolving: @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn Found: zod@4.4.3
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   zod@"4.4.3" from the root project
-Step #0 - "build-image": npm warn   13 more (@ai-sdk/google, @ai-sdk/provider-utils, ...)
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Could not resolve dependency:
-Step #0 - "build-image": npm warn peer zod@"^3.23.8" from @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5/node_modules/@ai-sdk/provider-utils
-Step #0 - "build-image": npm warn   @ai-sdk/provider-utils@"2.2.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": npm warn
-Step #0 - "build-image": npm warn Conflicting peer dependency: zod@3.25.76
-Step #0 - "build-image": npm warn node_modules/zod
-Step #0 - "build-image": npm warn   peer zod@"^3.23.8" from @ai-sdk/provider-utils@2.2.8
-Step #0 - "build-image": npm warn   node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5/node_modules/@ai-sdk/provider-utils
-Step #0 - "build-image": npm warn     @ai-sdk/provider-utils@"2.2.8" from @ai-sdk/ui-utils-v5@1.2.11
-Step #0 - "build-image": npm warn     node_modules/@mastra/core/node_modules/@ai-sdk/ui-utils-v5
-Step #0 - "build-image": [0m
-Step #0 - "build-image": added 556 packages, and audited 557 packages in 14s
-Step #0 - "build-image": 
-Step #0 - "build-image": 169 packages are looking for funding
-Step #0 - "build-image":   run `npm fund` for details
-Step #0 - "build-image": 
-Step #0 - "build-image": 2 low severity vulnerabilities
-Step #0 - "build-image": 
-Step #0 - "build-image": To address all issues, run:
-Step #0 - "build-image":   npm audit fix
-Step #0 - "build-image": 
-Step #0 - "build-image": Run `npm audit` for details.
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container 568c6bc31998
-Step #0 - "build-image":  ---> d536abc751fc
-Step #0 - "build-image": Step 5/21 : FROM node:22-bookworm-slim AS build
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 6/21 : WORKDIR /app/apps/planner
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> 1c403f756545
-Step #0 - "build-image": Step 7/21 : COPY --from=deps /app/apps/planner/node_modules ./node_modules
-Step #0 - "build-image":  ---> b0520d63d6c7
-Step #0 - "build-image": Step 8/21 : COPY apps/planner ./
-Step #0 - "build-image":  ---> ec383bec7e1f
-Step #0 - "build-image": Step 9/21 : RUN npm run build
-Step #0 - "build-image":  ---> Running in aa5df31067ae
-Step #0 - "build-image": 
-Step #0 - "build-image": > poc-planner@1.0.0 build
-Step #0 - "build-image": > mastra build
-Step #0 - "build-image":
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:05:25.396 +0000] (Mastra CLI): [36mAnalyzing dependencies...[39m
-Step #0 - "build-image": [91m[BABEL] Note: The code generator has deoptimised the styling of /app/apps/planner/pino-detection.js as it exceeds the max of 500KB.
-Step #0 - "build-image": [0m[32mINFO[39m [2026-07-02 21:05:55.024 +0000] (Mastra CLI): [36mOptimizing dependencies...[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:05:55.055 +0000] (Mastra CLI): [36mBundling Mastra application[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:03.221 +0000] (Mastra CLI): [36mBundling Mastra done[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:03.222 +0000] (Mastra CLI): [36mCopying public files[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:03.232 +0000] (Mastra CLI): [36mDone copying public files[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:03.232 +0000] (Mastra CLI): [36mCopying .npmrc file[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:03.233 +0000] (Mastra CLI): [36mDone copying .npmrc file[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:03.234 +0000] (Mastra CLI): [36mInstalling dependencies[39m
-Step #0 - "build-image": added 256 packages in 27s
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:30.177 +0000] (Mastra CLI): [36madded 256 packages in 27s[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:30.256 +0000] (Mastra CLI): [36mDone installing dependencies[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:30.257 +0000] (Mastra CLI): [36mGenerating package-lock.json for deploy[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:31.699 +0000] (Mastra CLI): [36mDone generating package-lock.json[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:31.720 +0000] (Mastra CLI): [36mBuild successful, you can now deploy the .mastra/output directory to your target platform.[39m
-Step #0 - "build-image": [32mINFO[39m [2026-07-02 21:06:31.721 +0000] (Mastra CLI): [36mTo start the server, run: node .mastra/output/index.mjs[39m
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container aa5df31067ae
-Step #0 - "build-image":  ---> 9e12afad6d5c
-Step #0 - "build-image": Step 10/21 : FROM node:22-bookworm-slim AS runtime
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 11/21 : WORKDIR /app/apps/planner
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> 1c403f756545
-Step #0 - "build-image": Step 12/21 : ENV NODE_ENV=production
-Step #0 - "build-image":  ---> Running in 0abcd56ecf2e
-Step #0 - "build-image": Removing intermediate container 0abcd56ecf2e
-Step #0 - "build-image":  ---> 6d4bf17246a2
-Step #0 - "build-image": Step 13/21 : ENV PORT=8080
-Step #0 - "build-image":  ---> Running in ca5926219d9a
-Step #0 - "build-image": Removing intermediate container ca5926219d9a
-Step #0 - "build-image":  ---> 3f208215132e
-Step #0 - "build-image": Step 14/21 : ENV HOSTNAME=0.0.0.0
-Step #0 - "build-image":  ---> Running in 982eef49f85a
-Step #0 - "build-image": Removing intermediate container 982eef49f85a
-Step #0 - "build-image":  ---> a44dc57d0a80
-Step #0 - "build-image": Step 15/21 : ENV SKILLS_ROOT=/app/skills-repo
-Step #0 - "build-image":  ---> Running in 6d57ba1b4a85
-Step #0 - "build-image": Removing intermediate container 6d57ba1b4a85
-Step #0 - "build-image":  ---> 14c6505bb539
-Step #0 - "build-image": Step 16/21 : COPY --from=deps /app/apps/planner/node_modules ./node_modules
-Step #0 - "build-image":  ---> d0e4328a4626
-Step #0 - "build-image": Step 17/21 : COPY --from=build /app/apps/planner/.mastra/output ./.mastra/output
-Step #0 - "build-image":  ---> eb6cd8d991e8
-Step #0 - "build-image": Step 18/21 : COPY apps/planner/skills-repo /app/skills-repo
-Step #0 - "build-image":  ---> 29310f223398
-Step #0 - "build-image": Step 19/21 : EXPOSE 8080
-Step #0 - "build-image":  ---> Running in 007d27177390
-Step #0 - "build-image": Removing intermediate container 007d27177390
-Step #0 - "build-image":  ---> 450778c118c9
-Step #0 - "build-image": Step 20/21 : WORKDIR /app/apps/planner/.mastra/output
-Step #0 - "build-image":  ---> Running in ef865aaa0eff
-Step #0 - "build-image": Removing intermediate container ef865aaa0eff
-Step #0 - "build-image":  ---> 9e42b142d83b
-Step #0 - "build-image": Step 21/21 : CMD ["node", "index.mjs"]
-Step #0 - "build-image":  ---> Running in ad193f583d85
-Step #0 - "build-image": Removing intermediate container ad193f583d85
-Step #0 - "build-image":  ---> 8a66e05edea4
-Step #0 - "build-image": Successfully built 8a66e05edea4
-Step #0 - "build-image": Successfully tagged asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-planner:manual-20260703-055340
-Finished Step #0 - "build-image"
-Starting Step #1 - "push-image"
-Step #1 - "push-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #1 - "push-image": The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-planner]
-Step #1 - "push-image": a45f5c63fa48: Preparing
-Step #1 - "push-image": 6ec047eac1e5: Preparing
-Step #1 - "push-image": 2bb896144c63: Preparing
-Step #1 - "push-image": 32391992fad0: Preparing
-Step #1 - "push-image": 1454f276ffde: Preparing
-Step #1 - "push-image": e269173647da: Preparing
-Step #1 - "push-image": 320b9cd843ea: Preparing
-Step #1 - "push-image": 6504d7cb1ef6: Preparing
-Step #1 - "push-image": b05a96227958: Preparing
-Step #1 - "push-image": 1454f276ffde: Layer already exists
-Step #1 - "push-image": 6504d7cb1ef6: Layer already exists
-Step #1 - "push-image": 320b9cd843ea: Layer already exists
-Step #1 - "push-image": e269173647da: Layer already exists
-Step #1 - "push-image": 32391992fad0: Pushed
-Step #1 - "push-image": a45f5c63fa48: Pushed
-Step #1 - "push-image": b05a96227958: Pushed
-Step #1 - "push-image": 6ec047eac1e5: Pushed
-Step #1 - "push-image": 2bb896144c63: Pushed
-Step #1 - "push-image": manual-20260703-055340: digest: sha256:d5819f01bad65bb7ccfea3a98b62c7de33c64b6f47b7eb05850a78d51fae37c0 size: 2207
-Finished Step #1 - "push-image"
-Starting Step #2 - "deploy-service"
-Step #2 - "deploy-service": Pulling image: gcr.io/google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": Using default tag: latest
-Step #2 - "deploy-service": latest: Pulling from google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": e95a6c7ea7d4: Pulling fs layer
-Step #2 - "deploy-service": f1cd6f10fdb5: Pulling fs layer
-Step #2 - "deploy-service": ef3bea01a52f: Pulling fs layer
-Step #2 - "deploy-service": 7308af14aee4: Pulling fs layer
-Step #2 - "deploy-service": 87729684b1ec: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Verifying Checksum
-Step #2 - "deploy-service": ebb5885dfd47: Download complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Verifying Checksum
-Step #2 - "deploy-service": f1cd6f10fdb5: Download complete
-Step #2 - "deploy-service": 87729684b1ec: Verifying Checksum
-Step #2 - "deploy-service": 87729684b1ec: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Verifying Checksum
-Step #2 - "deploy-service": e95a6c7ea7d4: Download complete
-Step #2 - "deploy-service": 7308af14aee4: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Pull complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Pull complete
-Step #2 - "deploy-service": ef3bea01a52f: Verifying Checksum
-Step #2 - "deploy-service": ef3bea01a52f: Download complete
-Step #2 - "deploy-service": ef3bea01a52f: Pull complete
-Step #2 - "deploy-service": 7308af14aee4: Pull complete
-Step #2 - "deploy-service": 87729684b1ec: Pull complete
-Step #2 - "deploy-service": ebb5885dfd47: Pull complete
-Step #2 - "deploy-service": Digest: sha256:481bd8da19a980f0dba09596fed9e27755b6b16827382a8a146363c00af6a17f
-Step #2 - "deploy-service": Status: Downloaded newer image for gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": Deploying container to Cloud Run service [ter-planner] in project [tech-event-royale-dev] region [asia-northeast1]
-Step #2 - "deploy-service": Deploying...
-Step #2 - "deploy-service": Setting IAM Policy...........warning
-Step #2 - "deploy-service": Creating Revision.................................................................done
-Step #2 - "deploy-service": Completed with warnings:
-Step #2 - "deploy-service":   Setting IAM policy failed, try "gcloud beta run services remove-iam-policy-binding --region=asia-northeast1 --member=allUsers --role=roles/run.invoker ter-planner"
-Step #2 - "deploy-service": Service [ter-planner] revision [ter-planner-00017-2rp] has been deployed and is serving 0 percent of traffic.
-Step #2 - "deploy-service": Proxy locally with: gcloud run services proxy ter-planner --region asia-northeast1 --project tech-event-royale-dev
-Finished Step #2 - "deploy-service"
-Starting Step #3 - "post-deploy-guards"
-Step #3 - "post-deploy-guards": Already have image (with digest): gcr.io/google.com/cloudsdktool/cloud-sdk
-Step #3 - "post-deploy-guards": Planner ingress/IAM guard passed
-Finished Step #3 - "post-deploy-guards"
-PUSH
-Pushing asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-planner:manual-20260703-055340
-The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-planner]
-a45f5c63fa48: Preparing
-6ec047eac1e5: Preparing
-2bb896144c63: Preparing
-32391992fad0: Preparing
-1454f276ffde: Preparing
-e269173647da: Preparing
-320b9cd843ea: Preparing
-6504d7cb1ef6: Preparing
-b05a96227958: Preparing
-32391992fad0: Layer already exists
-6ec047eac1e5: Layer already exists
-b05a96227958: Layer already exists
-e269173647da: Layer already exists
-2bb896144c63: Layer already exists
-320b9cd843ea: Layer already exists
-a45f5c63fa48: Layer already exists
-1454f276ffde: Layer already exists
-6504d7cb1ef6: Layer already exists
-manual-20260703-055340: digest: sha256:d5819f01bad65bb7ccfea3a98b62c7de33c64b6f47b7eb05850a78d51fae37c0 size: 2207
-DONE
---------------------------------------------------------------------------------
-ID                                    CREATE_TIME                DURATION  SOURCE                                                                                               IMAGES                                                                                                     STATUS
-2a7dd4ce-dbfe-4291-bfee-6290a758119f  2026-07-02T21:04:18+00:00  5M9S      gs://tech-event-royale-dev_cloudbuild/source/1783026256.347069-a81b116e76b94bba83b35c295c6ec9af.tgz  asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-planner:manual-20260703-055340  SUCCESS
-=== 4/4 ter-web ===
-Creating temporary archive of 524 file(s) totalling 10.7 MiB before compression.
-Some files were not included in the source upload.
-
-Check the gcloud log [/home/masato/.config/gcloud/logs/2026.07.03/06.09.32.086637.log] to see which files and the contents of the
-default gcloudignore file used (see `$ gcloud topic gcloudignore` to learn
-more).
-
-Uploading tarball of [.] to [gs://tech-event-royale-dev_cloudbuild/source/1783026572.187349-da6a4febd5d149409334093a0724c99a.tgz]
-Created [https://cloudbuild.googleapis.com/v1/projects/tech-event-royale-dev/locations/asia-northeast1/builds/f45c3819-b001-4cab-8c95-be143bc74c21].
-Logs are available at [ https://console.cloud.google.com/cloud-build/builds;region=asia-northeast1/f45c3819-b001-4cab-8c95-be143bc74c21?project=47206154852 ].
-Waiting for build to complete. Polling interval: 1 second(s).
-
-BUILD FAILURE: Build step failure: build step 3 "gcr.io/google.com/cloudsdktool/cloud-sdk" failed: step exited with non-zero status: 1
-ERROR: (gcloud.builds.submit) build f45c3819-b001-4cab-8c95-be143bc74c21 completed with status "FAILURE"
------------------------------ REMOTE BUILD OUTPUT ------------------------------
-starting build "f45c3819-b001-4cab-8c95-be143bc74c21"
-
-FETCHSOURCE
-Fetching storage object: gs://tech-event-royale-dev_cloudbuild/source/1783026572.187349-da6a4febd5d149409334093a0724c99a.tgz#1783026574202446
-Copying gs://tech-event-royale-dev_cloudbuild/source/1783026572.187349-da6a4febd5d149409334093a0724c99a.tgz#1783026574202446...
-/ [0 files][    0.0 B/  3.3 MiB]                                                -- [0 files][  2.1 MiB/  3.3 MiB]                                                - [1 files][  3.3 MiB/  3.3 MiB]                                                
-Operation completed over 1 objects/3.3 MiB.
-BUILD
-Starting Step #0 - "build-image"
-Step #0 - "build-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #0 - "build-image": Sending build context to Docker daemon  11.49MB
-Step #0 - "build-image": Step 1/20 : FROM node:22-bookworm-slim AS deps
-Step #0 - "build-image": 22-bookworm-slim: Pulling from library/node
-Step #0 - "build-image": 68629629b516: Pulling fs layer
-Step #0 - "build-image": 8a8f99d8b62d: Pulling fs layer
-Step #0 - "build-image": 3de69d675a4d: Pulling fs layer
-Step #0 - "build-image": 6c81c36100ac: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Pulling fs layer
-Step #0 - "build-image": c08735c7f0f9: Verifying Checksum
-Step #0 - "build-image": c08735c7f0f9: Download complete
-Step #0 - "build-image": 6c81c36100ac: Verifying Checksum
-Step #0 - "build-image": 6c81c36100ac: Download complete
-Step #0 - "build-image": 8a8f99d8b62d: Verifying Checksum
-Step #0 - "build-image": 8a8f99d8b62d: Download complete
-Step #0 - "build-image": 68629629b516: Verifying Checksum
-Step #0 - "build-image": 68629629b516: Download complete
-Step #0 - "build-image": 3de69d675a4d: Verifying Checksum
-Step #0 - "build-image": 3de69d675a4d: Download complete
-Step #0 - "build-image": 68629629b516: Pull complete
-Step #0 - "build-image": 8a8f99d8b62d: Pull complete
-Step #0 - "build-image": 3de69d675a4d: Pull complete
-Step #0 - "build-image": 6c81c36100ac: Pull complete
-Step #0 - "build-image": c08735c7f0f9: Pull complete
-Step #0 - "build-image": Digest: sha256:813a7480f28fdadac1f7f5c824bcdad435b5bc1322a5968bbbdef8d058f9dff4
-Step #0 - "build-image": Status: Downloaded newer image for node:22-bookworm-slim
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 2/20 : WORKDIR /app/apps/web
-Step #0 - "build-image":  ---> Running in 777788974d38
-Step #0 - "build-image": Removing intermediate container 777788974d38
-Step #0 - "build-image":  ---> 58a76d3db0af
-Step #0 - "build-image": Step 3/20 : COPY apps/web/package.json apps/web/package-lock.json ./
-Step #0 - "build-image":  ---> adada9a8f6f3
-Step #0 - "build-image": Step 4/20 : RUN bash -lc 'for i in 1 2 3; do npm ci && exit 0; echo "npm ci failed, retry ${i}/3" >&2; sleep $((i * 5)); done; exit 1'
-Step #0 - "build-image":  ---> Running in dd4417ef19a8
-Step #0 - "build-image": [91mnpm warn deprecated recharts@2.15.4: 1.x and 2.x branches are no longer active. Bump to Recharts v3 to receive latest features and bugfixes. See https://github.com/recharts/recharts/wiki/3.0-migration-guide
-Step #0 - "build-image": [0m
-Step #0 - "build-image": added 617 packages, and audited 618 packages in 26s
-Step #0 - "build-image": 
-Step #0 - "build-image": 260 packages are looking for funding
-Step #0 - "build-image":   run `npm fund` for details
-Step #0 - "build-image": 
-Step #0 - "build-image": 2 moderate severity vulnerabilities
-Step #0 - "build-image": 
-Step #0 - "build-image": To address all issues (including breaking changes), run:
-Step #0 - "build-image":   npm audit fix --force
-Step #0 - "build-image": 
-Step #0 - "build-image": Run `npm audit` for details.
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container dd4417ef19a8
-Step #0 - "build-image":  ---> cdd57baf5209
-Step #0 - "build-image": Step 5/20 : FROM node:22-bookworm-slim AS build
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 6/20 : WORKDIR /app/apps/web
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> 58a76d3db0af
-Step #0 - "build-image": Step 7/20 : COPY --from=deps /app/apps/web/node_modules ./node_modules
-Step #0 - "build-image":  ---> 7221b56794ba
-Step #0 - "build-image": Step 8/20 : COPY apps/web ./
-Step #0 - "build-image":  ---> a2cdcc75d2bc
-Step #0 - "build-image": Step 9/20 : RUN npm run build
-Step #0 - "build-image":  ---> Running in 41f90b1278f5
-Step #0 - "build-image": 
-Step #0 - "build-image": > poc-web-openui@0.1.0 build
-Step #0 - "build-image": > next build
-Step #0 - "build-image":
-Step #0 - "build-image": Attention: Next.js now collects completely anonymous telemetry regarding usage.
-Step #0 - "build-image": This information is used to shape Next.js' roadmap and prioritize features.
-Step #0 - "build-image": You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-Step #0 - "build-image": https://nextjs.org/telemetry
-Step #0 - "build-image": 
-Step #0 - "build-image": ▲ Next.js 16.2.9 (Turbopack)
-Step #0 - "build-image": 
-Step #0 - "build-image":   Creating an optimized production build ...
-Step #0 - "build-image": ✓ Compiled successfully in 28.2s
-Step #0 - "build-image":   Running TypeScript ...
-Step #0 - "build-image":   Finished TypeScript in 11.0s ...
-Step #0 - "build-image":   Collecting page data using 1 worker ...
-Step #0 - "build-image":   Generating static pages using 1 worker (0/25) ...
-Step #0 - "build-image":   Generating static pages using 1 worker (6/25)
-Step #0 - "build-image":   Generating static pages using 1 worker (12/25) 
-Step #0 - "build-image":   Generating static pages using 1 worker (18/25)
-Step #0 - "build-image": ✓ Generating static pages using 1 worker (25/25) in 1251ms
-Step #0 - "build-image":   Finalizing page optimization ...
-Step #0 - "build-image": 
-Step #0 - "build-image": Route (app)
-Step #0 - "build-image": ┌ ○ /
-Step #0 - "build-image": ├ ○ /_not-found
-Step #0 - "build-image": ├ ƒ /api/acquired-skills
-Step #0 - "build-image": ├ ƒ /api/ask-frequency
-Step #0 - "build-image": ├ ƒ /api/chat
-Step #0 - "build-image": ├ ƒ /api/discovery-ask
-Step #0 - "build-image": ├ ƒ /api/discovery-events
-Step #0 - "build-image": ├ ƒ /api/merge-pr
-Step #0 - "build-image": ├ ƒ /api/ops-change-log
-Step #0 - "build-image": ├ ƒ /api/ops-density
-Step #0 - "build-image": ├ ƒ /api/ops-finops
-Step #0 - "build-image": ├ ƒ /api/ops-skill-flags
-Step #0 - "build-image": ├ ƒ /api/ops-sync-status
-Step #0 - "build-image": ├ ƒ /api/pending-runs
-Step #0 - "build-image": ├ ƒ /api/skill-flags
-Step #0 - "build-image": ├ ƒ /api/skill-flags/reset
-Step #0 - "build-image": ├ ƒ /api/threads/create
-Step #0 - "build-image": ├ ƒ /api/threads/delete/[id]
-Step #0 - "build-image": ├ ƒ /api/threads/get
-Step #0 - "build-image": ├ ƒ /api/threads/get/[threadId]
-Step #0 - "build-image": ├ ƒ /api/threads/update/[id]
-Step #0 - "build-image": ├ ƒ /api/workflow/resume
-Step #0 - "build-image": ├ ƒ /api/workflow/run/[runId]
-Step #0 - "build-image": ├ ƒ /api/workflow/start
-Step #0 - "build-image": ├ ○ /chat
-Step #0 - "build-image": ├ ○ /discovery
-Step #0 - "build-image": ├ ○ /evolution
-Step #0 - "build-image": └ ○ /ops
-Step #0 - "build-image": 
-Step #0 - "build-image": 
-Step #0 - "build-image": ○  (Static)   prerendered as static content
-Step #0 - "build-image": ƒ  (Dynamic)  server-rendered on demand
-Step #0 - "build-image": 
-Step #0 - "build-image": [91mnpm notice
-Step #0 - "build-image": npm notice New major version of npm available! 10.9.8 -> 11.18.0
-Step #0 - "build-image": npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.18.0
-Step #0 - "build-image": npm notice To update run: npm install -g npm@11.18.0
-Step #0 - "build-image": npm notice
-Step #0 - "build-image": [0mRemoving intermediate container 41f90b1278f5
-Step #0 - "build-image":  ---> 9e004b6e6d00
-Step #0 - "build-image": Step 10/20 : FROM node:22-bookworm-slim AS runtime
-Step #0 - "build-image":  ---> f5f99e0be97a
-Step #0 - "build-image": Step 11/20 : WORKDIR /app/apps/web
-Step #0 - "build-image":  ---> Using cache
-Step #0 - "build-image":  ---> 58a76d3db0af
-Step #0 - "build-image": Step 12/20 : ENV NODE_ENV=production
-Step #0 - "build-image":  ---> Running in d3a1cd3bbc80
-Step #0 - "build-image": Removing intermediate container d3a1cd3bbc80
-Step #0 - "build-image":  ---> 8b103026a945
-Step #0 - "build-image": Step 13/20 : ENV PORT=8080
-Step #0 - "build-image":  ---> Running in 4f7c4093190d
-Step #0 - "build-image": Removing intermediate container 4f7c4093190d
-Step #0 - "build-image":  ---> adab5cf114bb
-Step #0 - "build-image": Step 14/20 : ENV HOSTNAME=0.0.0.0
-Step #0 - "build-image":  ---> Running in 633e30bcd450
-Step #0 - "build-image": Removing intermediate container 633e30bcd450
-Step #0 - "build-image":  ---> 8d4c7dae15b0
-Step #0 - "build-image": Step 15/20 : RUN apt-get update   && apt-get install -y --no-install-recommends python3 ca-certificates   && rm -rf /var/lib/apt/lists/*
-Step #0 - "build-image":  ---> Running in 9208e099a7fc
-Step #0 - "build-image": Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-Step #0 - "build-image": Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
-Step #0 - "build-image": Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
-Step #0 - "build-image": Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-Step #0 - "build-image": Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
-Step #0 - "build-image": Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [314 kB]
-Step #0 - "build-image": Fetched 9365 kB in 2s (5910 kB/s)
-Step #0 - "build-image": Reading package lists...
-Step #0 - "build-image": Reading package lists...
-Step #0 - "build-image": Building dependency tree...
-Step #0 - "build-image": Reading state information...
-Step #0 - "build-image": The following additional packages will be installed:
-Step #0 - "build-image":   libexpat1 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
-Step #0 - "build-image":   libkrb5support0 libncursesw6 libnsl2 libpython3-stdlib libpython3.11-minimal
-Step #0 - "build-image":   libpython3.11-stdlib libreadline8 libsqlite3-0 libssl3 libtirpc-common
-Step #0 - "build-image":   libtirpc3 media-types openssl python3-minimal python3.11 python3.11-minimal
-Step #0 - "build-image":   readline-common
-Step #0 - "build-image": Suggested packages:
-Step #0 - "build-image":   krb5-doc krb5-user python3-doc python3-tk python3-venv python3.11-venv
-Step #0 - "build-image":   python3.11-doc binutils binfmt-support readline-doc
-Step #0 - "build-image": Recommended packages:
-Step #0 - "build-image":   krb5-locales libgpm2
-Step #0 - "build-image": The following NEW packages will be installed:
-Step #0 - "build-image":   ca-certificates libexpat1 libgssapi-krb5-2 libk5crypto3 libkeyutils1
-Step #0 - "build-image":   libkrb5-3 libkrb5support0 libncursesw6 libnsl2 libpython3-stdlib
-Step #0 - "build-image":   libpython3.11-minimal libpython3.11-stdlib libreadline8 libsqlite3-0 libssl3
-Step #0 - "build-image":   libtirpc-common libtirpc3 media-types openssl python3 python3-minimal
-Step #0 - "build-image":   python3.11 python3.11-minimal readline-common
-Step #0 - "build-image": 0 upgraded, 24 newly installed, 0 to remove and 0 not upgraded.
-Step #0 - "build-image": Need to get 11.0 MB of archives.
-Step #0 - "build-image": After this operation, 36.2 MB of additional disk space will be used.
-Step #0 - "build-image": Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.20-1~deb12u2 [2036 kB]
-Step #0 - "build-image": Get:2 http://deb.debian.org/debian bookworm/main amd64 libpython3.11-minimal amd64 3.11.2-6+deb12u7 [818 kB]
-Step #0 - "build-image": Get:3 http://deb.debian.org/debian bookworm/main amd64 libexpat1 amd64 2.5.0-1+deb12u2 [99.9 kB]
-Step #0 - "build-image": Get:4 http://deb.debian.org/debian bookworm/main amd64 python3.11-minimal amd64 3.11.2-6+deb12u7 [2066 kB]
-Step #0 - "build-image": Get:5 http://deb.debian.org/debian bookworm/main amd64 python3-minimal amd64 3.11.2-1+b1 [26.3 kB]
-Step #0 - "build-image": Get:6 http://deb.debian.org/debian bookworm/main amd64 media-types all 10.0.0 [26.1 kB]
-Step #0 - "build-image": Get:7 http://deb.debian.org/debian bookworm/main amd64 libncursesw6 amd64 6.4-4 [134 kB]
-Step #0 - "build-image": Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
-Step #0 - "build-image": Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
-Step #0 - "build-image": Get:10 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
-Step #0 - "build-image": Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
-Step #0 - "build-image": Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
-Step #0 - "build-image": Get:13 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
-Step #0 - "build-image": Get:14 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
-Step #0 - "build-image": Get:15 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
-Step #0 - "build-image": Get:16 http://deb.debian.org/debian bookworm/main amd64 readline-common all 8.2-1.3 [69.0 kB]
-Step #0 - "build-image": Get:17 http://deb.debian.org/debian bookworm/main amd64 libreadline8 amd64 8.2-1.3 [166 kB]
-Step #0 - "build-image": Get:18 http://deb.debian.org/debian bookworm/main amd64 libsqlite3-0 amd64 3.40.1-2+deb12u2 [839 kB]
-Step #0 - "build-image": Get:19 http://deb.debian.org/debian bookworm/main amd64 libpython3.11-stdlib amd64 3.11.2-6+deb12u7 [1797 kB]
-Step #0 - "build-image": Get:20 http://deb.debian.org/debian bookworm/main amd64 python3.11 amd64 3.11.2-6+deb12u7 [574 kB]
-Step #0 - "build-image": Get:21 http://deb.debian.org/debian bookworm/main amd64 libpython3-stdlib amd64 3.11.2-1+b1 [9312 B]
-Step #0 - "build-image": Get:22 http://deb.debian.org/debian bookworm/main amd64 python3 amd64 3.11.2-1+b1 [26.3 kB]
-Step #0 - "build-image": Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.20-1~deb12u2 [1439 kB]
-Step #0 - "build-image": Get:24 http://deb.debian.org/debian bookworm/main amd64 ca-certificates all 20230311+deb12u1 [155 kB]
-Step #0 - "build-image": [91mdebconf: delaying package configuration, since apt-utils is not installed
-Step #0 - "build-image": [0mFetched 11.0 MB in 0s (81.7 MB/s)
-Step #0 - "build-image": Selecting previously unselected package libssl3:amd64.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../libssl3_3.0.20-1~deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libssl3:amd64 (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3.11-minimal:amd64.
-Step #0 - "build-image": Preparing to unpack .../libpython3.11-minimal_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3.11-minimal:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package libexpat1:amd64.
-Step #0 - "build-image": Preparing to unpack .../libexpat1_2.5.0-1+deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libexpat1:amd64 (2.5.0-1+deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package python3.11-minimal.
-Step #0 - "build-image": Preparing to unpack .../python3.11-minimal_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking python3.11-minimal (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libssl3:amd64 (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Setting up libpython3.11-minimal:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libexpat1:amd64 (2.5.0-1+deb12u2) ...
-Step #0 - "build-image": Setting up python3.11-minimal (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package python3-minimal.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6424 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../00-python3-minimal_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking python3-minimal (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package media-types.
-Step #0 - "build-image": Preparing to unpack .../01-media-types_10.0.0_all.deb ...
-Step #0 - "build-image": Unpacking media-types (10.0.0) ...
-Step #0 - "build-image": Selecting previously unselected package libncursesw6:amd64.
-Step #0 - "build-image": Preparing to unpack .../02-libncursesw6_6.4-4_amd64.deb ...
-Step #0 - "build-image": Unpacking libncursesw6:amd64 (6.4-4) ...
-Step #0 - "build-image": Selecting previously unselected package libkrb5support0:amd64.
-Step #0 - "build-image": Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libk5crypto3:amd64.
-Step #0 - "build-image": Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libkeyutils1:amd64.
-Step #0 - "build-image": Preparing to unpack .../05-libkeyutils1_1.6.3-2_amd64.deb ...
-Step #0 - "build-image": Unpacking libkeyutils1:amd64 (1.6.3-2) ...
-Step #0 - "build-image": Selecting previously unselected package libkrb5-3:amd64.
-Step #0 - "build-image": Preparing to unpack .../06-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libgssapi-krb5-2:amd64.
-Step #0 - "build-image": Preparing to unpack .../07-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
-Step #0 - "build-image": Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Selecting previously unselected package libtirpc-common.
-Step #0 - "build-image": Preparing to unpack .../08-libtirpc-common_1.3.3+ds-1_all.deb ...
-Step #0 - "build-image": Unpacking libtirpc-common (1.3.3+ds-1) ...
-Step #0 - "build-image": Selecting previously unselected package libtirpc3:amd64.
-Step #0 - "build-image": Preparing to unpack .../09-libtirpc3_1.3.3+ds-1_amd64.deb ...
-Step #0 - "build-image": Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
-Step #0 - "build-image": Selecting previously unselected package libnsl2:amd64.
-Step #0 - "build-image": Preparing to unpack .../10-libnsl2_1.3.0-2_amd64.deb ...
-Step #0 - "build-image": Unpacking libnsl2:amd64 (1.3.0-2) ...
-Step #0 - "build-image": Selecting previously unselected package readline-common.
-Step #0 - "build-image": Preparing to unpack .../11-readline-common_8.2-1.3_all.deb ...
-Step #0 - "build-image": Unpacking readline-common (8.2-1.3) ...
-Step #0 - "build-image": Selecting previously unselected package libreadline8:amd64.
-Step #0 - "build-image": Preparing to unpack .../12-libreadline8_8.2-1.3_amd64.deb ...
-Step #0 - "build-image": Unpacking libreadline8:amd64 (8.2-1.3) ...
-Step #0 - "build-image": Selecting previously unselected package libsqlite3-0:amd64.
-Step #0 - "build-image": Preparing to unpack .../13-libsqlite3-0_3.40.1-2+deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3.11-stdlib:amd64.
-Step #0 - "build-image": Preparing to unpack .../14-libpython3.11-stdlib_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3.11-stdlib:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package python3.11.
-Step #0 - "build-image": Preparing to unpack .../15-python3.11_3.11.2-6+deb12u7_amd64.deb ...
-Step #0 - "build-image": Unpacking python3.11 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Selecting previously unselected package libpython3-stdlib:amd64.
-Step #0 - "build-image": Preparing to unpack .../16-libpython3-stdlib_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking libpython3-stdlib:amd64 (3.11.2-1+b1) ...
-Step #0 - "build-image": Setting up python3-minimal (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package python3.
-Step #0 - "build-image": (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6932 files and directories currently installed.)
-Step #0 - "build-image": Preparing to unpack .../python3_3.11.2-1+b1_amd64.deb ...
-Step #0 - "build-image": Unpacking python3 (3.11.2-1+b1) ...
-Step #0 - "build-image": Selecting previously unselected package openssl.
-Step #0 - "build-image": Preparing to unpack .../openssl_3.0.20-1~deb12u2_amd64.deb ...
-Step #0 - "build-image": Unpacking openssl (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Selecting previously unselected package ca-certificates.
-Step #0 - "build-image": Preparing to unpack .../ca-certificates_20230311+deb12u1_all.deb ...
-Step #0 - "build-image": Unpacking ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": Setting up media-types (10.0.0) ...
-Step #0 - "build-image": Setting up libkeyutils1:amd64 (1.6.3-2) ...
-Step #0 - "build-image": Setting up libtirpc-common (1.3.3+ds-1) ...
-Step #0 - "build-image": Setting up libsqlite3-0:amd64 (3.40.1-2+deb12u2) ...
-Step #0 - "build-image": Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libncursesw6:amd64 (6.4-4) ...
-Step #0 - "build-image": Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up openssl (3.0.20-1~deb12u2) ...
-Step #0 - "build-image": Setting up readline-common (8.2-1.3) ...
-Step #0 - "build-image": Setting up libreadline8:amd64 (8.2-1.3) ...
-Step #0 - "build-image": Setting up ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": debconf: unable to initialize frontend: Dialog
-Step #0 - "build-image": debconf: (TERM is not set, so the dialog frontend is not usable.)
-Step #0 - "build-image": debconf: falling back to frontend: Readline
-Step #0 - "build-image": debconf: unable to initialize frontend: Readline
-Step #0 - "build-image": debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
-Step #0 - "build-image": debconf: falling back to frontend: Teletype
-Step #0 - "build-image": Updating certificates in /etc/ssl/certs...
-Step #0 - "build-image": 142 added, 0 removed; done.
-Step #0 - "build-image": Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
-Step #0 - "build-image": Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
-Step #0 - "build-image": Setting up libnsl2:amd64 (1.3.0-2) ...
-Step #0 - "build-image": Setting up libpython3.11-stdlib:amd64 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up libpython3-stdlib:amd64 (3.11.2-1+b1) ...
-Step #0 - "build-image": Setting up python3.11 (3.11.2-6+deb12u7) ...
-Step #0 - "build-image": Setting up python3 (3.11.2-1+b1) ...
-Step #0 - "build-image": running python rtupdate hooks for python3.11...
-Step #0 - "build-image": running python post-rtupdate hooks for python3.11...
-Step #0 - "build-image": Processing triggers for libc-bin (2.36-9+deb12u14) ...
-Step #0 - "build-image": Processing triggers for ca-certificates (20230311+deb12u1) ...
-Step #0 - "build-image": Updating certificates in /etc/ssl/certs...
-Step #0 - "build-image": 0 added, 0 removed; done.
-Step #0 - "build-image": Running hooks in /etc/ca-certificates/update.d...
-Step #0 - "build-image": done.
-Step #0 - "build-image": Removing intermediate container 9208e099a7fc
-Step #0 - "build-image":  ---> b7d6e52c99b9
-Step #0 - "build-image": Step 16/20 : COPY --from=deps /app/apps/web/node_modules ./node_modules
-Step #0 - "build-image":  ---> 32626441c581
-Step #0 - "build-image": Step 17/20 : COPY --from=build /app/apps/web ./
-Step #0 - "build-image":  ---> 464e2eb7ea51
-Step #0 - "build-image": Step 18/20 : COPY apps/planner/skills-repo /app/skills-repo
-Step #0 - "build-image":  ---> 50b86d9d3bf0
-Step #0 - "build-image": Step 19/20 : EXPOSE 8080
-Step #0 - "build-image":  ---> Running in fdb191ee5083
-Step #0 - "build-image": Removing intermediate container fdb191ee5083
-Step #0 - "build-image":  ---> e9ce49f1a9c7
-Step #0 - "build-image": Step 20/20 : CMD ["npm", "run", "start", "--", "--hostname", "0.0.0.0", "--port", "8080"]
-Step #0 - "build-image":  ---> Running in 38ac61477699
-Step #0 - "build-image": Removing intermediate container 38ac61477699
-Step #0 - "build-image":  ---> bc2d02b8918a
-Step #0 - "build-image": Successfully built bc2d02b8918a
-Step #0 - "build-image": Successfully tagged asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-web:manual-20260703-055340
-Finished Step #0 - "build-image"
-Starting Step #1 - "push-image"
-Step #1 - "push-image": Already have image (with digest): gcr.io/cloud-builders/docker
-Step #1 - "push-image": The push refers to repository [asia-northeast1-docker.pkg.dev/tech-event-royale-dev/tech-event-royale/ter-web]
-Step #1 - "push-image": 65345eff1d51: Preparing
-Step #1 - "push-image": 8b0056e64e7a: Preparing
-Step #1 - "push-image": 7f4decfe8de6: Preparing
-Step #1 - "push-image": 325c79b8c9c5: Preparing
-Step #1 - "push-image": 90ed329928bb: Preparing
-Step #1 - "push-image": 1454f276ffde: Preparing
-Step #1 - "push-image": e269173647da: Preparing
-Step #1 - "push-image": 320b9cd843ea: Preparing
-Step #1 - "push-image": 6504d7cb1ef6: Preparing
-Step #1 - "push-image": b05a96227958: Preparing
-Step #1 - "push-image": e269173647da: Layer already exists
-Step #1 - "push-image": 6504d7cb1ef6: Layer already exists
-Step #1 - "push-image": 1454f276ffde: Layer already exists
-Step #1 - "push-image": 320b9cd843ea: Layer already exists
-Step #1 - "push-image": 90ed329928bb: Pushed
-Step #1 - "push-image": 65345eff1d51: Pushed
-Step #1 - "push-image": 325c79b8c9c5: Pushed
-Step #1 - "push-image": b05a96227958: Pushed
-Step #1 - "push-image": 7f4decfe8de6: Pushed
-Step #1 - "push-image": 8b0056e64e7a: Pushed
-Step #1 - "push-image": manual-20260703-055340: digest: sha256:43e498a24fa567055dcb197a39fe6c6d7237419690d067926885f0194db09a4f size: 2421
-Finished Step #1 - "push-image"
-Starting Step #2 - "deploy-service"
-Step #2 - "deploy-service": Pulling image: gcr.io/google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": Using default tag: latest
-Step #2 - "deploy-service": latest: Pulling from google.com/cloudsdktool/cloud-sdk
-Step #2 - "deploy-service": e95a6c7ea7d4: Pulling fs layer
-Step #2 - "deploy-service": f1cd6f10fdb5: Pulling fs layer
-Step #2 - "deploy-service": ef3bea01a52f: Pulling fs layer
-Step #2 - "deploy-service": 7308af14aee4: Pulling fs layer
-Step #2 - "deploy-service": 87729684b1ec: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Pulling fs layer
-Step #2 - "deploy-service": ebb5885dfd47: Verifying Checksum
-Step #2 - "deploy-service": ebb5885dfd47: Download complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Verifying Checksum
-Step #2 - "deploy-service": f1cd6f10fdb5: Download complete
-Step #2 - "deploy-service": 87729684b1ec: Verifying Checksum
-Step #2 - "deploy-service": 87729684b1ec: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Verifying Checksum
-Step #2 - "deploy-service": e95a6c7ea7d4: Download complete
-Step #2 - "deploy-service": e95a6c7ea7d4: Pull complete
-Step #2 - "deploy-service": f1cd6f10fdb5: Pull complete
-Step #2 - "deploy-service": 7308af14aee4: Verifying Checksum
-Step #2 - "deploy-service": 7308af14aee4: Download complete
-Step #2 - "deploy-service": ef3bea01a52f: Verifying Checksum
-Step #2 - "deploy-service": ef3bea01a52f: Download complete
-Step #2 - "deploy-service": ef3bea01a52f: Pull complete
-Step #2 - "deploy-service": 7308af14aee4: Pull complete
-Step #2 - "deploy-service": 87729684b1ec: Pull complete
-Step #2 - "deploy-service": ebb5885dfd47: Pull complete
-Step #2 - "deploy-service": Digest: sha256:481bd8da19a980f0dba09596fed9e27755b6b16827382a8a146363c00af6a17f
-Step #2 - "deploy-service": Status: Downloaded newer image for gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-Step #2 - "deploy-service": Deploying container to Cloud Run service [ter-web] in project [tech-event-royale-dev] region [asia-northeast1]
-Step #2 - "deploy-service": Deploying...
-Step #2 - "deploy-service": Setting IAM Policy............warning
-Step #2 - "deploy-service": Creating Revision...............................................................................................................................................................................................................done
-Step #2 - "deploy-service": Routing traffic.....done
-Step #2 - "deploy-service": Completed with warnings:
-Step #2 - "deploy-service":   Setting IAM policy failed, try "gcloud beta run services add-iam-policy-binding --region=asia-northeast1 --member=allUsers --role=roles/run.invoker ter-web"
-Step #2 - "deploy-service": Service [ter-web] revision [ter-web-00020-bkm] has been deployed and is serving 100 percent of traffic.
-Step #2 - "deploy-service": Service URL: https://ter-web-47206154852.asia-northeast1.run.app
-Finished Step #2 - "deploy-service"
-Starting Step #3 - "post-deploy-guards"
-Step #3 - "post-deploy-guards": Already have image (with digest): gcr.io/google.com/cloudsdktool/cloud-sdk
-Step #3 - "post-deploy-guards": ERROR: chat smoke fell back unexpectedly: data: {"id":"chatcmpl-openui","object":"chat.completion.chunk","created":1783027045,"model":"mastra-openui","choices":[{"index":0,"delta":{"content":"root = Stack([title, errCallout, infoText])\ntitle = TextContent(\"今月のGoogle主催イベント"},"finish_reason":null}]}
-Step #3 - "post-deploy-guards": 
-Step #3 - "post-deploy-guards": data: {"id":"chatcmpl-openui","object":"chat.completion.chunk","created":1783027045,"model":"mastra-openui","choices":[{"index":0,"delta":{"content":"検索結果\", \"large-heavy\")\nerrCallout = TextCallout(\"danger\", \"データ取得失敗\", \"⚠️ システムエラー："},"finish_reason":null}]}
-Step #3 - "post-deploy-guards": 
-Step #3 - "post-deploy-guards": data: {"id":"chatcmpl-openui","object":"chat.completion.chunk","created":1783027045,"model":"mastra-openui","choices":[{"index":0,"delta":{"content":"Planner Agent から応答を取得できませんでした。そのため、今月（2026年7月）のGoogle主催イベント情報を表示できません。\")\ninfoTex"},"finish_reason":null}]}
-Step #3 - "post-deploy-guards": 
-Step #3 - "post-deploy-guards": data: {"id":"chatcmpl-openui","object":"chat.completion.chunk","created":1783027045,"model":"mastra-openui","choices":[{"index":0,"delta":{"content":"t = TextContent(\"お手数ですが、しばらく時間をおいてから再度お試しください。\", \"default\")"},"finish_reason":null}]}
-Step #3 - "post-deploy-guards": 
-Step #3 - "post-deploy-guards": data: {"id":"chatcmpl-openui","object":"chat.completion.chunk","created":1783027045,"model":"mastra-openui","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
-Step #3 - "post-deploy-guards": 
-Step #3 - "post-deploy-guards": data: [DONE]
-Step #3 - "post-deploy-guards": 
-Step #3 - "post-deploy-guards": 
-Finished Step #3 - "post-deploy-guards"
-ERROR
-ERROR: build step 3 "gcr.io/google.com/cloudsdktool/cloud-sdk" failed: step exited with non-zero status: 1
---------------------------------------------------------------------------------
