@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+dist/
+.mastra/
+*.tsbuildinfo
+
+# Environment files（secrets を含むため絶対に push しない）
+.env
+.env.local
+.env.*.local
+
+# ローカル DB・ログ
+*.db
+skill-usage.json
+
+# Mastra ランタイムキャッシュ（生成物）
+poc-app/src/mastra/public/
+
+# CodeGraph ローカルデータ（graphify ツール生成物・マシン固有）
+.codegraph/
+
+# Python ビルド生成物
+__pycache__/
+*.pyc
+
+# 起動スクリプトの実行時生成物（PID ファイル・ログ）
+tmp/logs/
+tmp/run/
+tmp/dist/
+
+# ランタイム状態スナップショット（GCP メタデータ・IAM・本番URL を含むため公開対象外）
+tmp/runtime-state-*/
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Next.js
+next-env.d.ts
+
+# Git clone した外部リポジトリ（別管理）
+poc-planner/skills-repo/
+
+# poc-web-openui のローカル補助ファイル・未使用 scaffold
+poc-web-openui/AGENTS.md
+poc-web-openui/CLAUDE.md
+poc-web-openui/public/
+
+graphify-out/

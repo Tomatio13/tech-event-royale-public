@@ -1,0 +1,26 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    id: build-image
+    args:
+      - build
+      - -f
+      - ${_DOCKERFILE}
+      - -t
+      - ${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${_IMAGE_TAG}
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    id: push-image
+    args:
+      - push
+      - ${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${_IMAGE_TAG}
+
+images:
+  - ${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${_IMAGE_TAG}
+
+substitutions:
+  _AR_HOST: asia-northeast1-docker.pkg.dev
+  _AR_REPO: tech-event-royale
+  _DOCKERFILE: infra/cloud-run/dockerfiles/web.Dockerfile
+  _IMAGE_NAME: ter-web
+  _IMAGE_TAG: manual

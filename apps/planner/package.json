@@ -1,0 +1,32 @@
+{
+  "name": "poc-planner",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "3.0.83",
+    "@mastra/core": "1.47.0",
+    "@mastra/langfuse": "1.0.12",
+    "@mastra/libsql": "1.13.2",
+    "@mastra/memory": "1.20.5",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.3",
+    "mastra": "1.14.0",
+    "typescript": "6.0.3"
+  }
+}

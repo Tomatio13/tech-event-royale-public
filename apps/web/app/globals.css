@@ -1,0 +1,50 @@
+/* OpenUI + Tailwind v4 (layered variant)
+   参考: @openuidev/react-ui README "With Tailwind v4 (layered variant)"
+   - openui layer を base の上、components/utilities の下に配置し、
+     Tailwind の Preflight が OpenUI コンポーネントを上書きしないようにする。 */
+@layer theme, base, openui, components, utilities;
+@import "tailwindcss";
+@import "@openuidev/react-ui/layered/styles/index.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", "Consolas", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Leaflet（StoreLocator コンポーネント用）
+   - 地図コンテナに明示的な高さを与えないとタイルが崩れるため、
+     .leaflet-target には Tailwind 側で h-full/min-h を指定している。
+   - 角丸(rounded-2xl)の枠内にタイルがはみ出さないよう補正。 */
+.leaflet-container {
+  border-radius: 1rem;
+  font: inherit;
+  background: #aadaff;
+}
+.leaflet-target {
+  z-index: 0;
+}

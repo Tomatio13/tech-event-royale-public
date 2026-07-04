@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tech Event Royale | ProtoPedia Submission</title>
+    <meta
+      name="description"
+      content="Tech Event Royale の ProtoPedia 投稿用記事。Ask AI 要望から自己改善するイベント探索ダッシュボードの概要、構成、開発素材、ストーリーを単体で読める HTML に整理しました。"
+    />
+    <link rel="stylesheet" href="sample/styles/site.css" />
+    <style>
+      .hero-panel {
+        display: grid;
+        gap: 18px;
+        margin-top: 20px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: linear-gradient(135deg, #fff7ed, #fffdf9);
+      }
+
+      .hero-panel h2,
+      .resource-card h3,
+      .story-card h3,
+      .metric-card h3 {
+        margin: 0;
+      }
+
+      .hero-panel p,
+      .resource-card p,
+      .story-card p,
+      .metric-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .chip-list,
+      .link-list,
+      .step-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .chip-list li,
+      .link-list a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fffdf9;
+      }
+
+      .link-list a {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .resource-grid,
+      .story-grid,
+      .metric-grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .resource-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .resource-card,
+      .story-card,
+      .metric-card,
+      .stack-note {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: #fffdf9;
+      }
+
+      .stack-note {
+        margin-top: 18px;
+      }
+
+      .step-list {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .step-list li {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fffdf9;
+      }
+
+      .step-list strong {
+        color: var(--accent);
+      }
+
+      .credit-list li + li {
+        margin-top: 10px;
+      }
+
+      .article-shell strong {
+        color: #9a3412;
+      }
+
+      @media (max-width: 820px) {
+        .resource-grid,
+        .story-grid,
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="article-page">
+      <article class="article-shell">
+        <p class="eyebrow">ProtoPedia / AI Agent / Dashboard</p>
+        <h1>Tech Event Royale</h1>
+        <p class="article-date">投稿用整理版 / 2026年6月30日</p>
+
+        <section>
+          <h2>要点</h2>
+          <ul>
+            <li>
+              <strong>Tech Event Royale</strong> は、大量の IT
+              イベント候補の中から参加者が自分に合うイベントを見つけやすくする探索ダッシュボードです。
+            </li>
+            <li>
+              構成は <strong>Next.js の UI 層</strong> と
+              <strong>Mastra Agent Runtime 層</strong> を分離した2層構造です。
+            </li>
+            <li>
+              Ask AI への「もっとこう比較したい」という要望を起点に、
+              <strong>SKILL.md 追加・更新</strong>
+              と人間承認を通して探索体験を安全に自己改善します。
+            </li>
+            <li>
+              <strong>Gemini Enterprise Agent Platform</strong> と
+              <strong>A2A</strong>
+              による自律設計で<strong>つくり</strong>、自己改善ループで<strong>まわし</strong>、<strong
+                >Cloud Run</strong
+              >
+              のスケーラブルな基盤で<strong>とどける</strong>——本ハッカソンの3つの軸を意識した設計です。
+            </li>
+          </ul>
+          <div class="hero-panel">
+            <h2>キャッチコピー</h2>
+            <p>
+              「もっとこう比べたい」のひと声で、ダッシュボードがあなた好みに育っていく。
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>基本情報</h2>
+          <ul>
+            <li>
+              作品名: Tech Event Royale — AI エージェントが指示書 (Skill)
+              を書き換えて自律進化するイベント探索ダッシュボード
+            </li>
+            <li>
+              WebサイトURL:
+              <code>https://tech-event-royale.asia-northeast1.run.app/</code>
+            </li>
+            <li>
+              GitHubリポジトリ:
+              <code>https://github.com/Tomatio13/tech-event-royale</code>
+            </li>
+          </ul>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h3>カテゴリ</h3>
+              <p>
+                アプリケーション / データサイエンス / AI / BOT / ビジュアライズ
+              </p>
+            </div>
+            <div class="mini-card">
+              <h3>タグ</h3>
+              <p>生成AI / Mastra / Elasticsearch / A2A / DevOps</p>
+            </div>
+            <div class="mini-card">
+              <h3>価値</h3>
+              <p>
+                イベント探索と Ask AI 起点の安全な自己改善を1つの UI
+                で扱えます。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>構成図</h2>
+          <p>
+            理解の要点は、<strong>画面を担う1st Tier</strong> と
+            <strong>判断・実行を担う2nd Tier</strong> を切り分け、
+            その下で自己改善ループを回している点です。
+          </p>
+          <figure class="diagram-card">
+            <svg
+              viewBox="0 0 980 620"
+              role="img"
+              aria-label="Tech Event Royale の2層アーキテクチャと自己改善ループ"
+            >
+              <rect
+                x="30"
+                y="24"
+                width="920"
+                height="242"
+                rx="26"
+                fill="#fff7ed"
+                stroke="#c2410c"
+                stroke-width="2"
+              />
+              <text
+                x="70"
+                y="58"
+                font-size="28"
+                font-weight="700"
+                fill="#9a3412"
+              >
+                1st Tier: Web Frontend (Next.js)
+              </text>
+
+              <rect
+                x="60"
+                y="84"
+                width="200"
+                height="134"
+                rx="18"
+                fill="#ffffff"
+                stroke="#d6d0c7"
+                stroke-width="2"
+              />
+              <text
+                x="160"
+                y="120"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1c1917"
+              >
+                /chat
+              </text>
+              <text
+                x="160"
+                y="150"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                OpenUI
+              </text>
+              <text
+                x="160"
+                y="174"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                比較・分析チャット
+              </text>
+
+              <rect
+                x="280"
+                y="84"
+                width="200"
+                height="134"
+                rx="18"
+                fill="#ffffff"
+                stroke="#d6d0c7"
+                stroke-width="2"
+              />
+              <text
+                x="380"
+                y="120"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1c1917"
+              >
+                /discovery
+              </text>
+              <text
+                x="380"
+                y="150"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                イベント発見
+              </text>
+              <text
+                x="380"
+                y="174"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                Ask AI
+              </text>
+
+              <rect
+                x="500"
+                y="84"
+                width="200"
+                height="134"
+                rx="18"
+                fill="#ffffff"
+                stroke="#d6d0c7"
+                stroke-width="2"
+              />
+              <text
+                x="600"
+                y="120"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1c1917"
+              >
+                /ops
+              </text>
+              <text
+                x="600"
+                y="150"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                同期状況
+              </text>
+              <text
+                x="600"
+                y="174"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                監視UI
+              </text>
+
+              <rect
+                x="720"
+                y="84"
+                width="200"
+                height="134"
+                rx="18"
+                fill="#ffffff"
+                stroke="#d6d0c7"
+                stroke-width="2"
+              />
+              <text
+                x="820"
+                y="120"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1c1917"
+              >
+                /evolution
+              </text>
+              <text
+                x="820"
+                y="150"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                進化状況
+              </text>
+              <text
+                x="820"
+                y="174"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                承認監視
+              </text>
+
+              <rect
+                x="30"
+                y="298"
+                width="920"
+                height="292"
+                rx="26"
+                fill="#eff6ff"
+                stroke="#2563eb"
+                stroke-width="2"
+              />
+              <text
+                x="70"
+                y="338"
+                font-size="28"
+                font-weight="700"
+                fill="#1d4ed8"
+              >
+                2nd Tier: Mastra Agent Runtime
+              </text>
+
+              <rect
+                x="70"
+                y="364"
+                width="230"
+                height="128"
+                rx="18"
+                fill="#ffffff"
+                stroke="#bfdbfe"
+                stroke-width="2"
+              />
+              <text
+                x="185"
+                y="400"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1e3a8a"
+              >
+                オーケストレータ
+              </text>
+              <text
+                x="185"
+                y="430"
+                text-anchor="middle"
+                font-size="18"
+                fill="#1e40af"
+              >
+                意図分類
+              </text>
+              <text
+                x="185"
+                y="456"
+                text-anchor="middle"
+                font-size="18"
+                fill="#1e40af"
+              >
+                A2A委任
+              </text>
+
+              <rect
+                x="372"
+                y="364"
+                width="230"
+                height="128"
+                rx="18"
+                fill="#ffffff"
+                stroke="#bfdbfe"
+                stroke-width="2"
+              />
+              <text
+                x="487"
+                y="400"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1e3a8a"
+              >
+                分析エージェント
+              </text>
+              <text
+                x="487"
+                y="430"
+                text-anchor="middle"
+                font-size="18"
+                fill="#1e40af"
+              >
+                予測 / 衝突検知
+              </text>
+              <text
+                x="487"
+                y="456"
+                text-anchor="middle"
+                font-size="18"
+                fill="#1e40af"
+              >
+                BM25 検索
+              </text>
+
+              <rect
+                x="674"
+                y="364"
+                width="230"
+                height="128"
+                rx="18"
+                fill="#ffffff"
+                stroke="#bfdbfe"
+                stroke-width="2"
+              />
+              <text
+                x="789"
+                y="400"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1e3a8a"
+              >
+                収集エージェント
+              </text>
+              <text
+                x="789"
+                y="430"
+                text-anchor="middle"
+                font-size="18"
+                fill="#1e40af"
+              >
+                connpass API
+              </text>
+              <text
+                x="789"
+                y="456"
+                text-anchor="middle"
+                font-size="18"
+                fill="#1e40af"
+              >
+                定期取り込み
+              </text>
+
+              <path
+                d="M185 492 V544 H790 V492"
+                fill="none"
+                stroke="#93c5fd"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="790,492 780,510 800,510" fill="#93c5fd" />
+              <text
+                x="488"
+                y="570"
+                text-anchor="middle"
+                font-size="20"
+                font-weight="700"
+                fill="#1e3a8a"
+              >
+                A2A / MCP / GitHub / Cloud Build が自己改善ループを接続
+              </text>
+            </svg>
+            <figcaption class="diagram-caption">
+              UIは用途別に3画面へ分離し、裏側ではオーケストレータが分析・収集エージェントと外部ツールを束ねます。
+            </figcaption>
+          </figure>
+          <figure class="diagram-card">
+            <svg
+              viewBox="0 0 980 760"
+              role="img"
+              aria-label="architecture.drawio を要約した GCP 構成図"
+            >
+              <rect
+                x="30"
+                y="20"
+                width="920"
+                height="84"
+                rx="20"
+                fill="#f5f5f5"
+                stroke="#78716c"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="52"
+                text-anchor="middle"
+                font-size="28"
+                font-weight="700"
+                fill="#1c1917"
+              >
+                エンドユーザー
+              </text>
+              <rect
+                x="190"
+                y="60"
+                width="600"
+                height="32"
+                rx="16"
+                fill="#ffffff"
+                stroke="#78716c"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="82"
+                text-anchor="middle"
+                font-size="15"
+                fill="#44403c"
+              >
+                Chrome / chat / discovery / ops / evolution
+              </text>
+
+              <rect
+                x="30"
+                y="130"
+                width="920"
+                height="560"
+                rx="28"
+                fill="#eff6ff"
+                stroke="#2563eb"
+                stroke-width="2"
+              />
+              <text
+                x="60"
+                y="166"
+                font-size="28"
+                font-weight="700"
+                fill="#1d4ed8"
+              >
+                Google Cloud Platform
+              </text>
+
+              <rect
+                x="70"
+                y="190"
+                width="840"
+                height="70"
+                rx="18"
+                fill="#fff7cc"
+                stroke="#ca8a04"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="220"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#854d0e"
+              >
+                Ingress
+              </text>
+              <rect
+                x="370"
+                y="228"
+                width="240"
+                height="22"
+                rx="11"
+                fill="#ffffff"
+                stroke="#ca8a04"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="244"
+                text-anchor="middle"
+                font-size="15"
+                fill="#713f12"
+              >
+                Cloud Load Balancing / HTTPS
+              </text>
+
+              <rect
+                x="70"
+                y="284"
+                width="840"
+                height="212"
+                rx="18"
+                fill="#ecfdf5"
+                stroke="#16a34a"
+                stroke-width="2"
+              />
+              <text
+                x="100"
+                y="316"
+                font-size="22"
+                font-weight="700"
+                fill="#166534"
+              >
+                Cloud Run 層
+              </text>
+
+              <rect
+                x="100"
+                y="332"
+                width="780"
+                height="56"
+                rx="16"
+                fill="#f7fee7"
+                stroke="#65a30d"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="356"
+                text-anchor="middle"
+                font-size="20"
+                font-weight="700"
+                fill="#365314"
+              >
+                1st Tier: Web Frontend (Next.js)
+              </text>
+              <text
+                x="490"
+                y="378"
+                text-anchor="middle"
+                font-size="15"
+                fill="#4d7c0f"
+              >
+                /chat / /discovery / /ops / /evolution
+              </text>
+
+              <rect
+                x="100"
+                y="404"
+                width="780"
+                height="72"
+                rx="16"
+                fill="#fff7ed"
+                stroke="#ea580c"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="428"
+                text-anchor="middle"
+                font-size="20"
+                font-weight="700"
+                fill="#9a3412"
+              >
+                2nd Tier: Mastra Agent Runtime
+              </text>
+              <text
+                x="250"
+                y="454"
+                text-anchor="middle"
+                font-size="15"
+                fill="#9a3412"
+              >
+                オーケストレータ
+              </text>
+              <text
+                x="490"
+                y="454"
+                text-anchor="middle"
+                font-size="15"
+                fill="#9a3412"
+              >
+                分析エージェント
+              </text>
+              <text
+                x="730"
+                y="454"
+                text-anchor="middle"
+                font-size="15"
+                fill="#9a3412"
+              >
+                収集エージェント
+              </text>
+              <text
+                x="250"
+                y="471"
+                text-anchor="middle"
+                font-size="13"
+                fill="#c2410c"
+              >
+                意図分類 / A2A 委任
+              </text>
+              <text
+                x="490"
+                y="471"
+                text-anchor="middle"
+                font-size="13"
+                fill="#c2410c"
+              >
+                過去データ分析 / 定型スキル
+              </text>
+              <text
+                x="730"
+                y="471"
+                text-anchor="middle"
+                font-size="13"
+                fill="#c2410c"
+              >
+                connpass 取得 / 整形
+              </text>
+
+              <rect
+                x="100"
+                y="510"
+                width="510"
+                height="56"
+                rx="16"
+                fill="#faf5ff"
+                stroke="#9333ea"
+                stroke-width="2"
+              />
+              <text
+                x="355"
+                y="534"
+                text-anchor="middle"
+                font-size="18"
+                font-weight="700"
+                fill="#6b21a8"
+              >
+                MCP ツール連携
+              </text>
+              <text
+                x="355"
+                y="556"
+                text-anchor="middle"
+                font-size="14"
+                fill="#7e22ce"
+              >
+                Elasticsearch MCP / connpass MCP
+              </text>
+
+              <rect
+                x="650"
+                y="510"
+                width="230"
+                height="56"
+                rx="16"
+                fill="#f0fdf4"
+                stroke="#16a34a"
+                stroke-width="2"
+              />
+              <text
+                x="765"
+                y="534"
+                text-anchor="middle"
+                font-size="18"
+                font-weight="700"
+                fill="#166534"
+              >
+                定期同期ジョブ
+              </text>
+              <text
+                x="765"
+                y="556"
+                text-anchor="middle"
+                font-size="14"
+                fill="#166534"
+              >
+                connpass 取得 -> ES snapshot
+              </text>
+
+              <rect
+                x="70"
+                y="584"
+                width="840"
+                height="86"
+                rx="18"
+                fill="#fdf2f8"
+                stroke="#db2777"
+                stroke-width="2"
+              />
+              <text
+                x="100"
+                y="616"
+                font-size="22"
+                font-weight="700"
+                fill="#9d174d"
+              >
+                データ / 推論 / Secret
+              </text>
+              <text
+                x="220"
+                y="644"
+                text-anchor="middle"
+                font-size="14"
+                fill="#9d174d"
+              >
+                GCE Elasticsearch
+              </text>
+              <text
+                x="220"
+                y="662"
+                text-anchor="middle"
+                font-size="13"
+                fill="#be185d"
+              >
+                events / history / change_log
+              </text>
+              <text
+                x="490"
+                y="644"
+                text-anchor="middle"
+                font-size="14"
+                fill="#9d174d"
+              >
+                Gemini Agent Platform
+              </text>
+              <text
+                x="490"
+                y="662"
+                text-anchor="middle"
+                font-size="13"
+                fill="#be185d"
+              >
+                Flash / Flash-Lite / Embedding
+              </text>
+              <text
+                x="760"
+                y="644"
+                text-anchor="middle"
+                font-size="14"
+                fill="#9d174d"
+              >
+                Secret Manager
+              </text>
+              <text
+                x="760"
+                y="662"
+                text-anchor="middle"
+                font-size="13"
+                fill="#be185d"
+              >
+                ES API Key / GitHub Token
+              </text>
+
+              <rect
+                x="70"
+                y="688"
+                width="840"
+                height="46"
+                rx="18"
+                fill="#ecfeff"
+                stroke="#0f766e"
+                stroke-width="2"
+              />
+              <text
+                x="490"
+                y="717"
+                text-anchor="middle"
+                font-size="16"
+                font-weight="700"
+                fill="#115e59"
+              >
+                Cloud Scheduler -> 定期同期 | GitHub push -> Cloud Build ->
+                Artifact Registry -> Cloud Run
+              </text>
+
+              <path
+                d="M490 104 V130"
+                stroke="#94a3b8"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="490,130 480,112 500,112" fill="#94a3b8" />
+              <path
+                d="M490 260 V332"
+                stroke="#16a34a"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="490,332 480,314 500,314" fill="#16a34a" />
+              <path
+                d="M490 388 V404"
+                stroke="#ea580c"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="490,404 480,386 500,386" fill="#ea580c" />
+              <path
+                d="M355 476 V510"
+                stroke="#9333ea"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="355,510 345,492 365,492" fill="#9333ea" />
+              <path
+                d="M730 476 V510"
+                stroke="#16a34a"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="730,510 720,492 740,492" fill="#16a34a" />
+              <path
+                d="M220 566 V584"
+                stroke="#db2777"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="220,584 210,566 230,566" fill="#db2777" />
+              <path
+                d="M490 476 V584"
+                stroke="#db2777"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="490,584 480,566 500,566" fill="#db2777" />
+              <path
+                d="M765 566 V584"
+                stroke="#db2777"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="765,584 755,566 775,566" fill="#db2777" />
+            </svg>
+            <figcaption class="diagram-caption">
+              `architecture.drawio` の要点だけを抜き出し、入口、Cloud
+              Run、MCP、データ層、DevOps の流れを1枚に圧縮した図です。
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>開発素材</h2>
+          <div class="resource-grid">
+            <div class="resource-card">
+              <h3>クラウド</h3>
+              <p>Cloud Run / Cloud Build / Cloud Scheduler / Secret Manager</p>
+            </div>
+            <div class="resource-card">
+              <h3>アプリ基盤</h3>
+              <p>Next.js / OpenUI / Mastra / Elasticsearch / Docker</p>
+            </div>
+            <div class="resource-card">
+              <h3>APIとプロトコル</h3>
+              <p>
+                Gemini Enterprise Agent Platform（旧 Vertex AI）/ connpass API
+                v2 / GitHub API / A2A / MCP
+              </p>
+            </div>
+          </div>
+          <div class="stack-note">
+            <p>
+              フロントは <strong>Next.js</strong>、Chat 画面の Generative UI は
+              <strong>OpenUI</strong>、エージェント制御は
+              <strong>Mastra</strong>、記憶と検索は
+              <strong>Elasticsearch</strong> が担当します。推論には
+              <strong>Gemini Enterprise Agent Platform（旧 Vertex AI）</strong
+              >経由で <strong>Gemini 3.5 Flash</strong> と
+              <strong>Gemini 3.1 Flash-Lite</strong> を用途で切り替えます。
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>自己改善ループ</h2>
+          <p>
+            ユーザー要望をそのまま本番変更に直結させず、<strong>生成</strong> と
+            <strong>承認</strong> と
+            <strong>反映</strong> を分けて安全性を担保します。
+          </p>
+          <figure class="diagram-card">
+            <svg
+              viewBox="0 0 940 250"
+              role="img"
+              aria-label="自己改善ループの5ステップ"
+            >
+              <rect
+                x="20"
+                y="70"
+                width="160"
+                height="110"
+                rx="22"
+                fill="#fff7ed"
+                stroke="#c2410c"
+                stroke-width="2"
+              />
+              <text
+                x="100"
+                y="112"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#9a3412"
+              >
+                1. 要望入力
+              </text>
+              <text
+                x="100"
+                y="142"
+                text-anchor="middle"
+                font-size="16"
+                fill="#7c2d12"
+              >
+                機能要求
+              </text>
+
+              <path
+                d="M180 125 H220"
+                stroke="#a8a29e"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="220,125 202,115 202,135" fill="#a8a29e" />
+
+              <rect
+                x="220"
+                y="70"
+                width="160"
+                height="110"
+                rx="22"
+                fill="#fffdf9"
+                stroke="#a8a29e"
+                stroke-width="2"
+              />
+              <text
+                x="300"
+                y="112"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1c1917"
+              >
+                2. 仕様化
+              </text>
+              <text
+                x="300"
+                y="142"
+                text-anchor="middle"
+                font-size="16"
+                fill="#57534e"
+              >
+                意図分類
+              </text>
+
+              <path
+                d="M380 125 H420"
+                stroke="#a8a29e"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="420,125 402,115 402,135" fill="#a8a29e" />
+
+              <rect
+                x="420"
+                y="70"
+                width="160"
+                height="110"
+                rx="22"
+                fill="#eff6ff"
+                stroke="#2563eb"
+                stroke-width="2"
+              />
+              <text
+                x="500"
+                y="112"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#1d4ed8"
+              >
+                3. Skill生成
+              </text>
+              <text
+                x="500"
+                y="142"
+                text-anchor="middle"
+                font-size="16"
+                fill="#1e40af"
+              >
+                SKILL.md更新
+              </text>
+
+              <path
+                d="M580 125 H620"
+                stroke="#a8a29e"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="620,125 602,115 602,135" fill="#a8a29e" />
+
+              <rect
+                x="620"
+                y="70"
+                width="160"
+                height="110"
+                rx="22"
+                fill="#f0fdfa"
+                stroke="#0f766e"
+                stroke-width="2"
+              />
+              <text
+                x="700"
+                y="112"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#0f766e"
+              >
+                4. 人間承認
+              </text>
+              <text
+                x="700"
+                y="142"
+                text-anchor="middle"
+                font-size="16"
+                fill="#115e59"
+              >
+                PRレビュー
+              </text>
+
+              <path
+                d="M780 125 H820"
+                stroke="#a8a29e"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <polygon points="820,125 802,115 802,135" fill="#a8a29e" />
+
+              <rect
+                x="820"
+                y="70"
+                width="100"
+                height="110"
+                rx="22"
+                fill="#faf5ff"
+                stroke="#7c3aed"
+                stroke-width="2"
+              />
+              <text
+                x="870"
+                y="112"
+                text-anchor="middle"
+                font-size="22"
+                font-weight="700"
+                fill="#6d28d9"
+              >
+                5. 反映
+              </text>
+              <text
+                x="870"
+                y="142"
+                text-anchor="middle"
+                font-size="16"
+                fill="#6d28d9"
+              >
+                Build
+              </text>
+
+              <path
+                d="M870 180 V216 H100 V180"
+                fill="none"
+                stroke="#d6d3d1"
+                stroke-width="3"
+                stroke-dasharray="10 10"
+              />
+              <polygon points="100,180 90,198 110,198" fill="#d6d3d1" />
+              <text
+                x="486"
+                y="238"
+                text-anchor="middle"
+                font-size="18"
+                font-weight="700"
+                fill="#57534e"
+              >
+                変更履歴を change_log に記録し、自己改善サイクルを継続
+              </text>
+            </svg>
+            <figcaption class="diagram-caption">
+              AIは要求を仕様に落とし、Skillの変更案を作ります。本番反映は承認後のみです。
+            </figcaption>
+          </figure>
+          <ol class="step-list">
+            <li>
+              <strong>1.</strong>
+              オーケストレータが要望を分析し、実行可能タスクへ分解します。
+            </li>
+            <li>
+              <strong>2.</strong>
+              AIの変更対象はソースコード直書きではなく、指示書ファイル
+              <code>SKILL.md</code> の追加・更新に限定します。
+            </li>
+            <li>
+              <strong>3.</strong> 実装担当エージェントは GitHub PR
+              を作成し、<code>/evolution</code> で進行状況を見える化します。
+            </li>
+            <li>
+              <strong>4.</strong> 人間がレビューして承認した後にのみ Cloud Build
+              と Cloud Run の自動反映が再開します。
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>非機能要件の設計</h2>
+          <p>
+            上の構成図で分けた <strong>Cloud Run</strong>、
+            <strong>A2A と MCP</strong>、<strong
+              >Elasticsearch と Gemini Agent Platform</strong
+            >、
+            <strong>Cloud Build</strong>
+            の役割が、そのままコスト、拡張性、運用保守性の設計に対応しています。
+          </p>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <h3>コスト</h3>
+              <p>
+                Chrome Prompt API によるオンデバイス要約、Gemini
+                の適材適所ルーティング、Cloud Run
+                のゼロスケールで固定費を抑えつつ、アクセス増にはオートスケールで応える設計です。
+              </p>
+            </div>
+            <div class="metric-card">
+              <h3>拡張性</h3>
+              <p>
+                A2A と MCP
+                で新しいエージェントや外部ツールを既存ロジックを大きく崩さず追加でき、
+                Chat 画面は OpenUI Lang で描画コンポーネントを増やせます。
+              </p>
+            </div>
+            <div class="metric-card">
+              <h3>運用保守</h3>
+              <p>
+                Skill単位の変更隔離、Human-in-the-Loop、Cloud Build
+                経由の自動反映でAI拡張の安全性を維持します。
+              </p>
+            </div>
+          </div>
+          <div class="compare-box">
+            <p>
+              サーバー側LLMは雑談など軽量処理で <strong>Flash-Lite</strong>、
+              分析やAPI連携で <strong>Flash</strong> を使い分けます。検索は 公式
+              <strong>Elasticsearch MCP Server</strong> 経由の
+              <strong>BM25</strong>
+              キーワード検索で、分析エージェントが使う過去実績データを高速に引き当てます。
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>ストーリー</h2>
+          <div class="story-grid">
+            <div class="story-card">
+              <h3>エージェントである必然性</h3>
+              <p>
+                曖昧な要望を意図解釈・仕様化・安全な変更範囲（<code>SKILL.md</code>）への絞り込みへとつなげる3段階の自律判断が必要なため、固定ロジックではなく
+                オーケストレータ × サブエージェントの構成を選びました。
+              </p>
+            </div>
+            <div class="story-card">
+              <h3>GCP初挑戦</h3>
+              <p>
+                Google Cloud を初めて触る状況でも、Google公式 Agent Skills
+                を読み込ませたAIと対話しながら Cloud Run と Cloud Build
+                の導線を組み上げました。
+              </p>
+            </div>
+            <div class="story-card">
+              <h3>なぜITイベントか</h3>
+              <p>
+                魅力的なイベントが増えるほど「自分に合う1件」の選定は難しくなります。Ask
+                AI
+                に載せた比較ニーズから探索体験自体を進化させるダッシュボードを目指しました。
+              </p>
+            </div>
+            <div class="story-card">
+              <h3>実運用志向</h3>
+              <p>
+                AIを中心に置きながらも、コスト、拡張性、運用保守性を同時に満たす本番前提の構成を意識しました。
+              </p>
+            </div>
+            <div class="story-card">
+              <h3>正しい記憶</h3>
+              <p>
+                公式 Elasticsearch MCP 経由の BM25
+                検索で過去イベント実績を引き当て、AIが推測ではなく実データ・計算結果を根拠に答える構成にしています。
+              </p>
+            </div>
+            <div class="story-card">
+              <h3>今後の課題・展望</h3>
+              <p>
+                優先度が高いのは3点。Skillの構造化選択UX、可観測性（Cloud
+                Logging / Cloud
+                Monitoring）、そして要望バックログ画面（<code>/requests</code>）です。まだ構想止まりですが、次に手を動かすときの備忘として残しています。
+              </p>
+            </div>
+            <div class="story-card">
+              <h3>つくる・まわす・とどける</h3>
+              <p>
+                Gemini Enterprise Agent Platform と A2A
+                による自律的なマルチエージェント設計で<strong>つくり</strong>、Skill生成
+                → 人間承認 → Cloud Build
+                デプロイの自己改善ループで<strong>まわし</strong>、Cloud Run
+                のスケーラブルな実行基盤で<strong>とどける</strong>——をこの作品の軸にしました。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>関連リンク</h2>
+          <div class="link-list">
+            <a href="https://tech-event-royale.asia-northeast1.run.app/"
+              >サービスURL</a
+            >
+            <a href="https://github.com/Tomatio13/tech-event-royale">GitHub</a>
+            <a href="https://github.com/google/skills">Google Agent Skills</a>
+            <a href="https://github.com/mastra-ai/mastra">Mastra</a>
+          </div>
+        </section>
+
+        <section>
+          <h2>謝辞</h2>
+          <ul class="credit-list">
+            <li>
+              Google GCP Agent Skills:
+              初回のGCP導入とデプロイ導線の実装を支えたOSS。
+            </li>
+            <li>
+              Connpass MCP Server: connpass
+              のイベント情報をエージェントが扱える形へ橋渡ししたMCPサーバー。
+            </li>
+            <li>
+              Elasticsearch MCP Server:
+              イベント履歴と変更ログの検索を支えるMCPツール。
+            </li>
+            <li>
+              OpenUI (thesysdev): Generative UI の標準仕様「OpenUI Lang」と
+              React ランタイムを提供。<code>/chat</code>
+              画面のテーブル・グラフ・地図描画を支えるOSS。
+            </li>
+            <li>
+              Mastra / MCP / A2A / Next.js / Elasticsearch:
+              本作品のエージェント実行、連携、UI、検索基盤を支える技術群。
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

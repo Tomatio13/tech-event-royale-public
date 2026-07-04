@@ -1,0 +1,34 @@
+{
+  "name": "poc-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.83",
+    "@kajidog/connpass-mcp-server": "^0.4.1",
+    "@mastra/core": "^1.47.0",
+    "@mastra/langfuse": "^1.4.2",
+    "@mastra/libsql": "^1.14.2",
+    "@mastra/mcp": "^1.12.0",
+    "@mastra/memory": "^1.21.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "mastra": "^1.16.0",
+    "typescript": "^6.0.3"
+  }
+}

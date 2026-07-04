@@ -1,0 +1,197 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    id: build-image
+    args:
+      - build
+      - -f
+      - ${_DOCKERFILE}
+      - -t
+      - ${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${SHORT_SHA}
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    id: push-image
+    args:
+      - push
+      - ${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${SHORT_SHA}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy-service
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        if [[ "${_RESOURCE_KIND}" == "job" ]]; then
+          gcloud run jobs deploy "${_RESOURCE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${_REGION}" \
+            --image="${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${SHORT_SHA}" \
+            --service-account="${_SERVICE_ACCOUNT}" \
+            --memory="${_MEMORY}" \
+            --cpu="${_CPU}" \
+            --max-retries="${_MAX_RETRIES}" \
+            --parallelism="${_PARALLELISM}" \
+            --tasks="${_TASKS}" \
+            ${_SET_ENV_VARS:+--set-env-vars="${_SET_ENV_VARS}"} \
+            ${_SET_SECRETS:+--set-secrets="${_SET_SECRETS}"} \
+            --labels="app=tech-event-royale,env=${_ENV},team=${_TEAM_LABEL}"
+        else
+          allow_auth_flag=()
+          if [[ -n "${_ALLOW_UNAUTH}" ]]; then
+            allow_auth_flag=(--allow-unauthenticated)
+          fi
+          no_allow_auth_flag=()
+          if [[ -n "${_NO_ALLOW_UNAUTH}" ]]; then
+            no_allow_auth_flag=(--no-allow-unauthenticated)
+          fi
+          vpc_connector_flag=()
+          if [[ -n "${_VPC_CONNECTOR}" ]]; then
+            vpc_connector_flag=(--vpc-connector="${_VPC_CONNECTOR}")
+          fi
+          vpc_egress_flag=()
+          if [[ -n "${_VPC_EGRESS}" ]]; then
+            vpc_egress_flag=(--vpc-egress="${_VPC_EGRESS}")
+          fi
+
+          gcloud run deploy "${_RESOURCE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${_REGION}" \
+            --image="${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${SHORT_SHA}" \
+            --service-account="${_SERVICE_ACCOUNT}" \
+            --memory="${_MEMORY}" \
+            --cpu="${_CPU}" \
+            --min-instances="${_MIN_INSTANCES}" \
+            --ingress="${_INGRESS}" \
+            --concurrency="${_CONCURRENCY}" \
+            "${allow_auth_flag[@]}" \
+            "${no_allow_auth_flag[@]}" \
+            "${vpc_connector_flag[@]}" \
+            "${vpc_egress_flag[@]}" \
+            ${_SET_ENV_VARS:+--set-env-vars="${_SET_ENV_VARS}"} \
+            ${_SET_SECRETS:+--set-secrets="${_SET_SECRETS}"} \
+            --update-labels="app=tech-event-royale,env=${_ENV},team=${_TEAM_LABEL}"
+        fi
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: post-deploy-guards
+    entrypoint: bash
+    waitFor:
+      - deploy-service
+    args:
+      - -ceu
+      - |
+        if [[ "${_RESOURCE_KIND}" != "service" ]]; then
+          echo "post-deploy guards skipped for resource kind ${_RESOURCE_KIND}"
+          exit 0
+        fi
+
+        if [[ "${_REQUIRE_PLANNER_GUARDS}" == "1" ]]; then
+          ingress="$(gcloud run services describe "${_RESOURCE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${_REGION}" \
+            --format=json | python3 -c 'import json, sys; print(json.load(sys.stdin).get("metadata", {}).get("annotations", {}).get("run.googleapis.com/ingress", ""))')"
+          if [[ "${ingress}" != "all" ]]; then
+            echo "ERROR: ${_RESOURCE_NAME} ingress must be all, got '${ingress}'" >&2
+            exit 1
+          fi
+
+          gcloud run services get-iam-policy "${_RESOURCE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${_REGION}" \
+            --format=json > /tmp/run-iam-policy.json
+          python3 - <<'PY'
+        import json
+        import sys
+
+        with open("/tmp/run-iam-policy.json", "r", encoding="utf-8") as fh:
+            policy = json.load(fh)
+
+        public_members = {"allUsers", "allAuthenticatedUsers"}
+        for binding in policy.get("bindings", []):
+            if binding.get("role") != "roles/run.invoker":
+                continue
+            members = set(binding.get("members", []))
+            exposed = sorted(members & public_members)
+            if exposed:
+                print(f"ERROR: public invoker binding is not allowed: {exposed}", file=sys.stderr)
+                sys.exit(1)
+        print("Planner ingress/IAM guard passed")
+        PY
+        fi
+
+        if [[ "${_RUN_CHAT_SMOKE}" == "1" ]]; then
+          service_url="$(gcloud run services describe "${_RESOURCE_NAME}" \
+            --project="${PROJECT_ID}" \
+            --region="${_REGION}" \
+            --format='value(status.url)')"
+          SERVICE_URL="${service_url}" python3 - <<'PY'
+        import json
+        import os
+        import sys
+        import urllib.error
+        import urllib.request
+
+        service_url = os.environ["SERVICE_URL"].rstrip("/")
+        payload = {
+            "messages": [
+                {"role": "user", "content": "今月のGoogle主催イベントを表示して"}
+            ]
+        }
+        req = urllib.request.Request(
+            f"{service_url}/api/chat",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=180) as response:
+                body = response.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            print(f"ERROR: chat smoke HTTP {exc.code}: {body[:1000]}", file=sys.stderr)
+            sys.exit(1)
+
+        forbidden = [
+            "Planner Agent が応答しないため",
+            "Planner Agent から応答を取得できませんでした",
+        ]
+        if any(marker in body for marker in forbidden):
+            print(f"ERROR: chat smoke fell back unexpectedly: {body[:2000]}", file=sys.stderr)
+            sys.exit(1)
+        if "root = Stack" not in body:
+            print(f"ERROR: chat smoke did not return OpenUI content: {body[:2000]}", file=sys.stderr)
+            sys.exit(1)
+        print("Chat smoke guard passed")
+        PY
+        fi
+
+images:
+  - ${_AR_HOST}/${PROJECT_ID}/${_AR_REPO}/${_IMAGE_NAME}:${SHORT_SHA}
+
+substitutions:
+  _AR_HOST: asia-northeast1-docker.pkg.dev
+  _AR_REPO: tech-event-royale
+  _DOCKERFILE: infra/cloud-run/dockerfiles/web.Dockerfile
+  _IMAGE_NAME: ter-web
+  _RESOURCE_KIND: service
+  _RESOURCE_NAME: ter-web
+  _REGION: asia-northeast1
+  _SERVICE_ACCOUNT: runtime-web@${PROJECT_ID}.iam.gserviceaccount.com
+  _MEMORY: 1Gi
+  _CPU: "1"
+  _MIN_INSTANCES: "0"
+  _INGRESS: all
+  _CONCURRENCY: "80"
+  _ALLOW_UNAUTH: "1"
+  _NO_ALLOW_UNAUTH: ""
+  _VPC_CONNECTOR: ""
+  _VPC_EGRESS: ""
+  _SET_ENV_VARS: ""
+  _SET_SECRETS: ""
+  _MAX_RETRIES: "1"
+  _PARALLELISM: "1"
+  _TASKS: "1"
+  _REQUIRE_PLANNER_GUARDS: ""
+  _RUN_CHAT_SMOKE: ""
+  _ENV: dev
+  _TEAM_LABEL: unset

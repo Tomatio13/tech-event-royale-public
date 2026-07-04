@@ -1,0 +1,43 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.4.2
+    container_name: ter-elasticsearch
+    restart: unless-stopped
+    environment:
+      - node.name=ter-elasticsearch
+      - cluster.name=ter-es-gce
+      - discovery.type=single-node
+      - xpack.security.enabled=true
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:?set ELASTIC_PASSWORD in .env}
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - "${ES_BIND_HOST:-127.0.0.1}:9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -u elastic:${ELASTIC_PASSWORD} http://localhost:9200 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  es-mcp:
+    image: docker.elastic.co/mcp/elasticsearch:0.4.0
+    container_name: ter-es-mcp
+    restart: unless-stopped
+    command: http
+    environment:
+      - ES_URL=http://elastic:${ELASTIC_PASSWORD}@elasticsearch:9200
+      - ES_MCP_LOG_LEVEL=info
+    ports:
+      - "${ES_MCP_BIND_HOST:-127.0.0.1}:8080:8080"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/ping >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  esdata:

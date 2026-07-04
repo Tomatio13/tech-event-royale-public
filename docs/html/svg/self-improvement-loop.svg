@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 940 250"
+              role="img"
+              aria-label="自己改善ループの5ステップ"
+            >
+              <rect x="20" y="70" width="160" height="110" rx="22" fill="#fff7ed" stroke="#c2410c" stroke-width="2" />
+              <text x="100" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#9a3412">1. 要望入力</text>
+              <text x="100" y="142" text-anchor="middle" font-size="16" fill="#7c2d12">機能要求</text>
+
+              <path d="M180 125 H220" stroke="#a8a29e" stroke-width="4" stroke-linecap="round" />
+              <polygon points="220,125 202,115 202,135" fill="#a8a29e" />
+
+              <rect x="220" y="70" width="160" height="110" rx="22" fill="#fffdf9" stroke="#a8a29e" stroke-width="2" />
+              <text x="300" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#1c1917">2. 仕様化</text>
+              <text x="300" y="142" text-anchor="middle" font-size="16" fill="#57534e">意図分類</text>
+
+              <path d="M380 125 H420" stroke="#a8a29e" stroke-width="4" stroke-linecap="round" />
+              <polygon points="420,125 402,115 402,135" fill="#a8a29e" />
+
+              <rect x="420" y="70" width="160" height="110" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <text x="500" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">3. Skill生成</text>
+              <text x="500" y="142" text-anchor="middle" font-size="16" fill="#1e40af">SKILL.md更新</text>
+
+              <path d="M580 125 H620" stroke="#a8a29e" stroke-width="4" stroke-linecap="round" />
+              <polygon points="620,125 602,115 602,135" fill="#a8a29e" />
+
+              <rect x="620" y="70" width="160" height="110" rx="22" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+              <text x="700" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">4. 人間承認</text>
+              <text x="700" y="142" text-anchor="middle" font-size="16" fill="#115e59">PRレビュー</text>
+
+              <path d="M780 125 H820" stroke="#a8a29e" stroke-width="4" stroke-linecap="round" />
+              <polygon points="820,125 802,115 802,135" fill="#a8a29e" />
+
+              <rect x="820" y="70" width="100" height="110" rx="22" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+              <text x="870" y="112" text-anchor="middle" font-size="22" font-weight="700" fill="#6d28d9">5. 反映</text>
+              <text x="870" y="142" text-anchor="middle" font-size="16" fill="#6d28d9">Build</text>
+
+              <path d="M870 180 V216 H100 V180" fill="none" stroke="#d6d3d1" stroke-width="3" stroke-dasharray="10 10" />
+              <polygon points="100,180 90,198 110,198" fill="#d6d3d1" />
+              <text x="486" y="238" text-anchor="middle" font-size="18" font-weight="700" fill="#57534e">
+                変更履歴を change_log に記録し、自己改善サイクルを継続
+              </text>
+            </svg>

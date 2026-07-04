@@ -1,0 +1,321 @@
+<mxfile host="65bd71144e">
+    <diagram id="tech-event-royale-architecture" name="Tech Event Royale Architecture">
+        <mxGraphModel dx="1800" dy="2000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1480" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+
+                <!-- =================== TITLE =================== -->
+                <mxCell id="title" value="Tech Event Royale — GCP サーバ構成 &amp; 機能配置図&#xa;(初回デプロイ構成: Cloud Run 6 service + 1 job + GCE Elasticsearch)" style="text;html=1;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="20" width="1200" height="55" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== USER LAYER =================== -->
+                <mxCell id="user-layer-bg" value="エンドユーザー" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="90" width="1660" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-browser" value="🌐 ブラウザ (Chrome)&#xa;3 画面: /discovery  /ops  /evolution&#xa;Ask AI / Skill 実行 UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontSize=12;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="108" width="300" height="62" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== GCP BOUNDARY =================== -->
+                <mxCell id="gcp-boundary" value="Google Cloud Platform (GCP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#4285F4;strokeWidth=2;fontSize=16;fontStyle=1;verticalAlign=top;dashed=0;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="200" width="1660" height="1090" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== EDGE / INGRESS =================== -->
+                <mxCell id="edge-layer-bg" value="エッジ / Ingress 層" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=12;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="240" width="1580" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="gclb-icon" value="" style="shape=mxgraph.gcp2.cloud_load_balancing;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="252" width="58" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="gclb-label" value="Cloud Load Balancing&#xa;(HTTPS 終端 / SSL)" style="text;html=1;fontSize=11;align=center;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="312" width="220" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== APP LAYER (Cloud Run) =================== -->
+                <mxCell id="app-layer-bg" value="アプリケーション層 — Cloud Run (service / job)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#34A853;fontSize=12;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="350" width="1580" height="330" as="geometry"/>
+                </mxCell>
+
+                <!-- Web Frontend tier -->
+                <mxCell id="web-tier-bg" value="1 段目: Web Frontend (BFF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F8E9;strokeColor=#34A853;fontSize=11;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="378" width="1520" height="92" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-web-icon" value="" style="shape=mxgraph.gcp2.cloud_run;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="392" width="54" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-web" value="ter-web (Next.js)&#xa;Route Handlers / API / OpenUI Renderer" style="text;html=1;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="398" width="300" height="42" as="geometry"/>
+                </mxCell>
+
+                <!-- Agent tier -->
+                <mxCell id="agent-tier-bg" value="2 段目: Mastra Agent Runtime (TypeScript / A2A)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FB8C00;fontSize=11;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="486" width="1520" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-planner-icon" value="" style="shape=mxgraph.gcp2.cloud_run;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="506" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-planner" value="ter-planner&#xa;Task Planner / discovery-ask&#xa;workflow (suspend/resume)&#xa;A2A Router (Hub)" style="text;html=1;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;fontColor=#FB8C00;" parent="1" vertex="1">
+                    <mxGeometry x="176" y="506" width="240" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-insight-icon" value="" style="shape=mxgraph.gcp2.cloud_run;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="506" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-insight" value="ter-insight&#xa;ES Agent&#xa;(蓄積データ分析)&#xa;ES MCP + direct ES" style="text;html=1;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;fontColor=#FB8C00;" parent="1" vertex="1">
+                    <mxGeometry x="556" y="506" width="240" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-connect-icon" value="" style="shape=mxgraph.gcp2.cloud_run;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="880" y="506" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-connect" value="ter-connect&#xa;Connect Agent&#xa;(リアルタイム / connpass)&#xa;connpass MCP 経由" style="text;html=1;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;fontColor=#FB8C00;" parent="1" vertex="1">
+                    <mxGeometry x="936" y="506" width="240" height="52" as="geometry"/>
+                </mxCell>
+
+                <!-- MCP tier (inside app layer) -->
+                <mxCell id="mcp-tier-bg" value="MCP Servers (Model Context Protocol)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#8E24AA;fontSize=11;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="90" y="608" width="1520" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-esmcp" value="ter-es-mcp&#xa;Elasticsearch MCP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E24AA;strokeWidth=2;fontSize=11;align=center;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="624" width="200" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-connpass-mcp" value="ter-connpass-mcp&#xa;connpass MCP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E24AA;strokeWidth=2;fontSize=11;align=center;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="500" y="624" width="200" height="36" as="geometry"/>
+                </mxCell>
+
+                <!-- Job (right side of app layer) -->
+                <mxCell id="svc-job-icon" value="" style="shape=mxgraph.gcp2.cloud_run;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1260" y="396" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="svc-job" value="ter-connpass-sync&#xa;Cloud Run job&#xa;connpass 取得 → ES snapshot" style="text;html=1;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1316" y="398" width="260" height="48" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== DATA LAYER =================== -->
+                <mxCell id="data-layer-bg" value="データ層" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C2185B;fontSize=12;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="700" width="1580" height="200" as="geometry"/>
+                </mxCell>
+                <!-- GCE ES -->
+                <mxCell id="gce-icon" value="" style="shape=mxgraph.gcp2.compute_engine;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="730" width="58" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="gce-label" value="tech-event-es&#xa;(GCE VM e2-small + Docker)" style="text;html=1;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="790" width="210" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="es-cluster" value="Elasticsearch (単一ノード)&#xa;Indices: events / participant_history /&#xa;change_log / ask_logs / discovery_events_snapshot&#xa;BM25 + KNN ハイブリッド検索  • ES_API_KEY 認証" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FADA5E;strokeColor=#C2185B;strokeWidth=2;fontSize=11;align=left;spacingLeft=15;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="728" width="360" height="150" as="geometry"/>
+                </mxCell>
+                <!-- Vertex AI / Gemini -->
+                <mxCell id="vertex-icon" value="" style="shape=mxgraph.gcp2.cloud_machine_learning;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="728" width="58" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="vertex-label" value="Agent Platform (Vertex AI)&#xa;Gemini 3.5 Flash / Flash-lite&#xa;LLM 推論 • Embedding • RAG&#xa;ADC 認証 (統一 SDK @google/genai)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2185B;strokeWidth=2;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="800" y="728" width="280" height="150" as="geometry"/>
+                </mxCell>
+                <!-- Secret Manager -->
+                <mxCell id="secret-icon" value="" style="shape=mxgraph.gcp2.key_management_service;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1130" y="728" width="58" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="secret-label" value="Secret Manager&#xa;CONNPASS_API_KEY / ES_API_KEY&#xa;LANGFUSE_* / GITHUB_TOKEN&#xa;(Cloud Run が mount して参照)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#C2185B;strokeWidth=2;fontSize=11;align=left;spacingLeft=10;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1200" y="728" width="260" height="150" as="geometry"/>
+                </mxCell>
+                <!-- Cloud Storage -->
+                <mxCell id="gcs-icon" value="" style="shape=mxgraph.gcp2.cloud_storage;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1500" y="728" width="58" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="gcs-label" value="Cloud Storage&#xa;バックアップ / アセット" style="text;html=1;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1470" y="790" width="190" height="26" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== DEVOPS LAYER =================== -->
+                <mxCell id="devops-layer-bg" value="DevOps / CI-CD 層" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0F2F1;strokeColor=#00897B;fontSize=12;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="920" width="1580" height="160" as="geometry"/>
+                </mxCell>
+                <!-- Cloud Scheduler -->
+                <mxCell id="sched-icon" value="" style="shape=mxgraph.gcp2.cloud_scheduler;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="952" width="56" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="sched-label" value="Cloud Scheduler&#xa;ter-connpass-sync を定期起動&#xa;(毎日 / 10 分毎)" style="text;html=1;fontSize=11;align=center;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="1012" width="220" height="40" as="geometry"/>
+                </mxCell>
+                <!-- Cloud Build -->
+                <mxCell id="build-icon" value="" style="shape=mxgraph.gcp2.container_builder;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="952" width="56" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="build-label" value="Cloud Build (Container Builder)&#xa;build / push / deploy&#xa;trigger: main push" style="text;html=1;fontSize=11;align=center;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="1012" width="240" height="40" as="geometry"/>
+                </mxCell>
+                <!-- Artifact Registry -->
+                <mxCell id="ar-icon" value="" style="shape=mxgraph.gcp2.container_registry;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="952" width="56" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="ar-label" value="Artifact Registry (Container Registry)&#xa;ter-images: 各 Docker image 保管" style="text;html=1;fontSize=11;align=center;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="690" y="1012" width="260" height="40" as="geometry"/>
+                </mxCell>
+                <!-- Cloud Monitoring -->
+                <mxCell id="mon-icon" value="" style="shape=mxgraph.gcp2.cloud_monitoring;fillColor=#4285F4;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1080" y="952" width="56" height="56" as="geometry"/>
+                </mxCell>
+                <mxCell id="mon-label" value="Cloud Monitoring / Logging&#xa;ログ • メトリクス • アラート&#xa;Langfuse (Agent cost 測定)" style="text;html=1;fontSize=11;align=center;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="1000" y="1012" width="240" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== EXTERNAL =================== -->
+                <mxCell id="external-bg" value="外部サービス (GCP 外)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#D32F2F;fontSize=12;fontStyle=1;verticalAlign=top;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="1100" width="1580" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="ext-connpass" value="📡 connpass API v2&#xa;(X-API-Key 必須)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D32F2F;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="1120" width="220" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="ext-github" value="🐙 GitHub&#xa;repo / PR / Issue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D32F2F;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="1120" width="200" height="50" as="geometry"/>
+                </mxCell>
+
+                <!-- =================== EDGES =================== -->
+                <!-- user -> LB -->
+                <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#4285F4;strokeWidth=2;" parent="1" source="user-browser" target="gclb-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <!-- LB -> web -->
+                <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#34A853;strokeWidth=2;" parent="1" source="gclb-icon" target="svc-web-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <!-- web -> planner (BFF, ID Token) -->
+                <mxCell id="e3" value="BFF&#xa;ID Token" style="endArrow=classic;html=1;strokeColor=#34A853;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-web" target="svc-planner-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3b" value="BFF&#xa;ID Token" style="endArrow=classic;html=1;strokeColor=#34A853;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-web" target="svc-insight-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3c" value="BFF&#xa;ID Token" style="endArrow=classic;html=1;strokeColor=#34A853;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-web" target="svc-connect-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <!-- A2A -->
+                <mxCell id="e4" value="A2A (JSON-RPC)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#FB8C00;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;" parent="1" source="svc-planner-icon" target="svc-insight-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4b" value="A2A (JSON-RPC)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#FB8C00;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;" edge="1" parent="1" source="svc-planner-icon" target="svc-connect-icon">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <!-- MCP -->
+                <mxCell id="e5" value="MCP" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#8E24AA;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-insight-icon" target="svc-esmcp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="MCP" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#8E24AA;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-connect-icon" target="svc-connpass-mcp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <!-- -> ES -->
+                <mxCell id="e7" value="ES_API_KEY" style="endArrow=classic;html=1;strokeColor=#C2185B;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-esmcp" target="es-cluster" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" value="ES_API_KEY" style="endArrow=classic;html=1;strokeColor=#C2185B;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-insight-icon" target="es-cluster" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="620" y="700"/>
+                            <mxPoint x="480" y="700"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e9" value="direct read" style="endArrow=classic;html=1;strokeColor=#C2185B;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-web" target="es-cluster" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="120" y="820"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" value="bulk write" style="endArrow=classic;html=1;strokeColor=#C2185B;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-job-icon" target="es-cluster" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1285" y="710"/>
+                            <mxPoint x="540" y="710"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <!-- -> Vertex -->
+                <mxCell id="e11" value="ADC" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#C2185B;strokeWidth=2;fontSize=10;fontStyle=1;" parent="1" source="svc-planner-icon" target="vertex-label" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="560"/>
+                            <mxPoint x="940" y="720"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <!-- Scheduler -> job -->
+                <mxCell id="e12" value="起動" style="endArrow=classic;html=1;strokeColor=#00897B;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;" parent="1" source="sched-icon" target="svc-job-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="148" y="905"/>
+                            <mxPoint x="1285" y="905"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <!-- Build -> AR -->
+                <mxCell id="e13" style="endArrow=classic;html=1;strokeColor=#00897B;strokeWidth=2;" parent="1" source="build-icon" target="ar-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <!-- GitHub -> Build -->
+                <mxCell id="e14" value="push トリガ" style="endArrow=classic;html=1;strokeColor=#D32F2F;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;" parent="1" source="ext-github" target="build-icon" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="800" y="1090"/>
+                            <mxPoint x="478" y="1090"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <!-- job / mcp -> connpass API -->
+                <mxCell id="e15" value="API" style="endArrow=classic;html=1;strokeColor=#D32F2F;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;" parent="1" source="svc-job-icon" target="ext-connpass" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1285" y="1075"/>
+                            <mxPoint x="410" y="1075"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e15b" value="API" style="endArrow=classic;html=1;strokeColor=#D32F2F;strokeWidth=2;dashed=1;fontSize=10;fontStyle=1;" parent="1" source="svc-connpass-mcp" target="ext-connpass" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="600" y="700"/>
+                            <mxPoint x="410" y="1080"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- =================== LEGEND =================== -->
+                <mxCell id="legend-title" value="凡例" style="text;html=1;fontSize=13;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="1300" width="80" height="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-cloudrun" value="🟦 Cloud Run (service / job)" style="text;html=1;fontSize=11;fillColor=#E6F4EA;strokeColor=#34A853;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="1330" width="200" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-mastra" value="🟧 Mastra Agent (A2A)" style="text;html=1;fontSize=11;fillColor=#FFE0B2;strokeColor=#FB8C00;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="1330" width="180" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-mcp" value="🟪 MCP Server" style="text;html=1;fontSize=11;fillColor=#F3E5F5;strokeColor=#8E24AA;" parent="1" vertex="1">
+                    <mxGeometry x="480" y="1330" width="140" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-es" value="🟨 Elasticsearch (GCE)" style="text;html=1;fontSize=11;fillColor=#FADA5E;strokeColor=#C2185B;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="1330" width="180" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-vertex" value="🟥 Vertex AI / Gemini" style="text;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#C2185B;" parent="1" vertex="1">
+                    <mxGeometry x="840" y="1330" width="160" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line1" value="━━ リアルタイム / BFF (ID Token)" style="text;html=1;fontSize=11;fillColor=none;strokeColor=#34A853;fontColor=#34A853;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="1366" width="240" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line2" value="┅┅ A2A 連携" style="text;html=1;fontSize=11;fillColor=none;strokeColor=#FB8C00;fontColor=#FB8C00;" parent="1" vertex="1">
+                    <mxGeometry x="320" y="1366" width="120" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line3" value="━ ES アクセス (API Key)" style="text;html=1;fontSize=11;fillColor=none;strokeColor=#C2185B;fontColor=#C2185B;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="1366" width="180" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-line4" value="┅┅ トリガ / 外部 API" style="text;html=1;fontSize=11;fillColor=none;strokeColor=#D32F2F;fontColor=#D32F2F;" parent="1" vertex="1">
+                    <mxGeometry x="660" y="1366" width="140" height="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-icons" value="🟦 青い六角形アイコン = GCP 公式サービスアイコン (mxgraph.gcp2)" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;fontColor=#4285F4;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="820" y="1366" width="460" height="26" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
