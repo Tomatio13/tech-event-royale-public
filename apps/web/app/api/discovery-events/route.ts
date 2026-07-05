@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { discoveryEvents } from "@/lib/discovery/mockData";
 import type { DiscoveryEvent } from "@/lib/discovery/types";
 import { isEsReachable } from "@/lib/es/client";
@@ -58,14 +60,59 @@ type DiscoveryEventsResponse = {
   warning: string | null;
 };
 
+type CachedEsResponse = {
+  response: DiscoveryEventsResponse;
+  fetchedAt: number;
+};
+
+type BundledDemoSnapshot = {
+  source: "es";
+  warning: string | null;
+  fetchedAt: number;
+  events: DiscoveryEvent[];
+};
+
 function isMissingEsIndexError(error: unknown) {
   if (!(error instanceof Error)) return false;
   return error.message.includes("index_not_found_exception");
 }
 
-let cachedResponse: DiscoveryEventsResponse | null = null;
-let cachedAt = 0;
+let cachedConnpassResponse: DiscoveryEventsResponse | null = null;
+let cachedConnpassAt = 0;
 let inflightRefresh: Promise<DiscoveryEventsResponse> | null = null;
+let cachedEsResponse: CachedEsResponse | null = null;
+let bundledDemoSnapshotPromise: Promise<BundledDemoSnapshot | null> | null = null;
+
+function isDemoModeEnabled() {
+  const snapshotIndex = process.env.DISCOVERY_EVENTS_INDEX?.trim() ?? "";
+  const syncLogIndex = process.env.DISCOVERY_SYNC_LOG_INDEX?.trim() ?? "";
+  return (
+    snapshotIndex.endsWith("_demo") ||
+    syncLogIndex.endsWith("_demo")
+  );
+}
+
+async function readBundledDemoSnapshot(): Promise<BundledDemoSnapshot | null> {
+  if (!bundledDemoSnapshotPromise) {
+    const candidates = [
+      path.join(process.cwd(), "lib/discovery/bundled-demo-snapshot.json"),
+      path.join(process.cwd(), "cache/demo-discovery-events.json"),
+    ];
+
+    bundledDemoSnapshotPromise = (async () => {
+      for (const filePath of candidates) {
+        try {
+          const raw = await readFile(filePath, "utf8");
+          return JSON.parse(raw) as BundledDemoSnapshot;
+        } catch {
+          // try next path
+        }
+      }
+      return null;
+    })();
+  }
+  return bundledDemoSnapshotPromise;
+}
 
 function monthListFromNow() {
   const now = new Date();
@@ -353,8 +400,8 @@ async function getDiscoveryEventsFromEs(): Promise<DiscoveryEventsResponse | nul
 
 async function getCachedDiscoveryEvents(): Promise<DiscoveryEventsResponse> {
   const now = Date.now();
-  if (cachedResponse && now - cachedAt < CACHE_TTL_MS) {
-    return cachedResponse;
+  if (cachedConnpassResponse && now - cachedConnpassAt < CACHE_TTL_MS) {
+    return cachedConnpassResponse;
   }
 
   if (inflightRefresh) {
@@ -363,8 +410,8 @@ async function getCachedDiscoveryEvents(): Promise<DiscoveryEventsResponse> {
 
   inflightRefresh = fetchConnpassEvents({ query: "" })
     .then((response) => {
-      cachedResponse = response;
-      cachedAt = Date.now();
+      cachedConnpassResponse = response;
+      cachedConnpassAt = Date.now();
       return response;
     })
     .finally(() => {
@@ -376,16 +423,50 @@ async function getCachedDiscoveryEvents(): Promise<DiscoveryEventsResponse> {
 
 export async function GET() {
   try {
-    // POC15: ES 優先。到達不能・空なら connpass 直叩き（キャッシュ）へ fallback。
-    let result = await getDiscoveryEventsFromEs();
-    let fetchedAt = cachedAt || Date.now();
+    const demoMode = isDemoModeEnabled();
 
-    if (!result) {
-      result = await getCachedDiscoveryEvents();
-    } else {
-      // ES 経由時は snapshot の最新時刻を fetchedAt に出す（鮮度表示の正確化）
+    // POC15: ES 優先。通常時のみ connpass fallback を許可する。
+    let result = await getDiscoveryEventsFromEs();
+    let fetchedAt = cachedConnpassAt || Date.now();
+
+    if (result) {
       const latest = await readLatestSnapshotAt();
       if (latest.snapshotAt) fetchedAt = latest.snapshotAt;
+      cachedEsResponse = {
+        response: result,
+        fetchedAt,
+      };
+    } else if (demoMode && cachedEsResponse) {
+      result = {
+        ...cachedEsResponse.response,
+        warning:
+          "Elasticsearch の応答が不安定なため、直前の demo snapshot を継続表示しています。",
+      };
+      fetchedAt = cachedEsResponse.fetchedAt;
+    } else if (demoMode) {
+      const bundled = await readBundledDemoSnapshot();
+      if (bundled) {
+        result = {
+          events: bundled.events,
+          source: "es",
+          warning:
+            "Elasticsearch の応答が不安定なため、image に固定した demo snapshot を表示しています。",
+        };
+        fetchedAt = bundled.fetchedAt;
+      } else {
+        result = {
+          events: discoveryEvents,
+          source: "mock",
+          warning:
+            "Elasticsearch の応答が不安定で、固定 demo snapshot も読めないためモックを表示しています。",
+        };
+      }
+    } else if (!demoMode) {
+      result = await getCachedDiscoveryEvents();
+    }
+
+    if (!result) {
+      throw new Error("discovery events result was empty");
     }
 
     return NextResponse.json(

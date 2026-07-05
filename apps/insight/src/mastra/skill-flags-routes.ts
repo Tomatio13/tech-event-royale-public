@@ -1,5 +1,17 @@
 import type { ApiRoute } from '@mastra/core/server'
-import { skillFlags, getEnabledSkillNames, setSkillFlag, resetSkillFlags } from './skill-flags'
+import {
+  skillFlags,
+  getEnabledSkillNames,
+  getEnabledMcpServerNames,
+  getEnabledSkillsByMcpServer,
+  getResolvedActiveSkillsRoot,
+  getKnownSkillNames,
+  getResolvedSkillsRoot,
+  setSkillFlag,
+  resetSkillFlags,
+  syncRuntimeSkillFiles,
+} from './skill-flags'
+import { refreshWorkspaceSkills } from './workspace'
 
 const REQUIRE_INTERNAL_API_AUTH =
   process.env.NODE_ENV === 'production' ||
@@ -21,11 +33,19 @@ export const skillFlagsRoutes: ApiRoute[] = [
     path: '/skill-flags',
     method: 'GET',
     requiresAuth: REQUIRE_INTERNAL_API_AUTH,
-    handler: async (c) =>
-      c.json({
+    handler: async (c) => {
+      syncRuntimeSkillFiles()
+      await refreshWorkspaceSkills()
+      return c.json({
         flags: skillFlags,
         enabled: getEnabledSkillNames(),
-      }),
+        enabledMcpServers: getEnabledMcpServerNames(),
+        enabledSkillsByMcpServer: getEnabledSkillsByMcpServer(),
+        knownSkills: getKnownSkillNames(),
+        resolvedSkillsRoot: getResolvedSkillsRoot(),
+        resolvedActiveSkillsRoot: getResolvedActiveSkillsRoot(),
+      })
+    },
   },
   // 全 Skill を ON にリセット
   {
@@ -34,9 +54,15 @@ export const skillFlagsRoutes: ApiRoute[] = [
     requiresAuth: REQUIRE_INTERNAL_API_AUTH,
     handler: async (c) => {
       resetSkillFlags()
+      await refreshWorkspaceSkills()
       return c.json({
         flags: skillFlags,
         message: '全 Skill を ON にリセットしました',
+        enabledMcpServers: getEnabledMcpServerNames(),
+        enabledSkillsByMcpServer: getEnabledSkillsByMcpServer(),
+        knownSkills: getKnownSkillNames(),
+        resolvedSkillsRoot: getResolvedSkillsRoot(),
+        resolvedActiveSkillsRoot: getResolvedActiveSkillsRoot(),
       })
     },
   },
@@ -53,11 +79,24 @@ export const skillFlagsRoutes: ApiRoute[] = [
       }
       const ok = setSkillFlag(skillName, enabled)
       if (!ok) {
-        return c.json({ error: `不明な Skill 名: ${skillName}` }, 404)
+        return c.json({
+          error: `不明な Skill 名: ${skillName}`,
+          enabledMcpServers: getEnabledMcpServerNames(),
+          enabledSkillsByMcpServer: getEnabledSkillsByMcpServer(),
+          knownSkills: getKnownSkillNames(),
+          resolvedSkillsRoot: getResolvedSkillsRoot(),
+          resolvedActiveSkillsRoot: getResolvedActiveSkillsRoot(),
+        }, 404)
       }
+      await refreshWorkspaceSkills()
       return c.json({
         flags: skillFlags,
         message: `${skillName} を ${enabled ? 'ON' : 'OFF'} にしました`,
+        enabledMcpServers: getEnabledMcpServerNames(),
+        enabledSkillsByMcpServer: getEnabledSkillsByMcpServer(),
+        knownSkills: getKnownSkillNames(),
+        resolvedSkillsRoot: getResolvedSkillsRoot(),
+        resolvedActiveSkillsRoot: getResolvedActiveSkillsRoot(),
       })
     },
   },

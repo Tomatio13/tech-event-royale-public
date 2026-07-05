@@ -1,8 +1,8 @@
 import { Workspace, LocalFilesystem, LocalSandbox } from '@mastra/core/workspace'
 import { WORKSPACE_TOOLS } from '@mastra/core/workspace'
-import { resolve } from 'path'
 import { isAllowedWorkspaceCommand } from './commandPolicy'
 import { resolveDynamicSkillPaths } from './skill-flags'
+import { resolveActiveSkillsRoot } from './skills-root'
 
 /**
  * ES Agent 用 Workspace（Skills 実行環境・蓄積分析系）
@@ -26,8 +26,7 @@ import { resolveDynamicSkillPaths } from './skill-flags'
 // mastra dev は .mastra/output 配下でビルド実行するため、process.cwd() も
 // import.meta.url も基準がずれて相対解決が安定しない。絶対パスなら確実。
 // .env 例: SKILLS_ROOT=/absolute/path/to/skills-repo
-const SKILLS_ROOT = process.env.SKILLS_ROOT
-  ?? resolve(process.cwd(), '../poc-planner/skills-repo')  // フォールバック
+const ACTIVE_SKILLS_ROOT = resolveActiveSkillsRoot()
 
 const ALLOW_UNSAFE_WORKSPACE_COMMANDS =
   process.env.ALLOW_UNSAFE_WORKSPACE_COMMANDS === 'true'
@@ -38,8 +37,8 @@ export const esWorkspace = new Workspace({
   // basePath と workingDirectory を同一にする（demo 検証済みパターン）
   // これにより cwd が workspace ルートに固定され、execute_command が
   // workspace ルート基準の相対パスで動く
-  filesystem: new LocalFilesystem({ basePath: SKILLS_ROOT }),
-  sandbox: new LocalSandbox({ workingDirectory: SKILLS_ROOT }),
+  filesystem: new LocalFilesystem({ basePath: ACTIVE_SKILLS_ROOT }),
+  sandbox: new LocalSandbox({ workingDirectory: ACTIVE_SKILLS_ROOT }),
   // 動的スキルパス（POC7 Step6・O7）: skillFlags で ON の Skill のみ公開。
   // POC9 訂正: predict-attendance / detect-conflict は ES 蓄積データ依存のため
   // 本プロセスに配置。ダッシュボードで OFF にした Skill は skill Tool で
@@ -59,3 +58,7 @@ export const esWorkspace = new Workspace({
 })
 // ※ init() は呼ばない（demo 準拠）。Mastra 起動時に自動 init される。
 //    手動 init() すると Skill 登録が空になる現象があった。
+
+export async function refreshWorkspaceSkills(): Promise<void> {
+  await esWorkspace.skills?.refresh()
+}
