@@ -21,6 +21,7 @@ export const discoveryAskAgent = new Agent({
 
 委譲ルール:
 - 過去推移、履歴比較、主催者の過去実績、予測、重なり検出は remoteEsAgent に委譲
+- 表示中イベントに対する経路検索、行けるか判定、終電概算、移動しやすさ比較も remoteEsAgent に委譲
 - 最新の実イベント追加取得、表示中一覧にない近日イベント確認、リアルタイム検索は remoteConnectAgent に委譲
 - それ以外で表示中イベントだけで十分なら、自分で回答する
 - 必要なら委譲は 1 回だけ行う

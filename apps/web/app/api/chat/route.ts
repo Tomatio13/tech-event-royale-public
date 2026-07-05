@@ -1,8 +1,6 @@
 import { NextRequest } from "next/server";
-import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { promisify } from "node:util";
 import type { DiscoveryEvent } from "@/lib/discovery/types";
 import {
   buildCurrentDatePromptContext,
@@ -18,6 +16,10 @@ import {
   appendSkillTraceOpenUi,
   sanitizeSkillNames,
 } from "@/lib/openuiSkillTrace";
+import {
+  recoverOptionalSkillAnswer,
+  type ActiveOptionalSkillDefinition,
+} from "@/lib/chatSkillRecovery";
 import { buildServiceAuthHeaders } from "@/lib/gcp/idToken";
 import { extractMastraAgentText } from "@/lib/mastra/extractAgentText";
 import {
@@ -31,25 +33,23 @@ import {
   enforceChatRateLimit,
   parseAndValidateChatBody,
 } from "@/lib/chatSafety";
-import { withDetectConflictSlot } from "@/lib/detectConflictLimiter";
-import { withEventDayPlanSlot } from "@/lib/eventDayPlanLimiter";
 
 const PLANNER_URL = resolveServiceBaseUrl(
   process.env.PLANNER_URL,
   "http://localhost:4111",
 );
+const ES_AGENT_URL = resolveServiceBaseUrl(
+  process.env.ES_AGENT_URL ?? process.env.INSIGHT_URL,
+  "http://localhost:4222",
+);
 const PLANNER_AGENT_GENERATE_PATHS = [
   "/api/agents/task-planner/generate",
   "/agents/task-planner/generate",
 ] as const;
-
-const SKILLS_ROOT =
-  process.env.SKILLS_ROOT ??
-  process.env.SKILLS_REPO ??
-  (fs.existsSync("/app/skills-repo")
-    ? "/app/skills-repo"
-    : path.resolve(process.cwd(), "apps/planner/skills-repo"));
-const execFileAsync = promisify(execFile);
+const ES_AGENT_GENERATE_PATHS = [
+  "/api/agents/es-agent/generate",
+  "/agents/es-agent/generate",
+] as const;
 
 type PlannerStructuredResponse = {
   status?: "ok" | "needs_reroute" | "no_data" | "error";
@@ -60,6 +60,20 @@ type PlannerStructuredResponse = {
   /** 応答生成に使用した Skill 名（planner 自己申告・表示前に sanitize する） */
   skills?: string[];
   ui?: string;
+};
+
+type AgentCallResult = {
+  rawText: string | null;
+  text: string | null;
+  executedSkills: string[];
+  usage: AgentUsage | null;
+  model: string | null;
+  httpStatus: number | null;
+  httpStatusText: string | null;
+  responseKeys: string[];
+  outputItemCount: number | null;
+  errorBodyPreview: string | null;
+  hasAuthorization: boolean;
 };
 
 const NON_TERMINAL_UI_PATTERNS = [
@@ -110,6 +124,16 @@ const ES_CONTEXT_KEYWORDS = [
   "北海道",
   "オンライン",
   "日本支社",
+] as const;
+
+const OPTIONAL_SKILL_FAILURE_PATTERNS = [
+  /利用できません/,
+  /有効化されていません/,
+  /未連携/,
+  /現在使えません/,
+  /現在利用できません/,
+  /機能が現在利用できません/,
+  /回答を生成できませんでした/,
 ] as const;
 
 /**
@@ -260,6 +284,115 @@ function extractPromptKeywords(prompt: string): string[] {
     keywords.add(match[0]);
   }
   return [...keywords];
+}
+
+type MastraToolPart = {
+  type?: unknown;
+  toolName?: unknown;
+  args?: unknown;
+};
+
+type MastraOutputItem = {
+  type?: unknown;
+  content?: unknown;
+};
+
+function getKnownSkillNamesForTrace(): string[] {
+  try {
+    const skillsDir = path.resolve(process.cwd(), "..", "planner", "skills-repo", "skills");
+    if (!fs.existsSync(skillsDir)) return [];
+    return fs
+      .readdirSync(skillsDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name.toLowerCase())
+      .sort((a, b) => a.localeCompare(b));
+  } catch {
+    return [];
+  }
+}
+
+function extractExecutedSkillNames(data: unknown): string[] {
+  if (!data || typeof data !== "object") return [];
+
+  const output = (data as { output?: unknown }).output;
+  if (!Array.isArray(output)) return [];
+
+  const knownSkillNames = getKnownSkillNamesForTrace();
+  const skills = new Set<string>();
+  for (const item of output as MastraOutputItem[]) {
+    if (item?.type !== "message" || !Array.isArray(item.content)) continue;
+    for (const part of item.content as MastraToolPart[]) {
+      if (part?.type !== "tool-call") continue;
+      const serializedArgs =
+        part.args && typeof part.args === "object"
+          ? JSON.stringify(part.args)
+          : typeof part.args === "string"
+            ? part.args
+            : "";
+
+      for (const match of serializedArgs.matchAll(/skills\/([a-z0-9-]+)\//gi)) {
+        if (match[1]) skills.add(match[1].toLowerCase());
+      }
+
+      for (const skillName of knownSkillNames) {
+        const exactNamePattern = new RegExp(`(^|[^a-z0-9-])${skillName}([^a-z0-9-]|$)`, "i");
+        if (exactNamePattern.test(serializedArgs)) {
+          skills.add(skillName);
+        }
+      }
+    }
+  }
+
+  return [...skills];
+}
+
+function extractFrontmatterMetadataValue(frontmatter: string, key: string): string {
+  const metadataBlock = frontmatter.match(/^metadata:\n((?:  .*\n?)*)/m)?.[1] ?? "";
+  const match = metadataBlock.match(new RegExp(`^  ${key}:\\s*(.+)$`, "m"));
+  return match?.[1]?.trim() ?? "";
+}
+
+function extractFrontmatterMetadataList(frontmatter: string, key: string): string[] {
+  return extractFrontmatterMetadataValue(frontmatter, key)
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+}
+
+function resolveInsightActiveSkillsDir(): string {
+  const explicit = process.env.ACTIVE_SKILLS_ROOT?.trim();
+  if (explicit) return path.join(explicit, "skills");
+
+  const skillsRoot =
+    process.env.SKILLS_ROOT?.trim() ||
+    process.env.SKILLS_REPO?.trim() ||
+    (fs.existsSync("/app/skills-repo")
+      ? "/app/skills-repo"
+      : path.resolve(process.cwd(), "..", "planner", "skills-repo"));
+  return path.join(skillsRoot, ".active-skills", "poc-app", "skills");
+}
+
+function loadActiveOptionalSkills(): ActiveOptionalSkillDefinition[] {
+  try {
+    const skillsDir = resolveInsightActiveSkillsDir();
+    if (!fs.existsSync(skillsDir)) return [];
+
+    return fs
+      .readdirSync(skillsDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => {
+        const skillFile = path.join(skillsDir, entry.name, "SKILL.md");
+        if (!fs.existsSync(skillFile)) return [];
+        const content = fs.readFileSync(skillFile, "utf-8");
+        const frontmatter = content.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+        const mcpServers = extractFrontmatterMetadataList(frontmatter, "mcp_servers");
+        if (mcpServers.length === 0) return [];
+        return [{ name: entry.name, mcpServers }];
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+  } catch {
+    return [];
+  }
 }
 
 function matchesEventKeyword(event: DiscoveryEvent, keyword: string) {
@@ -494,19 +627,22 @@ async function buildPlannerMessagesWithEsContext(
 function plannerSystemPrompt(opts: {
   structured: boolean;
   requireCompletedFetch?: boolean;
+  additionalInstructions?: string;
 }): string {
   const dateContext = buildCurrentDatePromptContext();
   if (!opts.structured) {
     return `${ROLE_PROMPT}
 
 ## 現在日時の基準
-${dateContext}`;
+${dateContext}
+${opts.additionalInstructions ? `\n\n${opts.additionalInstructions}` : ""}`;
   }
 
   return `${ROLE_PROMPT}
 
 ## 現在日時の基準
 ${dateContext}
+${opts.additionalInstructions ? `\n\n${opts.additionalInstructions}` : ""}
 
 ## バックエンド返却契約
 - 今回の応答は openui-lang 生文字列ではなく、**JSON object のみ** を返すこと
@@ -514,7 +650,7 @@ ${dateContext}
   {"status":"ok|needs_reroute|no_data|error","delegatedTo":"connect|es|router|unknown","dataFetchAttempted":true,"toolCallsCount":1,"failureReason":"","skills":[],"ui":"root = Stack([...])"}
 - \`ui\` フィールドには openui-lang 本文のみを入れること。JSON の外に説明文を書かないこと
 - \`skills\` には、この応答の生成に実際に使用した Skill の名前だけを列挙すること
-  （例: ["predict-attendance"]、["detect-conflict"]）。自身または子エージェントが
+  （例: ["some-skill"]）。自身または子エージェントが
   SKILL.md の手順・スクリプトを実行した場合のみ含め、使用していなければ空配列 [] にすること。
   推測・宣伝目的で未使用の Skill 名を入れてはならない
 - 子エージェントが未取得の途中失敗（担当外・検索不可・未来なので不可）を返した場合、
@@ -528,10 +664,25 @@ ${
 }`;
 }
 
+function directEsSystemPrompt(additionalInstructions?: string): string {
+  const dateContext = buildCurrentDatePromptContext();
+  return [
+    "## 現在日時の基準",
+    dateContext,
+    "## 実行制約",
+    "- 該当 Skill が有効なら、推測ではなく skill_search / skill_read と Tool または script 実行を優先すること",
+    "- Tool または script 実行前に『利用できない』『無効』と断定しないこと",
+    additionalInstructions?.trim() ?? "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 type PlannerCallResult = {
   rawText: string | null;
   text: string | null;
   envelope: PlannerStructuredResponse | null;
+  executedSkills: string[];
   usage: AgentUsage | null;
   model: string | null;
   httpStatus: number | null;
@@ -542,13 +693,13 @@ type PlannerCallResult = {
   hasAuthorization: boolean;
 };
 
-function emptyPlannerCallResult(
-  overrides: Partial<PlannerCallResult> = {},
-): PlannerCallResult {
+function emptyAgentCallResult(
+  overrides: Partial<AgentCallResult> = {},
+): AgentCallResult {
   return {
     rawText: null,
+    executedSkills: [],
     text: null,
-    envelope: null,
     usage: null,
     model: null,
     httpStatus: null,
@@ -558,6 +709,15 @@ function emptyPlannerCallResult(
     errorBodyPreview: null,
     hasAuthorization: false,
     ...overrides,
+  };
+}
+
+function emptyPlannerCallResult(
+  overrides: Partial<PlannerCallResult> = {},
+): PlannerCallResult {
+  return {
+    ...emptyAgentCallResult(overrides),
+    envelope: null,
   };
 }
 
@@ -572,7 +732,11 @@ function emptyPlannerCallResult(
 async function callPlanner(
   promptOrMessages:
     string | Array<{ role: "user" | "assistant" | "system"; content: string }>,
-  opts: { structured?: boolean; requireCompletedFetch?: boolean } = {},
+  opts: {
+    structured?: boolean;
+    requireCompletedFetch?: boolean;
+    additionalInstructions?: string;
+  } = {},
 ): Promise<PlannerCallResult> {
   try {
     const messages =
@@ -593,6 +757,7 @@ async function callPlanner(
           system: plannerSystemPrompt({
             structured: opts.structured ?? false,
             requireCompletedFetch: opts.requireCompletedFetch ?? false,
+            additionalInstructions: opts.additionalInstructions,
           }),
           messages,
         }),
@@ -620,6 +785,7 @@ async function callPlanner(
         rawText: rawText || null,
         text: text || null,
         envelope,
+        executedSkills: extractExecutedSkillNames(data),
         usage: extractMastraAgentUsage(data),
         model: extractMastraAgentModel(data),
         httpStatus: res.status,
@@ -646,6 +812,76 @@ async function callPlanner(
     return emptyPlannerCallResult({ hasAuthorization });
   } catch {
     return emptyPlannerCallResult();
+  }
+}
+
+async function callEsAgent(
+  messages: Array<{ role: "user" | "assistant" | "system"; content: string }>,
+  opts: {
+    additionalInstructions?: string;
+  } = {},
+): Promise<AgentCallResult> {
+  try {
+    const headers = await buildServiceAuthHeaders(ES_AGENT_URL, {
+      "Content-Type": "application/json",
+    });
+    const hasAuthorization = headers.has("Authorization");
+
+    let lastFailure: AgentCallResult | null = null;
+    for (const agentPath of ES_AGENT_GENERATE_PATHS) {
+      const res = await fetch(`${ES_AGENT_URL}${agentPath}`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          system: directEsSystemPrompt(opts.additionalInstructions),
+          messages,
+        }),
+      });
+
+      if (!res.ok) {
+        const errorBody = await res.text().catch(() => "");
+        lastFailure = emptyAgentCallResult({
+          httpStatus: res.status,
+          httpStatusText: res.statusText,
+          errorBodyPreview: `${agentPath}: ${errorBody.slice(0, 500)}` || null,
+          hasAuthorization,
+        });
+        if (res.status === 404) continue;
+        return lastFailure;
+      }
+
+      const data = await res.json();
+      const rawText = extractMastraAgentText(data) ?? "";
+      return {
+        rawText: rawText || null,
+        text: rawText || null,
+        executedSkills: extractExecutedSkillNames(data),
+        usage: extractMastraAgentUsage(data),
+        model: extractMastraAgentModel(data),
+        httpStatus: res.status,
+        httpStatusText: res.statusText,
+        responseKeys:
+          data && typeof data === "object"
+            ? Object.keys(data as Record<string, unknown>).slice(0, 20)
+            : [],
+        outputItemCount:
+          data &&
+          typeof data === "object" &&
+          Array.isArray((data as { output?: unknown[] }).output)
+            ? (data as { output: unknown[] }).output.length
+            : null,
+        errorBodyPreview: null,
+        hasAuthorization,
+      };
+    }
+
+    if (lastFailure) {
+      return lastFailure;
+    }
+
+    return emptyAgentCallResult({ hasAuthorization });
+  } catch {
+    return emptyAgentCallResult();
   }
 }
 
@@ -771,209 +1007,6 @@ function inferPrefectureFromPrompt(prompt: string): string | null {
   return null;
 }
 
-function looksLikeDetectConflictPrompt(prompt: string): boolean {
-  const hasSkillName = /detect-conflict/i.test(prompt);
-  const hasConflictIntent = /重なり|衝突|バッティング|競合/.test(prompt);
-  const hasEventContext = /イベント|connpass|カレンダー/.test(prompt);
-  return hasSkillName || (hasConflictIntent && hasEventContext);
-}
-
-function extractDetectConflictArgs(prompt: string): string[] | null {
-  if (
-    !looksLikeDetectConflictPrompt(prompt) &&
-    !prompt.includes("skills/detect-conflict/scripts/detect.py")
-  ) {
-    return null;
-  }
-
-  const args: string[] = ["skills/detect-conflict/scripts/detect.py"];
-  for (const value of inferYmFromPrompt(prompt)) {
-    args.push("--ym", value);
-  }
-  const prefecture = inferPrefectureFromPrompt(prompt);
-  if (prefecture) args.push("--prefecture", prefecture);
-  const maxPairs = prompt.match(/--max-pairs\s+(\d+)/)?.[1];
-  args.push("--max-pairs", maxPairs ?? "20");
-  args.push("--json");
-  const hasFilter =
-    args.includes("--ym") ||
-    args.includes("--prefecture") ||
-    prompt.includes("--owner-group");
-  if (!hasFilter) return null;
-  return args;
-}
-
-async function tryDirectDetectConflict(prompt: string): Promise<string | null> {
-  const args = extractDetectConflictArgs(prompt);
-  if (!args) return null;
-
-  try {
-    const result = await withDetectConflictSlot(async () => {
-      const { stdout } = await execFileAsync("python3", args, {
-        cwd: SKILLS_ROOT,
-        timeout: 20_000,
-        maxBuffer: 1024 * 1024,
-      });
-      return stdout.trim();
-    });
-    if (result === null) {
-      console.warn("[api/chat] detect-conflict fallback skipped due to concurrency limit");
-      return null;
-    }
-    const text = result;
-    return text || null;
-  } catch (error) {
-    console.error("[api/chat] direct detect-conflict fallback failed", {
-      prompt: prompt.slice(0, 200),
-      error: error instanceof Error ? error.message : String(error),
-    });
-    return null;
-  }
-}
-
-/**
- * event-day-plan Skill の直接実行（detect-conflict 経路と対称）。
- * 「イベント×天気」「その日のイベントと地図」を求める質問で発火し、
- * OpenWeather + ES からイベントと天気を1枚の JSON で取得する。
- */
-
-// plan.py の AREA_TO_OPENWEATHER_Q のキーと一致する対応エリア
-const EVENT_DAY_PLAN_AREAS = [
-  "東京",
-  "大阪",
-  "京都",
-  "神奈川",
-  "千葉",
-  "埼玉",
-  "愛知",
-  "福岡",
-  "北海道",
-] as const;
-
-// 都道府県名 → area のマッピング（plan.py の normalize_area と一致）
-const PREFECTURE_TO_AREA: Array<[string, string]> = [
-  ["東京都", "東京"],
-  ["大阪府", "大阪"],
-  ["京都府", "京都"],
-  ["神奈川県", "神奈川"],
-  ["千葉県", "千葉"],
-  ["埼玉県", "埼玉"],
-  ["愛知県", "愛知"],
-  ["福岡県", "福岡"],
-  ["北海道", "北海道"],
-];
-
-function inferAreaFromPrompt(prompt: string): string | null {
-  // 明示フラグ --area <value>
-  const explicit = prompt.match(/--area\s+([^\s。]+)/)?.[1];
-  if (explicit && (EVENT_DAY_PLAN_AREAS as readonly string[]).includes(explicit)) {
-    return explicit;
-  }
-  // area 値そのまま（東京/大阪 等）
-  for (const area of EVENT_DAY_PLAN_AREAS) {
-    if (prompt.includes(area)) return area;
-  }
-  // 都道府県名 → area
-  for (const [prefecture, area] of PREFECTURE_TO_AREA) {
-    if (prompt.includes(prefecture)) return area;
-  }
-  return null;
-}
-
-function inferDayFromPrompt(prompt: string): string | null {
-  // --day YYYYMMDD
-  const explicit = prompt.match(/--day\s+(\d{8})/)?.[1];
-  if (explicit) return explicit;
-  // YYYYMMDD 形式（8桁）
-  const match = prompt.match(/\b(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/);
-  return match ? `${match[1]}${match[2]}${match[3]}` : null;
-}
-
-function looksLikeEventDayPlanPrompt(prompt: string): boolean {
-  const hasSkillName = /event[-_]?day[-_]?plan/i.test(prompt);
-  // 天気＋イベント/地図 の両文脈が必要（天気単独や地図単独では発火しない）
-  const hasWeather = /天気|weather|気温|雨|降水|予報|傘/.test(prompt);
-  const hasEventOrMap = /イベント|event|connpass|地図|マップ|map/.test(prompt);
-  return hasSkillName || (hasWeather && hasEventOrMap);
-}
-
-function extractEventDayPlanArgs(prompt: string): string[] | null {
-  if (
-    !looksLikeEventDayPlanPrompt(prompt) &&
-    !prompt.includes("skills/event-day-plan/scripts/plan.py")
-  ) {
-    return null;
-  }
-
-  const area = inferAreaFromPrompt(prompt);
-  if (!area) return null; // area が取れなければ実行しない
-
-  const args: string[] = ["skills/event-day-plan/scripts/plan.py", "--area", area];
-
-  const day = inferDayFromPrompt(prompt);
-  if (day) {
-    args.push("--day", day);
-  } else {
-    // --day がなければ --ym を使う（来月がデフォルト相当）
-    const ymList = inferYmFromPrompt(prompt);
-    if (ymList.length > 0) {
-      for (const ym of ymList) {
-        args.push("--ym", ym);
-      }
-    } else {
-      // ym/day 両方なければ来月をデフォルトに
-      args.push("--ym", getRelativeYearMonth(1));
-    }
-  }
-
-  args.push("--json");
-  return args;
-}
-
-async function tryDirectEventDayPlan(prompt: string): Promise<string | null> {
-  const args = extractEventDayPlanArgs(prompt);
-  if (!args) return null;
-
-  // OPENWEATHER_API_KEY 未設定ならスキップ（Planner 通常経路へ）
-  if (!process.env.OPENWEATHER_API_KEY) {
-    return null;
-  }
-
-  try {
-    const result = await withEventDayPlanSlot(async () => {
-      const { stdout } = await execFileAsync("python3", args, {
-        cwd: SKILLS_ROOT,
-        timeout: 25_000,
-        maxBuffer: 1024 * 1024,
-        env: {
-          ...process.env,
-          OPENWEATHER_API_KEY: process.env.OPENWEATHER_API_KEY,
-        },
-      });
-      return stdout.trim();
-    });
-    if (result === null) {
-      console.warn("[api/chat] event-day-plan fallback skipped due to concurrency limit");
-      return null;
-    }
-    // error JSON の場合はフォールバック（Planner 通常経路へ）
-    if (result.startsWith('{"error"')) {
-      console.warn("[api/chat] event-day-plan returned error, falling back", {
-        prompt: prompt.slice(0, 200),
-        result: result.slice(0, 200),
-      });
-      return null;
-    }
-    return result || null;
-  } catch (error) {
-    console.error("[api/chat] direct event-day-plan fallback failed", {
-      prompt: prompt.slice(0, 200),
-      error: error instanceof Error ? error.message : String(error),
-    });
-    return null;
-  }
-}
-
 /**
  * Insight/Planner Agent の system プロンプト。
  *
@@ -1041,86 +1074,6 @@ export async function POST(req: NextRequest) {
     async start(controller) {
       const startedAt = Date.now();
       try {
-        const directDetectConflict = await tryDirectDetectConflict(lastUser);
-        if (directDetectConflict) {
-          const usedSkills = ["detect-conflict"];
-          const normalized = appendSkillTraceOpenUi(
-            await resolveOpenUiResponse({
-              lastUser,
-              text: directDetectConflict,
-              generateOpenUiWithPlanner,
-            }),
-            usedSkills,
-          );
-
-          trackSkillUsage(usedSkills);
-          void recordAgentMetric({
-            source: "chat-direct-skill",
-            model: "none (python direct)",
-            input_tokens: 0,
-            output_tokens: 0,
-            total_tokens: 0,
-            duration_ms: Date.now() - startedAt,
-            skills: usedSkills,
-            status: "ok",
-          }).catch(() => {});
-
-          for (const part of splitForSse(normalized)) {
-            controller.enqueue(encoder.encode(chunk(part)));
-          }
-          controller.enqueue(encoder.encode(chunk("", { done: true })));
-          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-
-          if (threadId && normalized) {
-            threadStore.appendMessage(threadSession.sessionId, threadId, {
-              role: "assistant",
-              content: normalized,
-            });
-          }
-          return;
-        }
-
-        // event-day-plan 直接実行（detect-conflict 経路と対称）。
-        // 「イベント×天気」「その日のイベントと地図」で発火し、WeatherCard + EventMap を描画。
-        const directEventDayPlan = await tryDirectEventDayPlan(lastUser);
-        if (directEventDayPlan) {
-          const usedSkills = ["event-day-plan"];
-          const normalized = appendSkillTraceOpenUi(
-            await resolveOpenUiResponse({
-              lastUser,
-              text: directEventDayPlan,
-              generateOpenUiWithPlanner,
-            }),
-            usedSkills,
-          );
-
-          trackSkillUsage(usedSkills);
-          void recordAgentMetric({
-            source: "chat-direct-skill",
-            model: "none (python direct)",
-            input_tokens: 0,
-            output_tokens: 0,
-            total_tokens: 0,
-            duration_ms: Date.now() - startedAt,
-            skills: usedSkills,
-            status: "ok",
-          }).catch(() => {});
-
-          for (const part of splitForSse(normalized)) {
-            controller.enqueue(encoder.encode(chunk(part)));
-          }
-          controller.enqueue(encoder.encode(chunk("", { done: true })));
-          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-
-          if (threadId && normalized) {
-            threadStore.appendMessage(threadSession.sessionId, threadId, {
-              role: "assistant",
-              content: normalized,
-            });
-          }
-          return;
-        }
-
         // 1. Planner/Router(:4111) 1本呼び — POC9: Insight 直呼びを廃止。
         //    Planner が内部で ES Agent(:4222)/Connect Agent(:4333) に A2A 委任し、
         //    OpenUI Lang を生成して返す。
@@ -1148,6 +1101,62 @@ export async function POST(req: NextRequest) {
             });
           }
 
+          usedSkills = sanitizeSkillNames(
+            plannerResult.envelope?.skills?.length
+              ? plannerResult.envelope.skills
+              : plannerResult.executedSkills,
+          );
+
+          const activeOptionalSkills = loadActiveOptionalSkills();
+          ({
+            plannerResult,
+            usedSkills,
+          } = await recoverOptionalSkillAnswer({
+            plannerResult,
+            usedSkills,
+            activeOptionalSkills,
+            failurePatterns: OPTIONAL_SKILL_FAILURE_PATTERNS,
+            userPrompt: lastUser,
+            sanitizeSkillNames,
+            retryPlannerWithInstructions: async (instructions) =>
+              callPlanner(plannerMessages, {
+                structured: true,
+                requireCompletedFetch: true,
+                additionalInstructions: instructions,
+              }),
+            callEsAgentWithInstructions: async (instructions) =>
+              callEsAgent(plannerMessages, {
+                additionalInstructions: instructions,
+              }),
+            mergeEsAgentResult: ({
+              previousPlannerResult,
+              esResult,
+              directSkills,
+            }) => ({
+              ...previousPlannerResult,
+              rawText: esResult.rawText,
+              text: esResult.text,
+              envelope: {
+                status: "ok",
+                delegatedTo: "es",
+                dataFetchAttempted: true,
+                toolCallsCount: esResult.outputItemCount ?? 0,
+                failureReason: "",
+                skills: directSkills,
+                ui: esResult.text ?? "",
+              },
+              executedSkills: esResult.executedSkills,
+              usage: esResult.usage,
+              model: esResult.model,
+              httpStatus: esResult.httpStatus,
+              httpStatusText: esResult.httpStatusText,
+              responseKeys: esResult.responseKeys,
+              outputItemCount: esResult.outputItemCount,
+              errorBodyPreview: esResult.errorBodyPreview,
+              hasAuthorization: esResult.hasAuthorization,
+            }),
+          }));
+
           if (!explanatoryQuery && isNonTerminalPlannerResult(plannerResult)) {
             plannerResult = {
               rawText: plannerResult.rawText,
@@ -1167,6 +1176,7 @@ export async function POST(req: NextRequest) {
               text: buildPlannerFailureOpenUi(
                 "検索結果を正しく取得できませんでした。もう一度検索してください。",
               ),
+              executedSkills: plannerResult.executedSkills,
               usage: plannerResult.usage,
               model: plannerResult.model,
               httpStatus: plannerResult.httpStatus,
@@ -1184,7 +1194,6 @@ export async function POST(req: NextRequest) {
           const plannerText = plannerResult.text;
           if (plannerText && plannerText.trim()) {
             text = plannerText;
-            usedSkills = sanitizeSkillNames(plannerResult.envelope?.skills);
             metricStatus =
               plannerResult.envelope?.status === "error" ? "error" : "ok";
           } else {
@@ -1196,21 +1205,22 @@ export async function POST(req: NextRequest) {
               hasAuthorization: plannerResult.hasAuthorization,
               errorBodyPreview: plannerResult.errorBodyPreview,
             });
-            const fallbackText = await tryDirectDetectConflict(lastUser);
-            if (fallbackText) {
-              text = fallbackText;
-              usedSkills = ["detect-conflict"];
+            const esFallback = await tryDirectEsEventOpenUi(lastUser);
+            if (esFallback) {
+              text = esFallback;
               metricStatus = "fallback";
             } else {
-              const esFallback = await tryDirectEsEventOpenUi(lastUser);
-              if (esFallback) {
-                text = esFallback;
-                metricStatus = "fallback";
-              }
+              text = buildPlannerFailureOpenUi(
+                "Planner Agent が空応答を返しました。時間をおいて再実行してください。",
+              );
+              metricStatus = "error";
             }
           }
         } catch {
-          /* フォールバック（detect-conflict 決定論パス）へ */
+          text = buildPlannerFailureOpenUi(
+            "Planner Agent の呼び出しに失敗しました。時間をおいて再実行してください。",
+          );
+          metricStatus = "error";
         }
 
         const normalized = appendSkillTraceOpenUi(

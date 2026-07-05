@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { resolveSkillOwner, type SkillOwner } from "@/lib/skillOwners";
 
 const SKILLS_REPO =
   process.env.SKILLS_ROOT ??
@@ -19,6 +20,7 @@ interface AcquiredSkill {
   description: string;
   usageCount: number;
   lastUsed: string;
+  owner: SkillOwner;
 }
 
 function extractFrontmatterValue(frontmatter: string, key: string): string {
@@ -49,6 +51,12 @@ function extractFrontmatterValue(frontmatter: string, key: string): string {
   return blockLines.join(" ").replace(/\s+/g, " ").trim();
 }
 
+function extractMetadataValue(frontmatter: string, key: string): string {
+  const metadataBlock = frontmatter.match(/^metadata:\n((?:  .*\n?)*)/m)?.[1] ?? "";
+  const match = metadataBlock.match(new RegExp(`^  ${key}:\\s*(.+)$`, "m"));
+  return match?.[1]?.trim() ?? "";
+}
+
 function loadUsageLog(): Record<string, { count: number; lastUsed: string }> {
   let usageLog: Record<string, { count: number; lastUsed: string }> = {};
   try {
@@ -70,6 +78,7 @@ function skillFromMarkdown(
   const frontmatter = content.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
   const name = extractFrontmatterValue(frontmatter, "name") || dirName;
   const description = extractFrontmatterValue(frontmatter, "description");
+  const targetAgent = extractMetadataValue(frontmatter, "target_agent");
   const usage = usageLog[name] ?? { count: 0, lastUsed: "" };
 
   return {
@@ -77,6 +86,7 @@ function skillFromMarkdown(
     description,
     usageCount: usage.count,
     lastUsed: usage.lastUsed,
+    owner: resolveSkillOwner(targetAgent),
   };
 }
 
@@ -175,14 +185,15 @@ async function loadGitHubSkills(
 
 export async function GET() {
   const usageLog = loadUsageLog();
+  const localSkills = loadLocalSkills(usageLog);
   const githubSkills = await loadGitHubSkills(usageLog);
-  const skills = githubSkills ?? loadLocalSkills(usageLog);
+  const skills = localSkills.length > 0 ? localSkills : (githubSkills ?? []);
 
   return NextResponse.json({
     skills,
     count: skills.length,
-    source: githubSkills ? "github" : "local",
-    githubRepo: githubSkills ? GITHUB_SKILLS_REPO : null,
-    githubRef: githubSkills ? GITHUB_SKILLS_REF : null,
+    source: localSkills.length > 0 ? "local" : githubSkills ? "github" : "local",
+    githubRepo: localSkills.length > 0 ? null : githubSkills ? GITHUB_SKILLS_REPO : null,
+    githubRef: localSkills.length > 0 ? null : githubSkills ? GITHUB_SKILLS_REF : null,
   });
 }

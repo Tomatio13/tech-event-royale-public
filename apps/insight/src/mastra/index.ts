@@ -5,7 +5,9 @@ import { LangfuseExporter } from '@mastra/langfuse'
 import { Observability } from '@mastra/observability'
 import { esAgentFactory } from './agents/es-agent'
 import { readCompactEnv } from './env'
+import { getEnabledMcpServerNames } from './skill-flags'
 import { skillFlagsRoutes } from './skill-flags-routes'
+import { filterToolsByMcpServer } from './tool-gating'
 
 /**
  * Mastra インスタンス（PoC 第9段・ES MCP のみ + 蓄積分析系 Skills 実行環境）
@@ -24,11 +26,19 @@ import { skillFlagsRoutes } from './skill-flags-routes'
  */
 
 const ES_MCP_URL = readCompactEnv('ES_MCP_URL', 'http://localhost:8080/mcp')
+const TRANSIT_MCP_URL = readCompactEnv(
+  'TRANSIT_MCP_URL',
+  'https://api.transit.ls8h.com/mcp',
+)
 
 const mcp = new MCPClient({
   servers: {
     elasticsearch: {
       url: new URL(ES_MCP_URL),
+      timeout: 30000,
+    },
+    transit: {
+      url: new URL(TRANSIT_MCP_URL),
       timeout: 30000,
     },
   },
@@ -37,7 +47,12 @@ const mcp = new MCPClient({
 // MCP サーバからツール一覧を取得（起動時に1回）
 const toolsets = await mcp.listTools()
 
-const esAgent = esAgentFactory(toolsets)
+const esAgent = esAgentFactory(() =>
+  filterToolsByMcpServer(toolsets, {
+    alwaysEnabledServers: ['elasticsearch'],
+    enabledOptionalServers: getEnabledMcpServerNames(),
+  }),
+)
 
 const storage =
   process.env.MASTRA_DISABLE_STORAGE === 'true'
