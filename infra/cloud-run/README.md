@@ -119,7 +119,7 @@ Cloud Run service/job の定義とデプロイ順をここで固定する。
 - [x] `PLANNER_URL` を `ter-planner` に向けた
 - [x] `INSIGHT_URL` を `ter-insight` に向けた
 - [x] `CONNECT_URL` を `ter-connect` に向けた
-- [x] `ES_NODE` を secret から注入した
+- [x] `ES_NODE` を公開 ES endpoint に向けた
 - [ ] `/discovery` が表示される
 - [ ] `/ops` が表示される
 - [ ] `/evolution` が表示される
@@ -128,7 +128,7 @@ Cloud Run service/job の定義とデプロイ順をここで固定する。
 
 - [x] job 用 image build 方法を確定した
 - [x] `CONNPASS_API_KEY` を secret から注入した
-- [x] `ES_URL` を secret から注入した
+- [x] `ES_URL` を公開 ES endpoint に向けた
 - [ ] 手動実行で成功した
 - [ ] ES に `discovery_events_snapshot` が入った
 - [ ] ES に `discovery_sync_log` が入った

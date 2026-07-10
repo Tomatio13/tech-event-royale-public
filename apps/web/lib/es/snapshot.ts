@@ -49,7 +49,9 @@ export type SyncLogDoc = {
  * ES が空（0件）の場合は空配列を返す（例外は投げない）。
  * 呼び出し側は空配列を connpass fallback のトリガにする。
  */
-export async function readSnapshotEvents(): Promise<DiscoveryEvent[]> {
+export async function readSnapshotEvents(
+  indexName = INDEX.eventsSnapshot,
+): Promise<DiscoveryEvent[]> {
   const client = getEsClient();
   const pageSize = 1000;
   const docs: SnapshotDoc[] = [];
@@ -57,7 +59,7 @@ export async function readSnapshotEvents(): Promise<DiscoveryEvent[]> {
 
   while (true) {
     const result = await client.search<SnapshotDoc>({
-      index: INDEX.eventsSnapshot,
+      index: indexName,
       size: pageSize,
       sort: [
         { started_at: { order: "asc" } },
@@ -96,13 +98,20 @@ export async function readLatestSnapshotAt(): Promise<{
   snapshotAt: number | null;
   count: number;
 }> {
+  return readLatestSnapshotAtForIndex(INDEX.eventsSnapshot);
+}
+
+export async function readLatestSnapshotAtForIndex(indexName: string): Promise<{
+  snapshotAt: number | null;
+  count: number;
+}> {
   const client = getEsClient();
-  const countResp = await client.count({ index: INDEX.eventsSnapshot });
+  const countResp = await client.count({ index: indexName });
   const count = typeof countResp.count === "number" ? countResp.count : 0;
   if (count === 0) return { snapshotAt: null, count: 0 };
 
   const result = await client.search<SnapshotDoc>({
-    index: INDEX.eventsSnapshot,
+    index: indexName,
     size: 1,
     sort: [{ snapshot_at: { order: "desc" } }],
     _source: ["snapshot_at"],
@@ -118,10 +127,12 @@ export async function readLatestSnapshotAt(): Promise<{
 /**
  * sync_log の最新1件を取得する。/ops の「データ鮮度カード」用。
  */
-export async function readLatestSyncLog(): Promise<SyncLogDoc | null> {
+export async function readLatestSyncLog(
+  indexName = INDEX.syncLog,
+): Promise<SyncLogDoc | null> {
   const client = getEsClient();
   const result = await client.search<SyncLogDoc>({
-    index: INDEX.syncLog,
+    index: indexName,
     size: 1,
     sort: [{ synced_at: { order: "desc" } }],
     query: { match_all: {} },

@@ -53,8 +53,10 @@ start_service() {
   fi
 
   if is_port_in_use "$port"; then
-    echo "[$name] ポート $port 使用中のためスキップ"
-    return 0
+    echo "[$name] ポート $port 使用中のため起動中止" >&2
+    echo "  | 別リポジトリや古いプロセスが同じポートを使っている可能性があります" >&2
+    echo "  | 必要なら bash scripts/dev/stop.sh 実行後、競合プロセスを停止してから再実行してください" >&2
+    return 1
   fi
 
   if nextjs_is_locked "$dir"; then
@@ -66,7 +68,19 @@ start_service() {
   : >"$log_file"
   (
     cd "$dir"
-    PORT="$port" setsid "$@" >>"$log_file" 2>&1 &
+    case "$name" in
+      insight|connect|planner|web)
+        CHOKIDAR_USEPOLLING=1 \
+        CHOKIDAR_INTERVAL="${CHOKIDAR_INTERVAL:-1000}" \
+        WATCHPACK_POLLING=true \
+        WATCHPACK_POLLING_INTERVAL="${WATCHPACK_POLLING_INTERVAL:-1000}" \
+        PORT="$port" \
+        setsid "$@" >>"$log_file" 2>&1 &
+        ;;
+      *)
+        PORT="$port" setsid "$@" >>"$log_file" 2>&1 &
+        ;;
+    esac
     echo $! >"$pid_file"
   )
 
@@ -76,7 +90,7 @@ start_service() {
     if ! is_running "$(cat "$pid_file" 2>/dev/null)"; then
       break
     fi
-    if grep -qiE "EADDRINUSE|already running|exited with code [1-9]" "$log_file" 2>/dev/null; then
+    if grep -qiE "EADDRINUSE|already running|exited with code [1-9]|FATAL|TurbopackInternalError|OS file watch limit reached" "$log_file" 2>/dev/null; then
       break
     fi
     if is_port_in_use "$port"; then
@@ -107,7 +121,7 @@ failed=0
 start_service "insight" "$ROOT_DIR/apps/insight" 4222 npm run dev || failed=$((failed + 1))
 start_service "connect" "$ROOT_DIR/apps/connect" 4333 npm run dev || failed=$((failed + 1))
 start_service "planner" "$ROOT_DIR/apps/planner" 4111 npm run dev || failed=$((failed + 1))
-start_service "web" "$ROOT_DIR/apps/web" 3000 npm run dev || failed=$((failed + 1))
+start_service "web" "$ROOT_DIR/apps/web" 3000 npm run dev -- --webpack --hostname 127.0.0.1 --port 3000 || failed=$((failed + 1))
 
 echo ""
 echo "insight : http://localhost:4222"

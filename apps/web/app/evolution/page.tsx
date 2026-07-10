@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AppNav } from "@/components/AppNav";
+import type { SkillOwner } from "@/lib/skillOwners";
 
 interface PendingRun {
   runId: string;
@@ -16,6 +17,7 @@ interface AcquiredSkill {
   description: string;
   usageCount: number;
   lastUsed: string;
+  owner: SkillOwner;
 }
 
 type Status =
@@ -80,8 +82,10 @@ export default function EvolutionPage() {
 
   // 個別 Skill の ON/OFF を切り替え
   const handleToggleSkill = useCallback(
-    async (skillName: string, enabled: boolean) => {
+    async (skillName: string, enabled: boolean, owner: SkillOwner) => {
       setToggling(skillName);
+      setError(null);
+      setMessage(null);
       try {
         const response = await fetch("/api/skill-flags", {
           method: "POST",
@@ -89,14 +93,43 @@ export default function EvolutionPage() {
             "Content-Type": "application/json",
             "x-admin-token": adminToken,
           },
-          body: JSON.stringify({ skillName, enabled }),
+          body: JSON.stringify({ skillName, enabled, owner }),
         });
         const data = await response.json();
-        if (response.ok) {
-          setSkillFlags(data.flags ?? {});
+        if (!response.ok) {
+          const detail = [
+            data.error ?? "skill toggle failed",
+            data.owner ? `owner=${data.owner}` : null,
+            data.targetUrl ? `targetUrl=${data.targetUrl}` : null,
+            Array.isArray(data.knownSkills)
+              ? `knownSkills=${data.knownSkills.join(",")}`
+              : null,
+            data.resolvedSkillsRoot
+              ? `resolvedSkillsRoot=${data.resolvedSkillsRoot}`
+              : null,
+            Array.isArray(data.attemptedTargets)
+              ? `attemptedTargets=${data.attemptedTargets.join(",")}`
+              : null,
+          ]
+            .filter(Boolean)
+            .join("\n");
+          throw new Error(detail);
         }
-      } catch {
-        // ignore
+        setSkillFlags((prev) => ({
+          ...prev,
+          [skillName]: enabled,
+          ...(data.flags ?? {}),
+        }));
+        setMessage(
+          data.message ??
+            `Skill「${skillName}」を${enabled ? "ON" : "OFF"}にしました。`,
+        );
+      } catch (toggleError) {
+        setError(
+          toggleError instanceof Error
+            ? toggleError.message
+            : String(toggleError),
+        );
       } finally {
         setToggling(null);
       }
@@ -495,7 +528,9 @@ export default function EvolutionPage() {
                           role="switch"
                           aria-checked={enabled}
                           disabled={isToggling}
-                          onClick={() => handleToggleSkill(skill.name, !enabled)}
+                          onClick={() =>
+                            handleToggleSkill(skill.name, !enabled, skill.owner)
+                          }
                           className={`relative h-6 w-11 rounded-full transition disabled:opacity-50 ${
                             enabled ? "bg-[#c00014]" : "bg-white/20"
                           }`}

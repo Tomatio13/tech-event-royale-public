@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildDemoSyncLog, toDemoSnapshot } from "./demo-snapshot.mjs";
 
-test("toDemoSnapshot replaces user-visible fields with synthetic values", () => {
+test("toDemoSnapshot keeps venue fields while anonymizing user-visible text", () => {
   const source = {
     event_id: "12345",
     title: "Real Event Title",
@@ -31,23 +31,31 @@ test("toDemoSnapshot replaces user-visible fields with synthetic values", () => 
 
   assert.equal(demo.event_id.startsWith("demo-"), true);
   assert.notEqual(demo.title, source.title);
+  assert.match(demo.title, /渋谷スクランブルスクエア/);
   assert.notEqual(demo.organizer, source.organizer);
   assert.notEqual(demo.url, source.url);
   assert.match(demo.url, /^https:\/\/example\.com\/demo-events\//);
-  assert.equal(demo.place, "東京 イノベーションホール");
-  assert.equal(demo.address, "東京都内 サンプル会場");
+  assert.equal(demo.place, source.place);
+  assert.equal(demo.address, source.address);
+  assert.equal(demo.area, source.area);
+  assert.equal(demo.lat, source.lat);
+  assert.equal(demo.lon, source.lon);
   assert.notEqual(demo.description_plain, source.description_plain);
   assert.deepEqual(demo.tags_inferred, source.tags_inferred);
   assert.equal(demo.accepted, source.accepted);
   assert.equal(demo.snapshot_at, "2026-07-03T09:00:00.000Z");
 });
 
-test("toDemoSnapshot uses online placeholders for online events", () => {
+test("toDemoSnapshot keeps online venue fields as-is", () => {
   const demo = toDemoSnapshot({
     event_id: "67890",
     title: "Online Event",
     organizer: "Real Group",
     area: "オンライン",
+    place: "オンライン配信",
+    address: "オンライン開催",
+    lat: null,
+    lon: null,
     tags_inferred: ["Community"],
   });
 
@@ -55,6 +63,27 @@ test("toDemoSnapshot uses online placeholders for online events", () => {
   assert.equal(demo.address, "オンライン開催");
   assert.equal(demo.lat, null);
   assert.equal(demo.lon, null);
+});
+
+test("toDemoSnapshot generates distinct titles for different source events", () => {
+  const left = toDemoSnapshot({
+    event_id: "left-1",
+    title: "Source A",
+    area: "東京",
+    place: "渋谷スクランブルスクエア",
+    started_at: "2026-07-15T10:00:00+09:00",
+    tags_inferred: ["AI"],
+  });
+  const right = toDemoSnapshot({
+    event_id: "right-2",
+    title: "Source B",
+    area: "東京",
+    place: "渋谷スクランブルスクエア",
+    started_at: "2026-07-15T10:00:00+09:00",
+    tags_inferred: ["AI"],
+  });
+
+  assert.notEqual(left.title, right.title);
 });
 
 test("buildDemoSyncLog creates a success entry for ops views", () => {

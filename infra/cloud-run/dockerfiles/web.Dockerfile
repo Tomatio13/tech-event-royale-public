@@ -7,6 +7,7 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /app/apps/web
 COPY --from=deps /app/apps/web/node_modules ./node_modules
 COPY apps/web ./
+RUN node scripts/export-demo-snapshot.mjs
 RUN npm run build
 
 FROM node:22-bookworm-slim AS runtime

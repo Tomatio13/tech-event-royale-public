@@ -89,7 +89,7 @@ rtk gcloud artifacts repositories create "${REPO}" \
 ```bash
 rtk gcloud builds submit . \
   --config infra/cloud-run/cloudbuild.yaml \
-  --substitutions _DOCKERFILE=infra/cloud-run/dockerfiles/web.Dockerfile,_IMAGE_NAME=ter-web,_RESOURCE_KIND=service,_RESOURCE_NAME=ter-web,_SERVICE_ACCOUNT="${WEB_SA}",_INGRESS=all,_ALLOW_UNAUTH=1,_NO_ALLOW_UNAUTH=,_SET_ENV_VARS="PLANNER_URL=https://ter-planner-<hash>-an.a.run.app,INSIGHT_URL=https://ter-insight-<hash>-an.a.run.app,CONNECT_URL=https://ter-connect-<hash>-an.a.run.app,SKILLS_ROOT=/app/skills-repo,ES_NODE=http://<es-ip>:9200,DISCOVERY_EVENTS_INDEX=discovery_events_snapshot_demo,DISCOVERY_SYNC_LOG_INDEX=discovery_sync_log_demo",_SET_SECRETS="CONNPASS_API_KEY=ter-connpass-api-key-${ENV}:latest,GITHUB_PERSONAL_ACCESS_TOKEN=ter-github-pat-${ENV}:latest,ADMIN_API_TOKEN=ter-admin-api-token-${ENV}:latest" \
+  --substitutions _DOCKERFILE=infra/cloud-run/dockerfiles/web.Dockerfile,_IMAGE_NAME=ter-web,_RESOURCE_KIND=service,_RESOURCE_NAME=ter-web,_SERVICE_ACCOUNT="${WEB_SA}",_INGRESS=all,_ALLOW_UNAUTH=1,_NO_ALLOW_UNAUTH=,_SET_ENV_VARS="PLANNER_URL=https://ter-planner-<hash>-an.a.run.app,INSIGHT_URL=https://ter-insight-<hash>-an.a.run.app,CONNECT_URL=https://ter-connect-<hash>-an.a.run.app,SKILLS_ROOT=/app/skills-repo,ES_NODE=http://<es-ip>:9200",_SET_SECRETS="CONNPASS_API_KEY=ter-connpass-api-key-${ENV}:latest,GITHUB_PERSONAL_ACCESS_TOKEN=ter-github-pat-${ENV}:latest,ADMIN_API_TOKEN=ter-admin-api-token-${ENV}:latest" \
 ```
 
 ```bash
@@ -296,7 +296,7 @@ rtk gcloud run deploy ter-web \
   --min-instances=0 \
   --memory=1Gi \
   --cpu=1 \
-  --set-env-vars="PLANNER_URL=https://ter-planner-<hash>-an.a.run.app,INSIGHT_URL=https://ter-insight-<hash>-an.a.run.app,CONNECT_URL=https://ter-connect-<hash>-an.a.run.app,SKILLS_ROOT=/app/skills-repo,ES_NODE=http://<es-ip>:9200,DISCOVERY_EVENTS_INDEX=discovery_events_snapshot_demo,DISCOVERY_SYNC_LOG_INDEX=discovery_sync_log_demo" \
+  --set-env-vars="PLANNER_URL=https://ter-planner-<hash>-an.a.run.app,INSIGHT_URL=https://ter-insight-<hash>-an.a.run.app,CONNECT_URL=https://ter-connect-<hash>-an.a.run.app,SKILLS_ROOT=/app/skills-repo,ES_NODE=http://<es-ip>:9200" \
   --set-secrets="CONNPASS_API_KEY=ter-connpass-api-key-${ENV}:latest,GITHUB_PERSONAL_ACCESS_TOKEN=ter-github-pat-${ENV}:latest" \
   --update-labels="app=tech-event-royale,env=${ENV},team=${TEAM_LABEL}"
 ```

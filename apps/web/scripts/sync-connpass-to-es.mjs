@@ -24,8 +24,10 @@ const CONNPASS_API_URL = "https://connpass.com/api/v2/events/";
 const MONTHS_AHEAD = 2;
 const PAGE_SIZE = 100;
 const REQUEST_INTERVAL_MS = 1100;
-const SNAPSHOT_INDEX = "discovery_events_snapshot";
-const SYNC_LOG_INDEX = "discovery_sync_log";
+const SNAPSHOT_INDEX =
+  process.env.DISCOVERY_EVENTS_INDEX?.trim() || "discovery_events_snapshot";
+const SYNC_LOG_INDEX =
+  process.env.DISCOVERY_SYNC_LOG_INDEX?.trim() || "discovery_sync_log";
 
 const ES_NODE =
   process.env.ES_NODE ??
@@ -239,7 +241,9 @@ async function main() {
 
   const startedAt = Date.now();
   const snapshotAt = new Date(startedAt).toISOString();
-  console.error(`[sync] 開始 ${snapshotAt} (ES=${ES_NODE})`);
+  console.error(
+    `[sync] 開始 ${snapshotAt} (ES=${ES_NODE}, snapshot=${SNAPSHOT_INDEX}, sync_log=${SYNC_LOG_INDEX})`,
+  );
 
   try {
     const docs = await fetchConnpassEvents(apiKey);

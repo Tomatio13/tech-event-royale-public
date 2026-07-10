@@ -4,7 +4,13 @@ import path from "node:path";
 import { discoveryEvents } from "@/lib/discovery/mockData";
 import type { DiscoveryEvent } from "@/lib/discovery/types";
 import { isEsReachable } from "@/lib/es/client";
-import { readSnapshotEvents, readLatestSnapshotAt } from "@/lib/es/snapshot";
+import { INDEX } from "@/lib/es/indices";
+import { toPrimaryIndexName } from "@/lib/es/index-name";
+import {
+  readLatestSnapshotAt,
+  readLatestSnapshotAtForIndex,
+  readSnapshotEvents,
+} from "@/lib/es/snapshot";
 
 const CONNPASS_API_URL = "https://connpass.com/api/v2/events/";
 const DEFAULT_COUNT = 100;
@@ -374,15 +380,17 @@ async function fetchConnpassEvents({
 // ============================================================
 // POC15: ES 読み優先。ES が到達不能 or 空なら connpass 直叩きへ fallback。
 // ============================================================
-async function getDiscoveryEventsFromEs(): Promise<DiscoveryEventsResponse | null> {
+async function getDiscoveryEventsFromEs(
+  indexName = INDEX.eventsSnapshot,
+): Promise<DiscoveryEventsResponse | null> {
   const reachable = await isEsReachable();
   if (!reachable) return null;
 
   try {
-    const { count } = await readLatestSnapshotAt();
+    const { count } = await readLatestSnapshotAtForIndex(indexName);
     if (count === 0) return null;
 
-    const events = await readSnapshotEvents();
+    const events = await readSnapshotEvents(indexName);
     if (events.length === 0) return null;
 
     return {
@@ -424,6 +432,7 @@ async function getCachedDiscoveryEvents(): Promise<DiscoveryEventsResponse> {
 export async function GET() {
   try {
     const demoMode = isDemoModeEnabled();
+    const primarySnapshotIndex = toPrimaryIndexName(INDEX.eventsSnapshot);
 
     // POC15: ES 優先。通常時のみ connpass fallback を許可する。
     let result = await getDiscoveryEventsFromEs();
@@ -436,14 +445,29 @@ export async function GET() {
         response: result,
         fetchedAt,
       };
-    } else if (demoMode && cachedEsResponse) {
+    }
+
+    if (!result && demoMode && primarySnapshotIndex) {
+      const primaryResult = await getDiscoveryEventsFromEs(primarySnapshotIndex);
+      if (primaryResult) {
+        const latest = await readLatestSnapshotAtForIndex(primarySnapshotIndex);
+        result = {
+          ...primaryResult,
+          warning:
+            "demo snapshot が未同期のため、通常の Elasticsearch snapshot を表示しています。",
+        };
+        if (latest.snapshotAt) fetchedAt = latest.snapshotAt;
+      }
+    }
+
+    if (!result && demoMode && cachedEsResponse) {
       result = {
         ...cachedEsResponse.response,
         warning:
           "Elasticsearch の応答が不安定なため、直前の demo snapshot を継続表示しています。",
       };
       fetchedAt = cachedEsResponse.fetchedAt;
-    } else if (demoMode) {
+    } else if (!result && demoMode) {
       const bundled = await readBundledDemoSnapshot();
       if (bundled) {
         result = {
@@ -461,7 +485,7 @@ export async function GET() {
             "Elasticsearch の応答が不安定で、固定 demo snapshot も読めないためモックを表示しています。",
         };
       }
-    } else if (!demoMode) {
+    } else if (!result && !demoMode) {
       result = await getCachedDiscoveryEvents();
     }
 
